@@ -1,0 +1,11 @@
+{
+  "name": "timeora-cloudflare-drive-backup",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "jose": "^5.9.6"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
