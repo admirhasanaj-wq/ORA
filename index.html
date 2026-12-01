@@ -132,6 +132,7 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
 .wrap{padding:10px 14px 112px}.head{padding:10px 14px;align-items:center}.hl{width:64px;max-height:64px}.hr{gap:10px}.hr .dots{background:transparent;color:var(--accent)}.hero{display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px 12px 20px;background:var(--home-card);border-radius:24px;margin:0 0 14px}.ring{width:clamp(174px,52vw,250px);height:auto;aspect-ratio:1}.rb{stroke:var(--home-track);stroke-width:7}.rf,.rf.full{stroke:url(#oreGrad);stroke-width:7;filter:drop-shadow(0 0 5px #2167ed66)}.rc small{font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:500}.rc strong{font-size:clamp(40px,10vw,62px);letter-spacing:-1px;margin:5px 0}.rc #dailyGoal,.hero .sub{color:var(--accent);font-size:14px}.hero .sub{text-align:center}.hero .sub:before{content:'◷';margin-right:8px}.home-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.stat{background:var(--home-card);border-radius:20px;padding:15px;min-width:0}.stat .lbl{font-size:15px;display:flex;gap:7px;align-items:center}.stat-icon{color:var(--accent)}.stat strong{display:block;font-size:30px;letter-spacing:-.7px;margin:8px 0}.stat small{display:block;color:var(--muted);font-size:13px;margin-top:8px}.stat .bar{background:var(--home-track);height:6px}.shift-panel{padding:15px;border-radius:22px;box-shadow:none}.shift-panel h2{font-size:23px;margin-bottom:15px}.shift-panel .field input{border-radius:28px;min-height:48px;background:transparent}.date-field{margin-bottom:12px}.shift-panel .chips{margin:0 0 12px;gap:8px}.shift-panel .chip{background:var(--home-inset);border:1.5px solid transparent;padding:10px 12px;color:var(--ink)}.shift-panel .chip.on{background:color-mix(in srgb,var(--accent) 15%,var(--surface));border-color:var(--accent);color:var(--ink)}.shift-panel .chip.on:before{background:var(--jc)}.job-field{margin-bottom:12px}.job-field:has(input:not(:focus):placeholder-shown){display:block}.time-grid{gap:10px;margin-bottom:14px}.time-grid .field{background:var(--home-inset);padding:10px;border-radius:14px;min-width:0}.time-grid label{font-size:15px;font-weight:500}.time-grid input{background:var(--sunk)!important;border:0!important;font-size:19px;padding:8px!important;text-align:center;min-width:0}.pause-line{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:12px}.pause-line label{font-size:13px}.ore-pause{display:flex;gap:5px;margin:0!important}.ore-pause button{background:var(--home-inset);color:var(--ink);border-radius:13px;padding:10px 9px;min-height:42px}.ore-pause button.on{background:#2167ed;color:white}.note-field{margin-top:12px}.savebtn:not(.done){background:#2167ed!important;color:#fff!important}.ore-total{margin-top:14px}.ore-card .actions,#google-account-box .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ore-card .actions button:first-child,#driveBackup{background:var(--accent);color:white}.ore-card .actions button:nth-child(2),#driveRestore{background:transparent;border:1px solid var(--accent);color:var(--accent)}#driveConnect{grid-column:1/-1}.ore-card summary{padding:12px 0}.sheet-card{background:var(--surface)}@media(max-width:390px){.hr{gap:3px}.hr .dots{width:38px}.head{gap:4px}.langsel{padding:0 7px}.pause-line label{font-size:12px}.ore-pause button{padding:9px 7px}.stat{padding:12px}}
 
 #sheet .jt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}#sheet .jt label{display:flex;flex-direction:column;gap:6px;min-width:0}#sheet .jt input:not([type=checkbox]){width:100%;min-width:0;box-sizing:border-box;color:var(--text);font-size:16px;flex:none}#sheet .jt input[type=time]{min-height:48px;padding:8px;display:block}#sheet .jt .ore-preset-toggle{grid-column:1/-1;flex-direction:row;align-items:center}#sheet .jt input[type=checkbox]{width:20px;height:20px;min-height:0;flex:none;accent-color:#2167ED}#sheet .jt input[type=color]{height:48px;padding:5px}#sheet .jt [data-rm]{grid-column:1/-1;justify-self:end}
+ .jw-sources{margin-bottom:14px}.jwt input[readonly]{border-color:transparent;background:transparent;pointer-events:none}.jw-zero{color:var(--text)}.ore-auto-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.ore-auto-row.hidden{display:none}.ore-auto-row #driveConnect{border:1px solid #ef4444!important;color:#ef4444!important;background:rgba(239,68,68,.08)!important;border-radius:12px;padding:10px 16px}.ore-auto-label{display:flex;align-items:center;gap:10px;font-weight:650;font-size:13px}.ore-auto-label small{display:block;color:var(--muted);font-weight:400}.ore-auto-label input{appearance:none;width:44px;height:26px;border-radius:20px;background:#64748b;position:relative;margin:0;cursor:pointer;flex:none;padding:0;border:0}.ore-auto-label input:checked{background:#2167ed}.ore-auto-label input:before{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:white}.ore-auto-label input:checked:before{transform:translateX(18px)}
 </style>
 
 <meta name="application-name" content="ORE">
@@ -198,7 +199,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
 <section data-view="j" class="hidden">
   <div class="mhead"><button class="btn secondary" id="jwPrev" type="button" aria-label="‹">‹</button><div class="field"><label for="jwYear" data-i18n="jw_year">Anno</label><input id="jwYear" type="number" min="2000" max="2100" style="text-align:center"></div><button class="btn secondary" id="jwNext" type="button" aria-label="›">›</button><button class="btn secondary" id="jwGear" type="button" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
   <p class="note" id="jwWho" style="margin-bottom:10px"></p>
-  <div class="panel" style="padding:12px 14px"><table class="jwt"><thead><tr><th id="jwThM"></th><th id="jwThE"></th><th id="jwThO"></th><th id="jwThD"></th></tr></thead><tbody id="jwBody"></tbody></table></div>
+  <div class="panel" style="padding:12px 14px"><div class="grid jw-sources"><div class="field"><label data-i18n="jw_eff" for="jwSelectE">Effettive</label><select id="jwSelectE"></select></div><div class="field"><label data-i18n="jw_off" for="jwSelectO">Ufficiali</label><select id="jwSelectO"></select></div></div><table class="jwt"><thead><tr><th id="jwThM"></th><th id="jwThE"></th><th id="jwThO"></th><th id="jwThD"></th></tr></thead><tbody id="jwBody"></tbody></table></div>
   <div class="panel">
     <div class="row"><div><strong data-i18n="jw_tot">Ore totali</strong><div class="lbl" data-i18n="jw_totSub"></div></div><div class="jwsums"><span id="jwSE" style="color:var(--accent)"></span><span id="jwSO" style="color:var(--sat)"></span><span id="jwSD"></span></div></div>
     <div class="row" style="margin-top:14px;align-items:center"><label for="jwPaid" data-i18n="jw_paid" style="font-weight:700"></label><span><input id="jwPaid" class="jwin" inputmode="decimal" placeholder="0,00" style="width:100px"> h</span></div>
@@ -212,8 +213,6 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   <div class="field"><label for="jwName" data-i18n="jw_name"></label><input id="jwName" type="text"></div>
   <div class="field"><label for="jwComp" data-i18n="jw_comp"></label><input id="jwComp" type="text"></div>
   <div class="field"><label for="jwAddr" data-i18n="jw_addr"></label><input id="jwAddr" type="text"></div>
-  <div class="field"><label for="jwSrcE" data-i18n="jw_srcE"></label><input id="jwSrcE" type="text"></div>
-  <div class="field"><label for="jwSrcO" data-i18n="jw_srcO"></label><input id="jwSrcO" type="text"></div>
   <div class="actions"><button class="btn" id="jwClose" type="button" data-i18n="jw_close"></button></div>
 </div></div>
 <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-card">
@@ -232,9 +231,9 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     <p class="note" id="google-auth-message" aria-live="polite" style="margin:8px 0 0"></p>
   <hr class="ore-divider"><div>
     <div class="ore-heading"><svg width="25" height="25" viewBox="0 0 48 48"><path fill="#0F9D58" d="M17 4H31L14 34H0Z"/><path fill="#F4B400" d="M31 4L48 34H34L17 4Z"/><path fill="#4285F4" d="M0 34L7 46H41L48 34Z"/></svg>Google Drive</div>
-    <details class="ore-info"><summary>ⓘ</summary><p class="note">Backup manuale nel tuo Drive personale. Accesso limitato ai file autorizzati.</p></details>
+    <details class="ore-info"><summary>ⓘ</summary><p class="note">Backup nel tuo Drive personale. Il backup automatico facoltativo parte il sabato o alla prima apertura successiva. Non funziona con app chiusa.</p></details>
     <p class="note" id="driveStatus" aria-live="polite">Drive non collegato.</p>
-    <div class="actions" style="margin:8px 0 0"><button class="btn" id="driveConnect" type="button" hidden disabled>Disconnetti</button><button class="btn secondary" id="driveBackup" type="button" disabled>Backup ora</button><button class="btn secondary" id="driveRestore" type="button" disabled>Ripristina backup</button></div>
+    <div class="actions" style="margin:8px 0 0"><button class="btn secondary" id="driveBackup" type="button" disabled>Backup ora</button><button class="btn secondary" id="driveRestore" type="button" disabled>Ripristina backup</button></div><div id="driveAutoRow" class="ore-auto-row hidden"><button class="btn" id="driveConnect" type="button" hidden disabled>Esci</button><label class="ore-auto-label" for="driveAuto"><span>Backup auto<small id="driveAutoCaption">Ogni sabato</small></span><input id="driveAuto" type="checkbox" role="switch"></label></div>
   </div>
   </div><div class="ore-card">
     <strong>Backup JSON</strong>
@@ -448,7 +447,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const updateDriveUI = () => {
     const connected=!!window.timeoraUser, linked=connected&&driveEnabled;
     $('driveConnect').disabled=!linked||driveBusy;
-    $('driveConnect').textContent='Disconnetti';
+    $('driveConnect').textContent='↪ Esci';$('driveAutoRow').classList.toggle('hidden',!linked);$('driveAuto').checked=accountStorage.getItem('ore_auto_weekly')==='1';$('driveAuto').disabled=!linked||driveBusy;$('driveAutoCaption').textContent=$('driveAuto').checked?'Ogni sabato':'Disattivato';
     $('driveConnect').hidden=!linked;
     $('driveConnect').classList.toggle('hidden',!linked);
     $('driveConnect').classList.toggle('danger',linked);
@@ -467,6 +466,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       } else driveStatus('Google Drive non collegato. Per riprovare, esci e accedi nuovamente con Google.');
     }catch(err){driveStatus(err.status===401?'Sessione ORE scaduta. Accedi nuovamente.':'Impossibile verificare Google Drive: '+err.message);}
     updateDriveUI();
+    if(driveStatusChecked) await maybeWeeklyBackup();
   };
   const connectDrive = async () => {
     if(!window.timeoraUser){driveStatus('Accedi prima a ORE con Google.');return;}
@@ -502,7 +502,13 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       return false;
     }finally{driveBusy=false;updateDriveUI();}
   };
-  // ORE non esegue backup automatici: il salvataggio su Drive parte solo da un comando esplicito.
+  // Backup settimanale facoltativo, solo con app aperta e Drive autorizzato.
+  const weeklyBoundary=(now)=>{const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+1)%7));return d.getTime();};
+  const maybeWeeklyBackup=async()=>{if(!window.timeoraUser||!driveEnabled||!driveStatusChecked||driveBusy||driveRestoring||accountStorage.getItem('ore_auto_weekly')!=='1'||!navigator.onLine)return;const boundary=weeklyBoundary(Date.now());const enabled=Number(accountStorage.getItem('ore_auto_enabled_at')||0);if(boundary<enabled&&new Date(enabled).getDay()!==6)return;const last=Date.parse(driveLastBackup||'');if(Number.isFinite(last)&&last>=boundary)return;await uploadDriveBackup(false,false);};
+  $('driveAuto').addEventListener('change',()=>{accountStorage.setItem('ore_auto_weekly',$('driveAuto').checked?'1':'0');if($('driveAuto').checked)accountStorage.setItem('ore_auto_enabled_at',String(Date.now()));updateDriveUI();maybeWeeklyBackup();});
+  window.addEventListener('online',()=>{if(window.timeoraUser&&!driveBusy)checkDriveStatus();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window.timeoraUser&&!driveBusy)checkDriveStatus();});
+  setInterval(()=>{if(!document.hidden&&window.timeoraUser&&driveEnabled&&!driveBusy&&accountStorage.getItem('ore_auto_weekly')==='1')checkDriveStatus();},300000);
   const getCloud = async () => {
     if(!driveEnabled)return null;
     return await driveApi('/status');
@@ -540,7 +546,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       return true;
     }catch(err){
       keys.forEach(k=>{try{if(before[k]===null)accountStorage.removeItem(k);else accountStorage.setItem(k,before[k]);}catch(e){}});
-      try{load();tomb=JSON.parse(accountStorage.getItem(DEL_KEY)||'{}')||{};const st=JSON.parse(accountStorage.getItem(SETTINGS_KEY)||'{}');if(st.weekTarget>0)weekTarget=st.weekTarget;if(['it','fr','en','nl'].includes(st.lang))lang=st.lang;if(Array.isArray(st.jobs)&&st.jobs.length)jobs=st.jobs;const oldSummary=accountStorage.getItem(JW_KEY);jwSt=oldSummary?JSON.parse(oldSummary):jwBlank();applyLang();refresh();jwRender();}catch(e){jwSt=jwBlank();}
+      try{load();tomb=JSON.parse(accountStorage.getItem(DEL_KEY)||'{}')||{};const st=JSON.parse(accountStorage.getItem(SETTINGS_KEY)||'{}');if(st.weekTarget>0)weekTarget=st.weekTarget;if(['it','fr','en','nl'].includes(st.lang))lang=st.lang;if(Array.isArray(st.jobs)&&st.jobs.length)jobs=st.jobs;const oldSummary=accountStorage.getItem(JW_KEY);jwSt=oldSummary?JSON.parse(oldSummary):jwBlank();applyLang();refresh();jwRender();}catch(e){jwSt=jwEmpty();}
       driveStatus('Ripristino non riuscito: '+err.message+'. I dati locali precedenti sono stati mantenuti.');
       return false;
     }finally{driveBusy=false;driveRestoring=false;updateDriveUI();}
@@ -686,7 +692,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     $('weekGoal').textContent = fmt(wm)+' / '+fmt(goal)+' h';
     $('weekBar').firstElementChild.style.width = Math.min(100,wm/goal*100)+'%'; $('weekBar').classList.toggle('over',wm>=goal);
     refreshMonth();
-    renderList(); renderYear(); fillJobs();
+    renderList(); renderYear(); fillJobs(); jwRender();
   };
   const renderList = () => {
     const month = $('monthFilter').value || currentMonth();
@@ -877,6 +883,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   // ---- J: pagina ore effettive / ufficiali ----
   const JW_KEY = 'jwork_v2';
   const jwBlank = () => ({paid:0, m:Array.from({length:12},()=>({e:0,o:0}))});
+  const jwEmpty = () => ({s:{name:"",comp:"",addr:"",srcE:"",srcO:""},y:{}});
   const jwLoad = () => { try{ const r=accountStorage.getItem(JW_KEY); if(r){ const d=JSON.parse(r); if(d&&d.s&&d.y){ d.s.srcE = (d.s.srcE === 'TS Ilir') ? '' : (d.s.srcE || ''); d.s.srcO = (d.s.srcO === 'TS Jeanne') ? '' : (d.s.srcO || ''); return d; } } }catch(e){} return {s:{name:'Admir Hasanaj',comp:'TecniStone BV',addr:'Z.5 Mollem 160, 1730 Asse',srcE:'',srcO:''},y:{}}; };
   let jwSt = jwLoad(), jwYear = new Date().getFullYear(), jwArm = 0;
   function jwMerge(L, R){
@@ -887,11 +894,15 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     new Set([...Object.keys(L.y||{}), ...Object.keys(R.y||{})]).forEach(yr => {
       const a=(L.y||{})[yr]||{}, b=(R.y||{})[yr]||{}, m=[]; for(let i=0;i<12;i++) m.push(pick((a.m||[])[i],(b.m||[])[i]));
       const pa=a.pu||0, pb=b.pu||0; let paid, pu; if(pb>pa){ paid=b.paid; pu=pb; } else if(pa>pb){ paid=a.paid; pu=pa; } else { paid=(a.paid||b.paid||0); pu=pa; }
-      out.y[yr]={paid:paid||0, pu, m}; });
+      const src=(b.sourceU||0)>(a.sourceU||0)?b:a;out.y[yr]={paid:paid||0, pu, m,srcE:src.srcE||"",srcO:src.srcO||"",sourceU:src.sourceU||0}; });
     return out; }
   const jwPack = () => ({s:jwSt.s, su:jwSt.su||0, y:jwSt.y, u:jwSt.u||0});
   const jwSave = () => { jwSt.u = Date.now(); try{ accountStorage.setItem(JW_KEY, JSON.stringify(jwSt)); }catch(e){} };
   const jwY = () => jwSt.y[jwYear] || (jwSt.y[jwYear] = jwBlank());
+  const jwSource=(y,k)=>String(y[k==='e'?'srcE':'srcO']||'');
+  const jwValue=(y,yr,i,k)=>{const src=jwSource(y,k);return src?sum(entries.filter(e=>String(e.job||'').trim().toLowerCase()===src.trim().toLowerCase()&&e.date.startsWith(yr+'-'+String(i+1).padStart(2,'0'))))/60:jwNum(y.m[i]?.[k]);};
+  const jwRow=(y,yr,i)=>({e:jwValue(y,yr,i,'e'),o:jwValue(y,yr,i,'o')});
+  const jwOptions=(id,k)=>{const el=$(id),y=jwY(),src=jwSource(y,k);el.replaceChildren();const names=[...new Set([...jobs.map(j=>j.n),...entries.map(e=>e.job),src].filter(Boolean))];el.add(new Option(({it:'Manuale',fr:'Manuel',en:'Manual',nl:'Handmatig'})[lang],''));names.forEach(n=>el.add(new Option(n,n)));el.value=src;};
   const jwNum = v => { const n=parseFloat(String(v).replace(',','.')); return isFinite(n)?n:0; };
   const jwFmt = n => n.toLocaleString(loc(), {minimumFractionDigits:2, maximumFractionDigits:2});
   const jwSgn = n => (n>0?'+':'')+jwFmt(n);
@@ -899,8 +910,8 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const jwInp = v => v ? String(v).replace('.', lang==='en'?'.':',') : '';
   const jwEsc = x => String(x).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   (() => { let h=''; for(let i=0;i<12;i++) h+='<tr data-i="'+i+'"><td></td><td class="jwe"><input inputmode="decimal" data-k="e" placeholder="0,00"></td><td class="jwo"><input inputmode="decimal" data-k="o" placeholder="0,00"></td><td></td></tr>'; $('jwBody').innerHTML=h; })();
-  function jwRowDiff(i){ const m=jwY().m[i], d=m.e-m.o, c=$('jwBody').rows[i].cells[3], has=m.e||m.o; c.textContent=has?jwSgn(d):'–'; c.className=has?jwCls(d):'jw-zero'; }
-  function jwTotals(){ const y=jwY(); let e=0,o=0; y.m.forEach(m=>{e+=m.e;o+=m.o;}); const d=e-o, r=d-y.paid;
+  function jwRowDiff(i){ const m=jwRow(jwY(),jwYear,i), d=m.e-m.o, c=$('jwBody').rows[i].cells[3], has=m.e||m.o; c.textContent=jwSgn(d); c.className=has?jwCls(d):'jw-zero'; }
+  function jwTotals(){ const y=jwY(); let e=0,o=0; for(let i=0;i<12;i++){const m=jwRow(y,jwYear,i);e+=m.e;o+=m.o;} const d=e-o, r=d-y.paid;
     $('jwSE').textContent=jwFmt(e); $('jwSO').textContent=jwFmt(o); $('jwSD').textContent=jwSgn(d); $('jwSD').className=jwCls(d);
     $('jwRem').textContent=jwSgn(r); $('jwRem').className=jwCls(r); }
   function jwRender(){ try{ jwRender0(); }catch(e){ console.error(e); } }
@@ -909,11 +920,11 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     $('jwYear').value=jwYear;
     $('jwWho').textContent=[s.comp,s.name,s.addr].filter(Boolean).join(' · ');
     $('jwThM').textContent=t('jw_month');
-    $('jwThE').innerHTML=jwEsc(t('jw_eff'))+(s.srcE?'<small>('+jwEsc(s.srcE)+')</small>':'');
-    $('jwThO').innerHTML=jwEsc(t('jw_off'))+(s.srcO?'<small>('+jwEsc(s.srcO)+')</small>':'');
+    jwOptions('jwSelectE','e');jwOptions('jwSelectO','o');$('jwThE').textContent=t('jw_eff');
+    $('jwThO').textContent=t('jw_off');
     $('jwThD').textContent=t('jw_diff');
     for(let i=0;i<12;i++){ const tr=$('jwBody').rows[i]; tr.className=(jwYear===now.getFullYear()&&i===now.getMonth())?'now':''; tr.cells[0].textContent=ms[i];
-      const a=tr.cells[1].firstChild, b=tr.cells[2].firstChild; a.value=jwInp(y.m[i].e); b.value=jwInp(y.m[i].o);
+      const a=tr.cells[1].firstChild, b=tr.cells[2].firstChild; const m=jwRow(y,jwYear,i);a.readOnly=!!jwSource(y,"e");b.readOnly=!!jwSource(y,"o");a.value=a.readOnly?jwFmt(m.e):jwInp(m.e);b.value=b.readOnly?jwFmt(m.o):jwInp(m.o);
       a.setAttribute('aria-label',ms[i]+' '+t('jw_eff')); b.setAttribute('aria-label',ms[i]+' '+t('jw_off')); jwRowDiff(i); }
     $('jwPaid').value=jwInp(y.paid); jwTotals(); jwFillFields(); jwFillExp();
   }
@@ -923,6 +934,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const mm=t('jw_m'); ms.innerHTML='<option value="11">'+jwEsc(t('jw_allYear'))+'</option>'+mm.slice(0,11).map((n,i)=>'<option value="'+i+'">'+jwEsc(n)+'</option>').join(''); ms.value=km; }
   const jwSetYear = v => { const n=Math.round(Number(v)); if(n>=2000&&n<=2100){ jwYear=n; jwRender(); } else $('jwYear').value=jwYear; };
   jwOn('jwBody', 'input', e => { const i=e.target.closest('tr'); if(!i) return; const n=+i.dataset.i; jwY().m[n][e.target.dataset.k]=jwNum(e.target.value); jwY().m[n].u=Date.now(); jwRowDiff(n); jwTotals(); jwSave(); });
+  for(const [id,k] of [['jwSelectE','srcE'],['jwSelectO','srcO']])jwOn(id,'change',e=>{jwY()[k]=e.target.value;jwY().sourceU=Date.now();jwSave();jwRender();});
   jwOn('jwPaid', 'input', e => { jwY().paid=jwNum(e.target.value); jwY().pu=Date.now(); jwTotals(); jwSave(); });
   jwOn('jwPrev', 'click', () => jwSetYear(jwYear-1));
   jwOn('jwNext', 'click', () => jwSetYear(jwYear+1));
@@ -935,10 +947,10 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const jwCol = n => n>0.004?JW_OK:n<-0.004?JW_BAD:JW_GREY;
   let jwCtx = null;
   const jwData = () => { const c=jwCtx||{yr:jwYear,upto:11}, y=jwSt.y[c.yr]||jwBlank(), ms=t('jw_m'), s=jwSt.s; let e=0,o=0,mx=1;
-    const rows=y.m.slice(0,c.upto+1).map((m,i)=>{ e+=m.e; o+=m.o; mx=Math.max(mx,m.e,m.o); return {n:ms[i],e:m.e,o:m.o,d:m.e-m.o,has:!!(m.e||m.o)}; });
+    const rows=Array.from({length:c.upto+1},(_,i)=>jwRow(y,c.yr,i)).map((m,i)=>{ e+=m.e; o+=m.o; mx=Math.max(mx,m.e,m.o); return {n:ms[i],e:m.e,o:m.o,d:m.e-m.o,has:!!(m.e||m.o)}; });
     const d=e-o;
-    return {year:c.yr,upto:c.upto,rows,e,o,d,r:d-y.paid,paid:y.paid,mx,frac:o>0?Math.min(1,e/o):(e>0?1:0),title:t('nav_sum')+' '+c.yr+(c.upto<11?' · '+ms[0]+'–'+ms[c.upto]:''),sub:[s.name,s.comp,s.addr].filter(Boolean).join('  |  '),srcE:s.srcE,srcO:s.srcO,
-      hE:t('jw_eff')+(s.srcE?' ('+s.srcE+')':''),hO:t('jw_off')+(s.srcO?' ('+s.srcO+')':'')}; };
+    return {year:c.yr,upto:c.upto,rows,e,o,d,r:d-y.paid,paid:y.paid,mx,frac:o>0?Math.min(1,e/o):(e>0?1:0),title:t('nav_sum')+' '+c.yr+(c.upto<11?' · '+ms[0]+'–'+ms[c.upto]:''),sub:[s.name,s.comp,s.addr].filter(Boolean).join('  |  '),srcE:jwSource(y,"e"),srcO:jwSource(y,"o"),
+      hE:t('jw_eff')+(jwSource(y,'e')?' ('+jwSource(y,'e')+')':''),hO:t('jw_off')+(jwSource(y,'o')?' ('+jwSource(y,'o')+')':'')}; };
 
   const jwPreview = () => {
     const D=jwData(), rgb=c=>'rgb('+c.join(',')+')', rh=Math.floor(476/14), fs=11, cir=2*Math.PI*38, tint=mixW(JW_ACC,.88), g='grid-template-columns:40fr 40fr 40fr 62fr';
@@ -1056,7 +1068,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     entries=[]; tomb={}; try{tomb=JSON.parse(accountStorage.getItem('adi_work_tracker_del_v1')||'{}')||{};}catch(err){}
     load();
     try{const st=JSON.parse(accountStorage.getItem('adi_work_tracker_settings_v1')||'{}');if(st.weekTarget>0)weekTarget=st.weekTarget;if(['it','fr','en','nl'].includes(st.lang))lang=st.lang;if(Array.isArray(st.jobs)&&st.jobs.length)jobs=st.jobs;su=Number(st.su)||0;}catch(err){}
-    try{const j=accountStorage.getItem('jwork_v2');if(j){const d=JSON.parse(j);if(d&&d.s&&d.y)jwSt=d;else jwSt=jwBlank();}else jwSt=jwBlank();}catch(err){jwSt=jwBlank();}
+    try{const j=accountStorage.getItem('jwork_v2');if(j){const d=JSON.parse(j);if(d&&d.s&&d.y)jwSt=d;else jwSt=jwEmpty();}else jwSt=jwEmpty();}catch(err){jwSt=jwEmpty();}
     try{const savedTheme=accountStorage.getItem('shift_theme');if(savedTheme==='dark'||savedTheme==='light'){document.documentElement.setAttribute('data-theme',savedTheme);paintTheme();}else{document.documentElement.removeAttribute('data-theme');paintTheme();}}catch(err){}
     syncOn=false; saveSettings(); applyLang(); refresh(); jwRender(); refreshAcct();
     driveEnabled=false;driveStatusChecked=false;
