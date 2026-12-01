@@ -721,7 +721,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const norm = x => String(x||'').trim().toLowerCase();
     const span = e => { const st=parseTime(e.start), en=parseTime(e.end), a=Date.parse(e.date+'T00:00:00Z')/60000+st; return {a, b:a+((en<=st?en+1440:en)-st)}; };
     const me = span(item);
-    return entries.filter(e => e.id!==item.id  && Number.isFinite(parseTime(e.start)) && Number.isFinite(parseTime(e.end)))
+    return entries.filter(e => e.id!==item.id && norm(e.job)===norm(item.job) && Number.isFinite(parseTime(e.start)) && Number.isFinite(parseTime(e.end)))
       .filter(e => { const o=span(e); return me.a<o.b && o.a<me.b; })
       .sort((x,y)=>(x.date+x.start).localeCompare(y.date+y.start))[0] || null;
   };
