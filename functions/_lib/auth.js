@@ -7,7 +7,7 @@ const FIREBASE_JWKS = createRemoteJWKSet(
 export async function requireUser(request, env) {
   const header = request.headers.get("Authorization") || "";
   const match = header.match(/^Bearer\s+(.+)$/i);
-  if (!match) throw new AuthError("Autenticazione TIMEORA richiesta.", 401);
+  if (!match) throw new AuthError("Autenticazione ORE richiesta.", 401);
 
   const projectId = env.FIREBASE_PROJECT_ID;
   if (!projectId) throw new Error("FIREBASE_PROJECT_ID non configurato.");
@@ -24,7 +24,7 @@ export async function requireUser(request, env) {
       emailVerified: payload.email_verified === true
     };
   } catch {
-    throw new AuthError("Sessione TIMEORA non valida o scaduta. Accedi nuovamente.", 401);
+    throw new AuthError("Sessione ORE non valida o scaduta. Accedi nuovamente.", 401);
   }
 }
 

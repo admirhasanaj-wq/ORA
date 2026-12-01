@@ -7,7 +7,7 @@ export async function onRequestPost({ request, env }) {
   try {
     assertSameOrigin(request, env);
     const user = await requireUser(request, env);
-    if (!user.email || !user.emailVerified) return json({ error: "L'account Google TIMEORA deve avere un indirizzo email verificato." }, 403);
+    if (!user.email || !user.emailVerified) return json({ error: "L'account Google ORE deve avere un indirizzo email verificato." }, 403);
     if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) throw new Error("Credenziali Google OAuth non configurate.");
 
     const state = randomToken(32);
@@ -28,7 +28,8 @@ export async function onRequestPost({ request, env }) {
       response_type: "code",
       scope: "openid email profile https://www.googleapis.com/auth/drive.file",
       access_type: "offline",
-      prompt: "consent select_account",
+      prompt: "consent",
+      login_hint: user.email,
       include_granted_scopes: "true",
       state,
       nonce,

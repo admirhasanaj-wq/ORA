@@ -27,7 +27,7 @@ export async function onRequestGet({ request, env }) {
     if (!tokens.id_token) throw new Error("Google non ha restituito un ID token.");
     const identity = await verifyGoogleIdentity(tokens.id_token, env, row.nonce);
     if (identity.email !== String(row.firebase_email).toLowerCase()) {
-      throw new Error("L'account Google autorizzato non corrisponde all'account Google usato per accedere a TIMEORA.");
+      throw new Error("L'account Google autorizzato non corrisponde all'account Google usato per accedere a ORE.");
     }
     if (!tokens.refresh_token && !await env.DB.prepare("SELECT firebase_uid FROM drive_connections WHERE firebase_uid=? AND google_sub=?")
       .bind(row.firebase_uid, identity.sub).first()) {
@@ -36,12 +36,12 @@ export async function onRequestGet({ request, env }) {
 
     const linkedElsewhere = await env.DB.prepare("SELECT firebase_uid FROM drive_connections WHERE google_sub=? AND firebase_uid<>?")
       .bind(identity.sub, row.firebase_uid).first();
-    if (linkedElsewhere) throw new Error("Questo account Google è già associato a un altro account TIMEORA.");
+    if (linkedElsewhere) throw new Error("Questo account Google è già associato a un altro account ORE.");
 
     const existing = await env.DB.prepare("SELECT * FROM drive_connections WHERE firebase_uid=?")
       .bind(row.firebase_uid).first();
     if (existing && existing.google_sub !== identity.sub) {
-      throw new Error("Scollega prima l'account Google attualmente associato a TIMEORA.");
+      throw new Error("Scollega prima l'account Google attualmente associato a ORE.");
     }
 
     let encrypted = existing ? {
@@ -67,7 +67,7 @@ export async function onRequestGet({ request, env }) {
     url.searchParams.set("drive", "connected");
     return redirect(url.toString());
   } catch (error) {
-    console.error("TIMEORA Google OAuth callback:", error.message);
+    console.error("ORE Google OAuth callback:", error.message);
     return errorRedirect(env, error.message || "oauth_failed");
   }
 }

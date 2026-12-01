@@ -129,7 +129,7 @@ async function resolveFile(connection, accessToken, env) {
 
 function validatePayload(payload) {
   if (!payload || payload.app !== "TIMEORA" || ![1, 2].includes(Number(payload.version)) || !Array.isArray(payload.entries)) {
-    throw new Error("Formato del backup TIMEORA non valido.");
+    throw new Error("Formato del backup ORE non valido.");
   }
   if (payload.entries.length > 100000) throw new Error("Il backup contiene troppi turni.");
   for (const entry of payload.entries) {
@@ -194,7 +194,7 @@ export async function backupToDrive(uid, payload, force, env) {
   validatePayload(payload);
   const connection = await getConnection(uid, env);
   if (!connection) {
-    const error = new Error("Google Drive non è collegato a questo account TIMEORA.");
+    const error = new Error("Google Drive non è collegato a questo account ORE.");
     error.status = 409; throw error;
   }
   const accessToken = await googleAccessToken(connection, env);
@@ -235,7 +235,7 @@ export async function backupToDrive(uid, payload, force, env) {
 export async function restoreFromDrive(uid, env) {
   const connection = await getConnection(uid, env);
   if (!connection) {
-    const error = new Error("Google Drive non è collegato a questo account TIMEORA.");
+    const error = new Error("Google Drive non è collegato a questo account ORE.");
     error.status = 409; throw error;
   }
   const accessToken = await googleAccessToken(connection, env);
