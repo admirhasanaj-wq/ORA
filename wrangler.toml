@@ -5,5 +5,5 @@ pages_build_output_dir = "."
 [[d1_databases]]
 binding = "DB"
 database_name = "timeora-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "09e9afcb-8c2f-4026-af4b-9cc7f369af7f"
 migrations_dir = "migrations"
