@@ -1,6 +1,10 @@
-name = "timeora"
+name = "oratime"
 compatibility_date = "2026-11-22"
 pages_build_output_dir = "."
+
+[vars]
+APP_ORIGIN = "https://oratime.pages.dev"
+FIREBASE_PROJECT_ID = "timeora-adi"
 
 [[d1_databases]]
 binding = "DB"
