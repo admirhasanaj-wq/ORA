@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.byadi.ore",
+        "sha256_cert_fingerprints": ["AA:53:7F:69:3F:53:4F:FB:B4:01:E6:F8:38:BD:60:FA:A9:B3:39:62:55:BE:D6:E2:28:42:B6:EA:78:85:A7:74"]
+      }
+    }]
