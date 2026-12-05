@@ -324,9 +324,9 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
         <div class="field"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><label for="endTime" data-i18n="f_end">Fine</label><span class="shift-picker"><input id="endTime" type="time" value="15:30" required><span class="shift-picker-value" id="endTimeDisplay" aria-hidden="true"></span></span></div>
       </div>
       <details class="shift-pause">
-        <summary class="shift-inline"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h13v7a6 6 0 0 1-12 0V3m12 2h2a3 3 0 0 1 0 6h-2M3 21h17"/></svg><span data-i18n="shift_pause">Pausa</span><span id="pauseValue">30 min</span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div class="field shift-inline"><label for="breakMinutes" data-i18n="f_pause">Pausa (minuti)</label><input id="breakMinutes" type="number" inputmode="numeric" min="0" max="1440" step="1" value="30" required></div>
-        <div class="ore-pause"><button class="btn secondary small" type="button" data-pause="0">0m</button><button class="btn secondary small" type="button" data-pause="15">15m</button><button class="btn secondary small" type="button" data-pause="30">30m</button><button class="btn secondary small" type="button" data-pause="60">60m</button></div>
+        <summary class="shift-inline"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h13v7a6 6 0 0 1-12 0V3m12 2h2a3 3 0 0 1 0 6h-2M3 21h17"/></svg><span data-i18n="shift_pause">Pausa</span><span id="pauseValue">00:30</span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="field shift-inline"><label for="breakMinutes" data-i18n="shift_pause">Pausa</label><input id="breakMinutes" type="text" placeholder="00:00" value="00:30" required></div>
+        <div class="ore-pause"><button class="btn secondary small" type="button" data-pause="0">00:00</button><button class="btn secondary small" type="button" data-pause="15">00:15</button><button class="btn secondary small" type="button" data-pause="30">00:30</button><button class="btn secondary small" type="button" data-pause="60">01:00</button></div>
       </details>
       <div class="field shift-inline note-field"><label for="extraNote"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5"/></svg><span data-i18n="f_note">Nota</span></label><input id="extraNote" type="text" maxlength="120" data-i18n-ph="ph_note"></div>
       <button class="savebtn" type="submit" id="saveBtn">Salva turno</button>
@@ -375,7 +375,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   <div class="panel" style="padding:12px 14px"><div class="grid jw-sources"><div class="field"><label data-i18n="jw_eff" for="jwSelectE">Effettive</label><select id="jwSelectE"></select></div><div class="field"><label data-i18n="jw_off" for="jwSelectO">Ufficiali</label><select id="jwSelectO"></select></div></div><table class="jwt"><thead><tr><th id="jwThM"></th><th id="jwThE"></th><th id="jwThO"></th><th id="jwThD"></th></tr></thead><tbody id="jwBody"></tbody></table></div>
   <div class="panel">
     <div class="row"><div><strong data-i18n="jw_tot">Ore totali</strong><div class="lbl" data-i18n="jw_totSub"></div></div><div class="jwsums"><span class="lbl" data-i18n="jw_diff">Diff.</span><span id="jwSD"></span></div></div>
-    <div class="row" style="margin-top:14px;align-items:center"><label for="jwPaid" data-i18n="jw_paid" style="font-weight:700"></label><span><input id="jwPaid" class="jwin" inputmode="decimal" placeholder="0,00" style="width:100px"> h</span></div>
+    <div class="row" style="margin-top:14px;align-items:center"><label for="jwPaid" data-i18n="jw_paid" style="font-weight:700"></label><span><input id="jwPaid" class="jwin" inputmode="text" placeholder="00:00" style="width:100px"></span></div>
     <div class="row" style="margin-top:14px;align-items:center"><div><strong data-i18n="jw_rem"></strong><div class="lbl" data-i18n="jw_remSub"></div></div><strong id="jwRem" style="font-size:26px"></strong></div>
   </div><button class="btn" id="annualDirect" type="button" style="width:100%">Esporta bilancio PDF</button>
 </section>
@@ -487,16 +487,16 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       prev_m:'Mese precedente', next_m:'Mese successivo', prev_y:'Anno precedente', next_y:'Anno successivo', shifts:'Turni', total_hours:'Ore totali', days_worked:'Giorni lavorati', days_abbr:'gg',
       exp_title:'Esporta e salva', exp_month:'Mese da esportare', backup:'Salva backup', import:'Importa backup', settings:'Impostazioni', week_goal:'Obiettivo settimanale (ore)', lang_label:'Lingua',
       export_note:'I dati restano in questo browser: crea ogni tanto un backup JSON.', last_backup:d=>`Ultimo backup JSON: ${d}. Ripetilo periodicamente.`,
-      shifts_today:(n,l)=>`${n} turno/i · ${l}`, goal_over:(d,h)=>`+${d} oltre l’obiettivo di ${h}h`, goal_left:(d,h)=>`${d} all’obiettivo di ${h}h`,
-      default_job:'Turno di lavoro', entry_meta:(s,e,p,n)=>`${s}–${e}, pausa ${p} min${n?', '+n:''}`, edit:'Modifica', del:'Elimina', del_sure:'Confermi?', exp_job:'Lavoro', all_jobs:'Tutti i lavori', names_title:'Nomi dei lavori', names_hint:'Rinomina, aggiungi o rimuovi i lavori: usa il nome del cantiere o del datore di lavoro. Gli orari si compilano da soli quando tocchi il pulsante.', add_job:'+ Aggiungi lavoro', remove:'Rimuovi', eg:'Es. ', preview:'Anteprima PDF', close:'Chiudi', save_pdf:'Salva PDF', sync_title:'Backup e account', sync_hint:'Salva turni e riassunto in privato nel tuo account Google e li tiene aggiornati su tutti i dispositivi dove apri questa app con lo stesso account.', sync_on:'Attiva sincronizzazione', sync_off_btn:'Disattiva', sync_now:'Sincronizza ora', st_off:'Non attiva: i dati restano solo in questo browser.', st_busy:'Backup e account in corso...', st_ok:h=>`Sincronizzato alle ${h}.`, st_unavail:'Servizio cloud non disponibile: controlla la connessione e riprova.', st_err:c=>`Backup e account non riuscita${c?' ('+c+')':''}. Riprova più tardi.`, job1:'Lavoro 1', job2:'Lavoro 2', job3:'Lavoro 3', save_names:'Salva', cancel:'Annulla', names_saved:'Nomi aggiornati.', tagline:'Le tue ore di lavoro', del_confirm:'Eliminare definitivamente questo turno?', empty_month:'Nessun turno registrato per questo mese.',
-      shortcut_msg:'Orari compilati: controlla la data e salva.', edit_msg:'Modifica i dati e premi «Salva modifiche».', err_invalid:'Inserisci data, entrata e uscita valide.', err_pause:'La pausa deve essere un numero intero tra 0 e 1440 minuti.', err_pause_long:'La pausa deve essere inferiore alla durata del turno.',
+      shifts_today:(n,l)=>`${n} turno/i · ${l}`, goal_over:(d,h)=>`+${d} oltre l’obiettivo di ${h}`, goal_left:(d,h)=>`${d} all’obiettivo di ${h}`,
+      default_job:'Turno di lavoro', entry_meta:(s,e,p,n)=>`${s}–${e}, pausa ${p}${n?', '+n:''}`, edit:'Modifica', del:'Elimina', del_sure:'Confermi?', exp_job:'Lavoro', all_jobs:'Tutti i lavori', names_title:'Nomi dei lavori', names_hint:'Rinomina, aggiungi o rimuovi i lavori: usa il nome del cantiere o del datore di lavoro. Gli orari si compilano da soli quando tocchi il pulsante.', add_job:'+ Aggiungi lavoro', remove:'Rimuovi', eg:'Es. ', preview:'Anteprima PDF', close:'Chiudi', save_pdf:'Salva PDF', sync_title:'Backup e account', sync_hint:'Salva turni e riassunto in privato nel tuo account Google e li tiene aggiornati su tutti i dispositivi dove apri questa app con lo stesso account.', sync_on:'Attiva sincronizzazione', sync_off_btn:'Disattiva', sync_now:'Sincronizza ora', st_off:'Non attiva: i dati restano solo in questo browser.', st_busy:'Backup e account in corso...', st_ok:h=>`Sincronizzato alle ${h}.`, st_unavail:'Servizio cloud non disponibile: controlla la connessione e riprova.', st_err:c=>`Backup e account non riuscita${c?' ('+c+')':''}. Riprova più tardi.`, job1:'Lavoro 1', job2:'Lavoro 2', job3:'Lavoro 3', save_names:'Salva', cancel:'Annulla', names_saved:'Nomi aggiornati.', tagline:'Le tue ore di lavoro', del_confirm:'Eliminare definitivamente questo turno?', empty_month:'Nessun turno registrato per questo mese.',
+      shortcut_msg:'Orari compilati: controlla la data e salva.', edit_msg:'Modifica i dati e premi «Salva modifiche».', err_invalid:'Inserisci data, entrata e uscita valide.', err_pause:'Inserisci la pausa in ore e minuti, per esempio 00:30 (massimo 24:00).', err_pause_long:'La pausa deve essere inferiore alla durata del turno.',
       dup:'Esiste già un turno identico in questa data. Premi di nuovo «Salva turno» per aggiungerlo comunque.', shift_saved:h=>`Turno salvato: ${h} ore nette.`, save_err:'Impossibile salvare i dati. Esporta subito un backup JSON e verifica lo spazio disponibile nel browser.',
       backup_done:'Backup JSON creato. Scegli la cartella Download o un’altra posizione proposta dal dispositivo.', import_err_list:'Il file non contiene un elenco di turni.', import_err_shift:'Il backup contiene un turno non valido.', import_err_pause:'Pausa non valida nel backup.',
       import_confirm:n=>`Importare ${n} turni? I dati attuali con lo stesso ID saranno aggiornati; gli altri saranno mantenuti.`, import_ok:n=>`Importazione completata: ${n} turni letti.`, import_fail:'Importazione non riuscita: ',
-      nothing:'Non ci sono turni da esportare per il mese e il lavoro selezionati.', csv_done:'CSV creato (separatore «;», si apre in Excel).', csv_cols:['Data','Lavoro / sede','Entrata','Uscita','Pausa (min)','Ore nette','Nota'], csv_total:'Totale',
+      nothing:'Non ci sono turni da esportare per il mese e il lavoro selezionati.', csv_done:'CSV creato (separatore «;», si apre in Excel).', csv_cols:['Data','Lavoro / sede','Entrata','Uscita','Pausa (hh:mm)','Ore nette','Nota'], csv_total:'Totale',
       pdf_nolib:'Libreria PDF non disponibile: controlla la connessione Internet e riprova.', pdf_done:'PDF generato. Puoi salvarlo nella cartella Download o scegliere un’altra posizione.',
       days_short:['Dom','Lun','Mar','Mer','Gio','Ven','Sab'], shift_word:'Turno', pdf_sub:'Riepilogo ore lavorate', pdf_s1:'Giorni lavorati', pdf_s2:'Media per giorno lavorato', pdf_s3:'Weekend lavorati', pdf_total_small:'ore totali',
-      pdf_cols:['Giorno','Lavoro','Entrata','Uscita','Pausa (min)','Ore'], pdf_foot:'Totale ore', lg1:'Feriale lavorato', lg2:'Feriale a 00:00', lg3:'Sabato', lg4:'Domenica', pdf_bar:'La barra mostra le ore del giorno', pdf_gen:'Generato il '
+      pdf_cols:['Giorno','Lavoro','Entrata','Uscita','Pausa (hh:mm)','Ore'], pdf_foot:'Totale ore', lg1:'Feriale lavorato', lg2:'Feriale a 00:00', lg3:'Sabato', lg4:'Domenica', pdf_bar:'La barra mostra le ore del giorno', pdf_gen:'Generato il '
     },
     fr: {
       nav_log:'Enregistrer', nav_hist:'Historique', nav_exp:'Exporter', today:'Aujourd’hui', none_today:'Aucun poste enregistré aujourd’hui', this_week:'Cette semaine', this_month:'Ce mois-ci',
@@ -505,16 +505,16 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       prev_m:'Mois précédent', next_m:'Mois suivant', prev_y:'Année précédente', next_y:'Année suivante', shifts:'Postes', total_hours:'Heures totales', days_worked:'Jours travaillés', days_abbr:'j',
       exp_title:'Exporter et sauvegarder', exp_month:'Mois à exporter', backup:'Sauvegarder', import:'Importer une sauvegarde', settings:'Paramètres', week_goal:'Objectif hebdomadaire (heures)', lang_label:'Langue',
       export_note:'Les données restent dans ce navigateur : faites de temps en temps une sauvegarde JSON.', last_backup:d=>`Dernière sauvegarde JSON : ${d}. Répétez-la régulièrement.`,
-      shifts_today:(n,l)=>`${n} poste(s) · ${l}`, goal_over:(d,h)=>`+${d} au-dessus de l’objectif de ${h} h`, goal_left:(d,h)=>`${d} avant l’objectif de ${h} h`,
-      default_job:'Poste de travail', entry_meta:(s,e,p,n)=>`${s}–${e}, pause ${p} min${n?', '+n:''}`, edit:'Modifier', del:'Supprimer', del_sure:'Confirmer ?', exp_job:'Travail', all_jobs:'Tous les travaux', names_title:'Noms des travaux', names_hint:'Renommez, ajoutez ou retirez des travaux : utilisez le nom du chantier ou de l’employeur. Les horaires se remplissent seuls quand vous touchez le bouton.', add_job:'+ Ajouter un travail', remove:'Retirer', eg:'Ex. ', preview:'Aperçu PDF', close:'Fermer', save_pdf:'Enregistrer le PDF', sync_title:'Synchronisation', sync_hint:'Enregistre vos postes et le résumé en privé dans votre compte Google et les garde à jour sur tous les appareils où vous ouvrez cette app avec le même compte.', sync_on:'Activer la synchronisation', sync_off_btn:'Désactiver', sync_now:'Synchroniser maintenant', st_off:'Inactive : les données restent seulement dans ce navigateur.', st_busy:'Synchronisation en cours...', st_ok:h=>`Synchronisé à ${h}.`, st_unavail:'Indisponible ici : ouvrez l’app depuis le lien sur claude.ai avec votre compte.', st_err:c=>`Échec de la synchronisation${c?' ('+c+')':''}. Réessayez plus tard.`, job1:'Travail 1', job2:'Travail 2', job3:'Travail 3', save_names:'Enregistrer', cancel:'Annuler', names_saved:'Noms mis à jour.', tagline:'Vos heures de travail', del_confirm:'Supprimer définitivement ce poste ?', empty_month:'Aucun poste enregistré pour ce mois.',
-      shortcut_msg:'Horaires remplis : vérifiez la date et enregistrez.', edit_msg:'Modifiez les données et appuyez sur « Enregistrer les modifications ».', err_invalid:'Saisissez une date, une heure de début et de fin valides.', err_pause:'La pause doit être un nombre entier entre 0 et 1440 minutes.', err_pause_long:'La pause doit être inférieure à la durée du poste.',
-      dup:'Un poste identique existe déjà à cette date. Appuyez de nouveau sur « Enregistrer le poste » pour l’ajouter quand même.', shift_saved:h=>`Poste enregistré : ${h} heures nettes.`, save_err:'Impossible d’enregistrer les données. Exportez tout de suite une sauvegarde JSON et vérifiez l’espace disponible du navigateur.',
+      shifts_today:(n,l)=>`${n} poste(s) · ${l}`, goal_over:(d,h)=>`+${d} au-dessus de l’objectif de ${h}`, goal_left:(d,h)=>`${d} avant l’objectif de ${h}`,
+      default_job:'Poste de travail', entry_meta:(s,e,p,n)=>`${s}–${e}, pause ${p}${n?', '+n:''}`, edit:'Modifier', del:'Supprimer', del_sure:'Confirmer ?', exp_job:'Travail', all_jobs:'Tous les travaux', names_title:'Noms des travaux', names_hint:'Renommez, ajoutez ou retirez des travaux : utilisez le nom du chantier ou de l’employeur. Les horaires se remplissent seuls quand vous touchez le bouton.', add_job:'+ Ajouter un travail', remove:'Retirer', eg:'Ex. ', preview:'Aperçu PDF', close:'Fermer', save_pdf:'Enregistrer le PDF', sync_title:'Synchronisation', sync_hint:'Enregistre vos postes et le résumé en privé dans votre compte Google et les garde à jour sur tous les appareils où vous ouvrez cette app avec le même compte.', sync_on:'Activer la synchronisation', sync_off_btn:'Désactiver', sync_now:'Synchroniser maintenant', st_off:'Inactive : les données restent seulement dans ce navigateur.', st_busy:'Synchronisation en cours...', st_ok:h=>`Synchronisé à ${h}.`, st_unavail:'Indisponible ici : ouvrez l’app depuis le lien sur claude.ai avec votre compte.', st_err:c=>`Échec de la synchronisation${c?' ('+c+')':''}. Réessayez plus tard.`, job1:'Travail 1', job2:'Travail 2', job3:'Travail 3', save_names:'Enregistrer', cancel:'Annuler', names_saved:'Noms mis à jour.', tagline:'Vos heures de travail', del_confirm:'Supprimer définitivement ce poste ?', empty_month:'Aucun poste enregistré pour ce mois.',
+      shortcut_msg:'Horaires remplis : vérifiez la date et enregistrez.', edit_msg:'Modifiez les données et appuyez sur « Enregistrer les modifications ».', err_invalid:'Saisissez une date, une heure de début et de fin valides.', err_pause:'Saisissez la pause en heures et minutes, par exemple 00:30 (maximum 24:00).', err_pause_long:'La pause doit être inférieure à la durée du poste.',
+      dup:'Un poste identique existe déjà à cette date. Appuyez de nouveau sur « Enregistrer le poste » pour l’ajouter quand même.', shift_saved:h=>`Poste enregistré : ${h}eures nettes.`, save_err:'Impossible d’enregistrer les données. Exportez tout de suite une sauvegarde JSON et vérifiez l’espace disponible du navigateur.',
       backup_done:'Sauvegarde JSON créée. Choisissez le dossier Téléchargements ou un autre emplacement proposé par l’appareil.', import_err_list:'Le fichier ne contient pas de liste de postes.', import_err_shift:'La sauvegarde contient un poste invalide.', import_err_pause:'Pause invalide dans la sauvegarde.',
       import_confirm:n=>`Importer ${n} postes ? Les données actuelles avec le même ID seront mises à jour ; les autres seront conservées.`, import_ok:n=>`Importation terminée : ${n} postes lus.`, import_fail:'Échec de l’importation : ',
-      nothing:'Aucun poste à exporter pour le mois et le travail sélectionnés.', csv_done:'CSV créé (séparateur « ; », s’ouvre dans Excel).', csv_cols:['Date','Travail / site','Début','Fin','Pause (min)','Heures nettes','Note'], csv_total:'Total',
+      nothing:'Aucun poste à exporter pour le mois et le travail sélectionnés.', csv_done:'CSV créé (séparateur « ; », s’ouvre dans Excel).', csv_cols:['Date','Travail / site','Début','Fin','Pause (hh:mm)','Heures nettes','Note'], csv_total:'Total',
       pdf_nolib:'Bibliothèque PDF indisponible : vérifiez la connexion Internet et réessayez.', pdf_done:'PDF généré. Vous pouvez l’enregistrer dans Téléchargements ou choisir un autre emplacement.',
       days_short:['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'], shift_word:'Poste', pdf_sub:'Récapitulatif des heures travaillées', pdf_s1:'Jours travaillés', pdf_s2:'Moyenne par jour travaillé', pdf_s3:'Week-ends travaillés', pdf_total_small:'heures',
-      pdf_cols:['Jour','Travail','Début','Fin','Pause (min)','Heures'], pdf_foot:'Total heures', lg1:'Semaine travaillée', lg2:'Semaine à 00:00', lg3:'Samedi', lg4:'Dimanche', pdf_bar:'La barre montre les heures du jour', pdf_gen:'Généré le '
+      pdf_cols:['Jour','Travail','Début','Fin','Pause (hh:mm)','Heures'], pdf_foot:'Total heures', lg1:'Semaine travaillée', lg2:'Semaine à 00:00', lg3:'Samedi', lg4:'Dimanche', pdf_bar:'La barre montre les heures du jour', pdf_gen:'Généré le '
     },
     en: {
       nav_log:'Log', tagline:'Your work hours', nav_hist:'History', nav_exp:'Export', today:'Today', none_today:'No shift logged today', this_week:'This week', this_month:'This month',
@@ -523,17 +523,17 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       prev_m:'Previous month', next_m:'Next month', prev_y:'Previous year', next_y:'Next year', shifts:'Shifts', total_hours:'Total hours', days_worked:'Days worked', days_abbr:'d',
       exp_title:'Export and back up', exp_month:'Month to export', backup:'Save backup', import:'Import backup', settings:'Settings', week_goal:'Weekly target (hours)',
       export_note:'Data stays in this browser: make a JSON backup now and then.', last_backup:d=>`Last JSON backup: ${d}. Repeat it regularly.`,
-      shifts_today:(n,l)=>`${n} shift(s) · ${l}`, goal_over:(d,h)=>`+${d} over the ${h}h target`, goal_left:(d,h)=>`${d} to the ${h}h target`,
-      default_job:'Work shift', entry_meta:(s,e,p,n)=>`${s}–${e}, break ${p} min${n?', '+n:''}`, edit:'Edit', del:'Delete', del_sure:'Sure?', empty_month:'No shifts logged for this month.',
+      shifts_today:(n,l)=>`${n} shift(s) · ${l}`, goal_over:(d,h)=>`+${d} over the ${h} target`, goal_left:(d,h)=>`${d} to the ${h} target`,
+      default_job:'Work shift', entry_meta:(s,e,p,n)=>`${s}–${e}, break ${p}${n?', '+n:''}`, edit:'Edit', del:'Delete', del_sure:'Sure?', empty_month:'No shifts logged for this month.',
       exp_job:'Job', all_jobs:'All jobs', names_title:'Job names', names_hint:'Rename, add or remove jobs: use the name of the site or the employer. Times fill in automatically when you tap the button.', save_names:'Save', cancel:'Cancel', names_saved:'Names updated.', add_job:'+ Add job', remove:'Remove', eg:'E.g. ', preview:'PDF preview', close:'Close', save_pdf:'Save PDF', sync_title:'Sync', sync_hint:'Saves your shifts and summary privately in your Google account and keeps them up to date on every device where you open this app with the same account.', sync_on:'Turn on sync', sync_off_btn:'Turn off', sync_now:'Sync now', st_off:'Off: data stays only in this browser.', st_busy:'Syncing...', st_ok:h=>`Synced at ${h}.`, st_unavail:'Cloud service unavailable: check your connection and try again.', st_err:c=>`Sync failed${c?' ('+c+')':''}. Try again later.`,
-      shortcut_msg:'Times filled in: check the date and save.', edit_msg:'Edit the details and press “Save changes”.', err_invalid:'Enter a valid date, start and end time.', err_pause:'The break must be a whole number between 0 and 1440 minutes.', err_pause_long:'The break must be shorter than the shift.',
+      shortcut_msg:'Times filled in: check the date and save.', edit_msg:'Edit the details and press “Save changes”.', err_invalid:'Enter a valid date, start and end time.', err_pause:'Enter the break in hours and minutes, for example 00:30 (maximum 24:00).', err_pause_long:'The break must be shorter than the shift.',
       dup:'An identical shift already exists on this date. Press “Save shift” again to add it anyway.', shift_saved:h=>`Shift saved: ${h} net hours.`, save_err:'Could not save the data. Export a JSON backup right away and check the browser’s free space.',
       backup_done:'JSON backup created. Choose the Downloads folder or another location offered by your device.', import_err_list:'The file does not contain a list of shifts.', import_err_shift:'The backup contains an invalid shift.', import_err_pause:'Invalid break in the backup.',
       import_ok:n=>`Import complete: ${n} shifts read.`, import_fail:'Import failed: ',
-      nothing:'There are no shifts to export for the selected month and job.', csv_done:'CSV created (separator “;”, opens in Excel).', csv_cols:['Date','Job / site','Start','End','Break (min)','Net hours','Note'], csv_total:'Total',
+      nothing:'There are no shifts to export for the selected month and job.', csv_done:'CSV created (separator “;”, opens in Excel).', csv_cols:['Date','Job / site','Start','End','Break (hh:mm)','Net hours','Note'], csv_total:'Total',
       pdf_nolib:'PDF library unavailable: check your Internet connection and try again.', pdf_done:'PDF created. You can save it in Downloads or choose another location.',
       days_short:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], shift_word:'Shift', pdf_sub:'Summary of hours worked', pdf_s1:'Days worked', pdf_s2:'Average per day worked', pdf_s3:'Weekends worked', pdf_total_small:'total hours',
-      pdf_cols:['Day','Job','Start','End','Break (min)','Hours'], pdf_foot:'Total hours', lg1:'Weekday worked', lg2:'Weekday at 00:00', lg3:'Saturday', lg4:'Sunday', pdf_bar:'The bar shows the hours of the day', pdf_gen:'Generated on '
+      pdf_cols:['Day','Job','Start','End','Break (hh:mm)','Hours'], pdf_foot:'Total hours', lg1:'Weekday worked', lg2:'Weekday at 00:00', lg3:'Saturday', lg4:'Sunday', pdf_bar:'The bar shows the hours of the day', pdf_gen:'Generated on '
     },
     nl: {
       nav_log:'Invoeren', tagline:'Jouw werkuren', nav_hist:'Geschiedenis', nav_exp:'Exporteren', today:'Vandaag', none_today:'Vandaag geen dienst geregistreerd', this_week:'Deze week', this_month:'Deze maand',
@@ -542,17 +542,17 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       prev_m:'Vorige maand', next_m:'Volgende maand', prev_y:'Vorig jaar', next_y:'Volgend jaar', shifts:'Diensten', total_hours:'Totaal uren', days_worked:'Gewerkte dagen', days_abbr:'d',
       exp_title:'Exporteren en back-up', exp_month:'Te exporteren maand', backup:'Back-up opslaan', import:'Back-up importeren', settings:'Instellingen', week_goal:'Weekdoel (uren)',
       export_note:'De gegevens blijven in deze browser: maak af en toe een JSON-back-up.', last_backup:d=>`Laatste JSON-back-up: ${d}. Herhaal dit regelmatig.`,
-      shifts_today:(n,l)=>`${n} dienst(en) · ${l}`, goal_over:(d,h)=>`+${d} boven het doel van ${h} u`, goal_left:(d,h)=>`${d} tot het doel van ${h} u`,
-      default_job:'Werkdienst', entry_meta:(s,e,p,n)=>`${s}–${e}, pauze ${p} min${n?', '+n:''}`, edit:'Wijzigen', del:'Verwijderen', del_sure:'Zeker?', empty_month:'Geen diensten geregistreerd voor deze maand.',
+      shifts_today:(n,l)=>`${n} dienst(en) · ${l}`, goal_over:(d,h)=>`+${d} boven het doel van ${h}`, goal_left:(d,h)=>`${d} tot het doel van ${h}`,
+      default_job:'Werkdienst', entry_meta:(s,e,p,n)=>`${s}–${e}, pauze ${p}${n?', '+n:''}`, edit:'Wijzigen', del:'Verwijderen', del_sure:'Zeker?', empty_month:'Geen diensten geregistreerd voor deze maand.',
       exp_job:'Werk', all_jobs:'Alle werken', names_title:'Namen van de werken', names_hint:'Hernoem, voeg toe of verwijder werken: gebruik de naam van de bouwplaats of de werkgever. De tijden worden vanzelf ingevuld als je op de knop tikt.', save_names:'Opslaan', cancel:'Annuleren', names_saved:'Namen bijgewerkt.', add_job:'+ Werk toevoegen', remove:'Verwijderen', eg:'Bv. ', preview:'PDF-voorbeeld', close:'Sluiten', save_pdf:'PDF opslaan', sync_title:'Synchronisatie', sync_hint:'Slaat je diensten en de samenvatting privé op in je Google-account en houdt ze up-to-date op elk toestel waar je deze app met hetzelfde account opent.', sync_on:'Synchronisatie inschakelen', sync_off_btn:'Uitschakelen', sync_now:'Nu synchroniseren', st_off:'Uit: de gegevens blijven alleen in deze browser.', st_busy:'Synchroniseren...', st_ok:h=>`Gesynchroniseerd om ${h}.`, st_unavail:'Cloudservice niet beschikbaar: controleer je verbinding en probeer opnieuw.', st_err:c=>`Synchronisatie mislukt${c?' ('+c+')':''}. Probeer het later opnieuw.`,
-      shortcut_msg:'Tijden ingevuld: controleer de datum en sla op.', edit_msg:'Pas de gegevens aan en druk op “Wijzigingen opslaan”.', err_invalid:'Voer een geldige datum, begin- en eindtijd in.', err_pause:'De pauze moet een geheel getal zijn tussen 0 en 1440 minuten.', err_pause_long:'De pauze moet korter zijn dan de dienst.',
+      shortcut_msg:'Tijden ingevuld: controleer de datum en sla op.', edit_msg:'Pas de gegevens aan en druk op “Wijzigingen opslaan”.', err_invalid:'Voer een geldige datum, begin- en eindtijd in.', err_pause:'Voer de pauze in als uren en minuten, bijvoorbeeld 00:30 (maximaal 24:00).', err_pause_long:'De pauze moet korter zijn dan de dienst.',
       dup:'Er bestaat al een identieke dienst op deze datum. Druk opnieuw op “Dienst opslaan” om hem toch toe te voegen.', shift_saved:h=>`Dienst opgeslagen: ${h} netto uren.`, save_err:'De gegevens konden niet worden opgeslagen. Exporteer meteen een JSON-back-up en controleer de vrije ruimte van de browser.',
       backup_done:'JSON-back-up gemaakt. Kies de map Downloads of een andere locatie die je toestel voorstelt.', import_err_list:'Het bestand bevat geen lijst met diensten.', import_err_shift:'De back-up bevat een ongeldige dienst.', import_err_pause:'Ongeldige pauze in de back-up.',
       import_ok:n=>`Import voltooid: ${n} diensten gelezen.`, import_fail:'Import mislukt: ',
-      nothing:'Er zijn geen diensten om te exporteren voor de gekozen maand en het gekozen werk.', csv_done:'CSV gemaakt (scheidingsteken “;”, opent in Excel).', csv_cols:['Datum','Werk / locatie','Begin','Einde','Pauze (min)','Netto uren','Notitie'], csv_total:'Totaal',
+      nothing:'Er zijn geen diensten om te exporteren voor de gekozen maand en het gekozen werk.', csv_done:'CSV gemaakt (scheidingsteken “;”, opent in Excel).', csv_cols:['Datum','Werk / locatie','Begin','Einde','Pauze (hh:mm)','Netto uren','Notitie'], csv_total:'Totaal',
       pdf_nolib:'PDF-bibliotheek niet beschikbaar: controleer je internetverbinding en probeer opnieuw.', pdf_done:'PDF gemaakt. Je kunt hem opslaan in Downloads of een andere locatie kiezen.',
       days_short:['Zo','Ma','Di','Wo','Do','Vr','Za'], shift_word:'Dienst', pdf_sub:'Overzicht van gewerkte uren', pdf_s1:'Gewerkte dagen', pdf_s2:'Gemiddelde per gewerkte dag', pdf_s3:'Gewerkte weekends', pdf_total_small:'totaal uren',
-      pdf_cols:['Dag','Werk','Begin','Einde','Pauze (min)','Uren'], pdf_foot:'Totaal uren', lg1:'Werkdag gewerkt', lg2:'Werkdag op 00:00', lg3:'Zaterdag', lg4:'Zondag', pdf_bar:'De balk toont de uren van de dag', pdf_gen:'Gemaakt op '
+      pdf_cols:['Dag','Werk','Begin','Einde','Pauze (hh:mm)','Uren'], pdf_foot:'Totaal uren', lg1:'Werkdag gewerkt', lg2:'Werkdag op 00:00', lg3:'Zaterdag', lg4:'Zondag', pdf_bar:'De balk toont de uren van de dag', pdf_gen:'Gemaakt op '
     }
   };
   const JWT = {
@@ -797,7 +797,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
           <div class="jt">
             <label>${t('f_start')}<input class="js" data-i="${i}" type="time" value="${escapeHTML(j.s||'07:00')}"></label>
             <label>${t('f_end')}<input class="je" data-i="${i}" type="time" value="${escapeHTML(j.e||'15:30')}"></label>
-            <label>${t('shift_pause')}<input class="jp" data-i="${i}" type="number" min="0" max="1440" value="${Number(j.p??30)}"></label>
+            <label>${t('shift_pause')}<input class="jp" data-i="${i}" type="text" placeholder="00:00" value="${fmt(j.p??30)}"></label>
             <label>${t('job_color')}<input class="jc" data-i="${i}" type="color" value="${color}"></label>
           </div>
           <div class="job-fields-footer">
@@ -812,6 +812,15 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const openNames = () => { draft = jobs.map(j=>({...j,orig:j.n})); renderDraft(); $('sheet').classList.remove('hidden'); };
   const closeNames = () => $('sheet').classList.add('hidden');
   const saveNames = () => {
+    const invalidPause = draft.findIndex(job=>job.n.trim() && !validPause(job.p??30));
+    if (invalidPause>=0) {
+      const row = $('jobEditor').children[invalidPause];
+      row.open = true;
+      const input = row.querySelector('.jp');
+      input.setCustomValidity(t('err_pause'));
+      input.reportValidity();
+      return;
+    }
     const seen=new Set(), next=[], map={};
     draft.forEach(j=>{ const n=j.n.trim().slice(0,30); if(!n||seen.has(n.toLowerCase())) return; seen.add(n.toLowerCase()); next.push({n,s:j.s||'07:00',e:j.e||'15:30',p:Math.max(0,Math.min(1440,Number(j.p??30)||0)),c:j.c,a:j.a!==false}); if(j.orig&&j.orig!==n) map[j.orig]=n; });
     if(!next.length) return;
@@ -868,6 +877,11 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     if (end <= start) end += 1440; // uscita dopo mezzanotte
     return Math.max(0, end - start - Number(entry.pause || 0));
   };
+  const parsePause = value => {
+    const text = value.trim(), duration = /^(\d+):([0-5]\d)$/.exec(text);
+    return duration ? Number(duration[1])*60+Number(duration[2]) : /^\d+$/.test(text) ? Number(text) : NaN;
+  };
+  const validPause = minutes => Number.isInteger(minutes) && minutes>=0 && minutes<=1440;
   const fmt = minutes => {
     const n = Math.max(0, Math.round(minutes || 0));
     return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
@@ -944,17 +958,17 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   };
   const refreshMonth = () => {
     const month=currentMonth(), total=sum(entries.filter(e=>e.date.startsWith(month))), goal=weekTarget*4*60;
-    $('monthTotal').textContent=fmt(total); $('monthGoal').textContent=fmt(total)+' / '+fmt(goal)+' h'; $('monthBar').firstElementChild.style.width=Math.min(100,total/goal*100)+'%';
+    $('monthTotal').textContent=fmt(total); $('monthGoal').textContent=fmt(total)+' / '+fmt(goal); $('monthBar').firstElementChild.style.width=Math.min(100,total/goal*100)+'%';
     const date = $('workDate').value;
     $('workDateDisplay').textContent = date ? dayLabel(date) : '—';
-    const start = $('startTime').value, end = $('endTime').value, pause = $('breakMinutes').value;
+    const start = $('startTime').value, end = $('endTime').value, pause = parsePause($('breakMinutes').value);
     $('startTimeDisplay').textContent = start || '—';
     $('endTimeDisplay').textContent = end || '—';
-    $('pauseValue').textContent = (pause || '0')+' min';
-    $('liveTotal').textContent = start && end ? fmt(durationMinutes({start,end,pause})) : '--:--';
+    $('pauseValue').textContent = validPause(pause) ? fmt(pause) : '--:--';
+    $('liveTotal').textContent = start && end && validPause(pause) ? fmt(durationMinutes({start,end,pause})) : '--:--';
     $('shiftTitle').textContent = $('job').value.trim() || t('f_job');
     document.querySelectorAll('#chips [data-shortcut]').forEach(b=>b.classList.toggle('on',jobs[+b.dataset.shortcut]?.n===$('job').value));
-    document.querySelectorAll('[data-pause]').forEach(b=>b.classList.toggle('on',b.dataset.pause===$('breakMinutes').value));
+    document.querySelectorAll('[data-pause]').forEach(b=>b.classList.toggle('on',Number(b.dataset.pause)===pause));
   };
   const refresh = () => {
     const today = todayISO(), month = currentMonth(), weekStart = mondayOf(today);
@@ -965,10 +979,10 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const dp=Math.min(1,sum(todayEntries)/(weekTarget*12));
     $('todayBar').firstElementChild.style.width = dp*100+'%';
     $('todayBar').classList.toggle('over',dp>=1);
-    $('dailyGoal').textContent = ({it:'Obiettivo',fr:'Objectif',en:'Target',nl:'Doel'})[lang]+' '+fmt(weekTarget*12); $('todayDetail').textContent = sum(todayEntries)>=weekTarget*12?t('goal_over',fmt(sum(todayEntries)-weekTarget*12),weekTarget/5):t('goal_left',fmt(weekTarget*12-sum(todayEntries)),weekTarget/5);
+    $('dailyGoal').textContent = ({it:'Obiettivo',fr:'Objectif',en:'Target',nl:'Doel'})[lang]+' '+fmt(weekTarget*12); $('todayDetail').textContent = sum(todayEntries)>=weekTarget*12?t('goal_over',fmt(sum(todayEntries)-weekTarget*12),fmt(weekTarget*12)):t('goal_left',fmt(weekTarget*12-sum(todayEntries)),fmt(weekTarget*12));
     const wm=sum(entries.filter(e=>e.date>=weekStart && e.date<=today)), goal=weekTarget*60;
     $('weekTotal').textContent = fmt(wm);
-    $('weekGoal').textContent = fmt(wm)+' / '+fmt(goal)+' h';
+    $('weekGoal').textContent = fmt(wm)+' / '+fmt(goal);
     $('weekBar').firstElementChild.style.width = Math.min(100,wm/goal*100)+'%'; $('weekBar').classList.toggle('over',wm>=goal);
     refreshMonth();
     renderList(); renderYear(); fillJobs(); jwRender();
@@ -988,26 +1002,26 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       <div class="history-day-head"><h3 class="cap">${escapeHTML(dayLabel(date))}</h3><strong>${fmt(sum(shifts))}</strong></div>
       ${shifts.map(e => `
       <article class="entry" style="--jc:${e.job?jobCss(e.job):'var(--line)'}">
-      <div class="entry-main"><div class="entry-title">${escapeHTML(e.job || t('default_job'))}</div><div class="entry-meta">${t('entry_meta',e.start,e.end,Number(e.pause),e.note?escapeHTML(e.note):'')}</div></div>
+      <div class="entry-main"><div class="entry-title">${escapeHTML(e.job || t('default_job'))}</div><div class="entry-meta">${t('entry_meta',e.start,e.end,fmt(e.pause),e.note?escapeHTML(e.note):'')}</div></div>
       <div class="entry-side"><div class="entry-hours">${fmt(durationMinutes(e))}</div><div class="actions"><button class="btn secondary small" type="button" data-edit="${e.id}">${t('edit')}</button><button class="btn danger small" type="button" data-delete="${e.id}">${t('del')}</button></div></div>
       </article>`).join('')}</section>`).join('') : '<div class="empty">'+t('empty_month')+'</div>';
   };
   const resetForm = () => {
     $('entryForm').reset(); $('editId').value=''; $('workDate').value=todayISO();
-    $('startTime').value='07:00'; $('endTime').value='15:30'; $('breakMinutes').value='30';
+    $('startTime').value='07:00'; $('endTime').value='15:30'; $('breakMinutes').value='00:30';
     setShortcut(0, false);
     $('formMessage').textContent=''; resetSaveBtn();
   };
   const setShortcut = (i, announce = true) => {
     const jb=jobs[i]; if(!jb) return;
-    $('job').value=jb.n; if(jb.a!==false){$('startTime').value=jb.s; $('endTime').value=jb.e; $('breakMinutes').value=String(jb.p??30);}
+    $('job').value=jb.n; if(jb.a!==false){$('startTime').value=jb.s; $('endTime').value=jb.e; $('breakMinutes').value=fmt(jb.p??30);}
     if (announce) $('formMessage').textContent=t('shortcut_msg');
     resetSaveBtn();
   };
   const validateForm = () => {
-    const date=$('workDate').value, start=$('startTime').value, end=$('endTime').value, pause=Number($('breakMinutes').value);
+    const date=$('workDate').value, start=$('startTime').value, end=$('endTime').value, pause=parsePause($('breakMinutes').value);
     if (!date || parseTime(start)<0 || parseTime(end)<0) return t('err_invalid');
-    if (!Number.isInteger(pause) || pause<0 || pause>1440) return t('err_pause');
+    if (!validPause(pause)) return t('err_pause');
     let gross=parseTime(end)-parseTime(start); if(gross<=0) gross+=1440;
     if (gross-pause<=0) return t('err_pause_long');
     return '';
@@ -1031,7 +1045,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const error=validateForm();
     if(error){$('formMessage').textContent=error;return false;}
     const id=$('editId').value || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random());
-    const item={id,date:$('workDate').value,job:$('job').value.trim(),start:$('startTime').value,end:$('endTime').value,pause:Number($('breakMinutes').value),note:$('extraNote').value.trim(),u:Date.now()};
+    const item={id,date:$('workDate').value,job:$('job').value.trim(),start:$('startTime').value,end:$('endTime').value,pause:parsePause($('breakMinutes').value),note:$('extraNote').value.trim(),u:Date.now()};
     const clash=overlapOf(item); if(clash){ showOverlap(clash,item); return false; } hideOverlap();
     const sig=[item.date,item.start,item.end,item.job].join('|');
     if(!$('editId').value && entries.some(e=>e.date===item.date&&e.start===item.start&&e.end===item.end&&e.job===item.job) && dupSig!==sig){ dupSig=sig; $('formMessage').textContent=t('dup'); return false; }
@@ -1049,7 +1063,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const editEntry = id => {
     const e=entries.find(x=>x.id===id); if(!e)return;
     $('editId').value=e.id; $('workDate').value=e.date; $('job').value=e.job;
-    $('startTime').value=e.start; $('endTime').value=e.end; $('breakMinutes').value=e.pause; $('extraNote').value=e.note;
+    $('startTime').value=e.start; $('endTime').value=e.end; $('breakMinutes').value=fmt(e.pause); $('extraNote').value=e.note;
     $('formMessage').textContent=t('edit_msg'); resetSaveBtn();
     show('log'); window.scrollTo({top:0,behavior:'smooth'});
   };
@@ -1081,7 +1095,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const job=$('pdfJob').value, list=entries.filter(e=>e.date.startsWith(month)&&(!job||e.job===job)).sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
     if(!list.length){$('exportMessage').textContent=t('nothing');return;}
     const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
-    const rows=[t('csv_cols'),...list.map(e=>[e.date,e.job,e.start,e.end,e.pause,fmt(durationMinutes(e)),e.note]),[t('csv_total'),'','','','',fmt(sum(list)),'']];
+    const rows=[t('csv_cols'),...list.map(e=>[e.date,e.job,e.start,e.end,fmt(e.pause),fmt(durationMinutes(e)),e.note]),[t('csv_total'),'','','','',fmt(sum(list)),'']];
     downloadBlob(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),`shift-${month}${jobSlug(job)}.csv`);
     $('exportMessage').textContent=t('csv_done');
   };
@@ -1100,7 +1114,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       const day=list.filter(e=>e.date===iso), mins=sum(day);
       if(mins>0){worked++; if(dow===0||dow===6) weekendWorked++;}
       maxDay=Math.max(maxDay,mins);
-      rows.push([`${String(d).padStart(2,'0')}  ${names[dow]}`, day.length?[...new Set(day.map(e=>e.job||t('shift_word')))].join(' + '):'', day.length?day[0].start:'-', day.length?day[day.length-1].end:'-', day.length?String(day.reduce((t,e)=>t+Number(e.pause||0),0)):'-', fmt(mins)]);
+      rows.push([`${String(d).padStart(2,'0')}  ${names[dow]}`, day.length?[...new Set(day.map(e=>e.job||t('shift_word')))].join(' + '):'', day.length?day[0].start:'-', day.length?day[day.length-1].end:'-', day.length?fmt(day.reduce((t,e)=>t+Number(e.pause||0),0)):'-', fmt(mins)]);
       meta.push({dow,worked:mins>0,mins,col:day.length?hexRGB(jobHex(day[0].job||'')):null});
     }
     const total=sum(list), scale=Math.max(480,maxDay), frac=Math.min(1,total/(weekTarget*60*days/7));
@@ -1198,12 +1212,24 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const jwRow=(y,yr,i)=>({e:jwValue(y,yr,i,'e'),o:jwValue(y,yr,i,'o')});
   const jwOptions=(id,k)=>{const el=$(id),y=jwY(),src=jwSource(y,k);el.replaceChildren();const names=[...new Set([...jobs.map(j=>j.n),...entries.map(e=>e.job),src].filter(Boolean))];el.add(new Option(({it:'Manuale',fr:'Manuel',en:'Manual',nl:'Handmatig'})[lang],''));names.forEach(n=>el.add(new Option(n,n)));el.value=src;};
   const jwNum = v => { const n=parseFloat(String(v).replace(',','.')); return isFinite(n)?n:0; };
-  const jwFmt = n => n.toLocaleString(loc(), {minimumFractionDigits:2, maximumFractionDigits:2});
-  const jwSgn = n => (n>0?'+':'')+jwFmt(n);
-  const jwCls = n => n>0.004?'jw-pos':n<-0.004?'jw-neg':'jw-zero';
-  const jwInp = v => v ? String(v).replace('.', lang==='en'?'.':',') : '';
+  const jwParseInput = value => {
+    const text = value.trim();
+    if (!text) return 0;
+    const duration = /^([+-]?)(\d+):([0-5]\d)$/.exec(text);
+    if (duration) {
+      const hours = Number(duration[2]) + Number(duration[3])/60;
+      return Number.isFinite(hours) ? (duration[1]==='-' ? -hours : hours) : null;
+    }
+    if (!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(text)) return null;
+    const hours = Number(text.replace(',','.'));
+    return Number.isFinite(hours) ? hours : null;
+  };
+  const jwFmt = n => (Math.round(Math.abs(n)*60)>0 && n<0?'-':'')+fmt(Math.abs(n)*60);
+  const jwSgn = n => (Math.round(n*60)>0?'+':'')+jwFmt(n);
+  const jwCls = n => Math.round(Math.abs(n)*60)===0?'jw-zero':n>0?'jw-pos':'jw-neg';
+  const jwInp = v => v ? jwFmt(v) : '';
   const jwEsc = x => String(x).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  (() => { let h=''; for(let i=0;i<12;i++) h+='<tr data-i="'+i+'"><td></td><td class="jwe"><input inputmode="decimal" data-k="e" placeholder="0,00"></td><td class="jwo"><input inputmode="decimal" data-k="o" placeholder="0,00"></td><td></td></tr>'; $('jwBody').innerHTML=h; })();
+  (() => { let h=''; for(let i=0;i<12;i++) h+='<tr data-i="'+i+'"><td></td><td class="jwe"><input inputmode="text" data-k="e" placeholder="00:00"></td><td class="jwo"><input inputmode="text" data-k="o" placeholder="00:00"></td><td></td></tr>'; $('jwBody').innerHTML=h; })();
   function jwRowDiff(i){ const m=jwRow(jwY(),jwYear,i), d=m.e-m.o, c=$('jwBody').rows[i].cells[3], has=m.e||m.o; c.textContent=jwSgn(d); c.className=has?jwCls(d):'jw-zero'; }
   function jwTotals(){ const y=jwY(); let e=0,o=0; for(let i=0;i<12;i++){const m=jwRow(y,jwYear,i);e+=m.e;o+=m.o;} const d=e-o, r=d-y.paid;
     $('jwSE').textContent=jwFmt(e); $('jwSO').textContent=jwFmt(o); $('jwSD').textContent=jwSgn(d); $('jwSD').className=jwCls(d);
@@ -1227,9 +1253,25 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     ys.innerHTML=[...set].sort((a,b)=>a-b).map(y=>'<option value="'+y+'">'+y+'</option>').join(''); ys.value=ky; if(!ys.value) ys.value=String(jwYear);
     const mm=t('jw_m'); ms.innerHTML='<option value="11">'+jwEsc(t('jw_allYear'))+'</option>'+mm.slice(0,11).map((n,i)=>'<option value="'+i+'">'+jwEsc(n)+'</option>').join(''); ms.value=km; }
   const jwSetYear = v => { const n=Math.round(Number(v)); if(n>=2000&&n<=2100){ jwYear=n; jwRender(); } else $('jwYear').value=jwYear; };
-  jwOn('jwBody', 'input', e => { const i=e.target.closest('tr'); if(!i) return; const n=+i.dataset.i; jwY().m[n][e.target.dataset.k]=jwNum(e.target.value); jwY().m[n].u=Date.now(); jwRowDiff(n); jwTotals(); jwSave(); });
+  jwOn('jwBody', 'input', e => {
+    const row = e.target.closest('tr'), value = jwParseInput(e.target.value);
+    if (!row || value===null) return;
+    const i = Number(row.dataset.i), month = jwY().m[i];
+    month[e.target.dataset.k] = value;
+    month.u = Date.now();
+    jwRowDiff(i); jwTotals(); jwSave();
+  });
+  jwOn('jwBody', 'focusout', e => {
+    const row = e.target.closest('tr');
+    if (row && !e.target.readOnly) e.target.value = jwInp(jwY().m[Number(row.dataset.i)][e.target.dataset.k]);
+  });
   for(const [id,k] of [['jwSelectE','srcE'],['jwSelectO','srcO']])jwOn(id,'change',e=>{jwY()[k]=e.target.value;jwY().sourceU=Date.now();jwSave();jwRender();});
-  jwOn('jwPaid', 'input', e => { jwY().paid=jwNum(e.target.value); jwY().pu=Date.now(); jwTotals(); jwSave(); });
+  jwOn('jwPaid', 'input', e => {
+    const value = jwParseInput(e.target.value);
+    if (value===null) return;
+    jwY().paid=value; jwY().pu=Date.now(); jwTotals(); jwSave();
+  });
+  jwOn('jwPaid', 'blur', e => { e.target.value=jwInp(jwY().paid); });
   jwOn('jwPrev', 'click', () => jwSetYear(jwYear-1));
   jwOn('jwNext', 'click', () => jwSetYear(jwYear+1));
   jwOn('jwYear', 'change', e => jwSetYear(e.target.value));
@@ -1310,7 +1352,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
         doc.setTextColor(...ACC); doc.text(jwFmt(D.e),137,ly2+8,{align:'right'});
         doc.setTextColor(47,111,224); doc.text(jwFmt(D.o),164,ly2+8,{align:'right'});
         doc.setTextColor(...RC(D.d)); doc.text(jwSgn(D.d),191,ly2+8,{align:'right'});
-        doc.setFontSize(11); doc.setTextColor(...INK); doc.text(t('jw_paid'),19,ly2+21); doc.text(jwFmt(D.paid)+' h',191,ly2+21,{align:'right'});
+        doc.setFontSize(11); doc.setTextColor(...INK); doc.text(t('jw_paid'),19,ly2+21); doc.text(jwFmt(D.paid),191,ly2+21,{align:'right'});
         doc.setFontSize(12); doc.text(t('jw_rem'),19,ly2+30);
         doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.setTextColor(...MUT); doc.text(t('jw_remSub'),19,ly2+34.5);
         doc.setFont('helvetica','bold'); doc.setFontSize(17); doc.setTextColor(...RC(D.r)); doc.text(jwSgn(D.r),191,ly2+33,{align:'right'});
@@ -1391,17 +1433,23 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const input = e.target, job = draft[Number(input.dataset.i)];
     const field = {jn:'n',js:'s',je:'e',jp:'p',jc:'c',ja:'a'}[input.className];
     if (!job || !field) return;
-    job[field] = field==='a' ? input.checked : input.value;
+    job[field] = field==='a' ? input.checked : field==='p' ? parsePause(input.value) : input.value;
+    if (field==='p') input.setCustomValidity('');
     const row = input.closest('.jrow');
     if (field==='n') row.querySelector('.job-draft-name').textContent = job.n.trim() || t('default_job');
     if (field==='c') row.querySelector('.job-color').style.setProperty('--jc', job.c);
+  });
+  $('jobEditor').addEventListener('focusout',e=>{
+    if (!e.target.classList.contains('jp')) return;
+    const pause = parsePause(e.target.value);
+    if (validPause(pause)) e.target.value = fmt(pause);
   });
   $('jobEditor').addEventListener('click',e=>{ const b=e.target.closest('[data-rm]'); if(b&&confirm("Rimuovere il lavoro? I turni registrati saranno conservati.")){ draft.splice(+b.dataset.rm,1); renderDraft(); } });
   $('addJob').addEventListener('click',()=>{ draft.push({n:'',s:'07:00',e:'15:30',orig:null}); renderDraft(draft.length-1); $('jobEditor').lastElementChild.querySelector('.jn').focus(); }); $('namesCancel').addEventListener('click',closeNames); $('namesSave').addEventListener('click',saveNames);
   $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeNames();}); document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNames();closePreview();}});
   $('resetForm').addEventListener('click',resetForm);
   document.querySelectorAll('[data-pause]').forEach(b=>b.addEventListener('click',()=>{
-    $('breakMinutes').value=b.dataset.pause;
+    $('breakMinutes').value=fmt(Number(b.dataset.pause));
     b.closest('details').open=false;
     resetSaveBtn();
   }));
@@ -1420,6 +1468,10 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   });
   $('entryForm').addEventListener('submit',e=>{e.preventDefault();commitForm();});
   $('entryForm').addEventListener('input',resetSaveBtn);
+  $('breakMinutes').addEventListener('blur',e=>{
+    const pause = parsePause(e.target.value);
+    if (validPause(pause)) e.target.value = fmt(pause);
+  });
   $('breakMinutes').addEventListener('invalid',e=>{ e.target.closest('details').open=true; });
   $('overlapEdit').addEventListener('click',()=>{ const box=$('overlapBox'), c=entries.find(x=>x.id===box.dataset.id); if(!c) return; const nr=box.dataset.nr; editEntry(c.id); $('formMessage').textContent=t('overlap_editing',c.start+'–'+c.end,nr); });
   $('backupBtn').addEventListener('click',exportBackup);
