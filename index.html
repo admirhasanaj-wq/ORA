@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -329,6 +329,19 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
   border:1px solid var(--line);border-radius:var(--ore-card-radius);background:var(--surface);
   color:var(--ink);box-shadow:0 12px 40px #0005;
 }
+.language-trigger{width:auto;padding-inline:12px;border-radius:99px;background:var(--sunk);font-weight:750}
+.job-picker[data-kind="language"]{width:min(252px,calc(100% - 32px))}
+[data-language="it"]{--language-color:light-dark(#087f64,#42d6ac)}
+[data-language="fr"]{--language-color:light-dark(#235cc4,#70a5ff)}
+[data-language="en"]{--language-color:light-dark(#783cc0,#c19aff)}
+[data-language="nl"]{--language-color:light-dark(#a45100,#ffae62)}
+.language-trigger::before,.job-picker-option[data-language]::before{
+  content:'';width:10px;height:10px;flex:none;border-radius:50%;background:var(--language-color);
+}
+.job-picker-option[data-language]{min-height:44px}
+.job-picker .job-picker-option[data-language][aria-pressed="true"]{
+  border-color:var(--language-color);background:color-mix(in srgb,var(--language-color) 14%,var(--home-inset));
+}
 .job-picker::backdrop{background:#0b1220a0}
 #jobPickerOptions{display:grid;gap:5px}
 .job-picker-option{
@@ -374,11 +387,16 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
 #jwWho:empty{display:none}
 .jw-month-panel,.jw-paid-panel{padding:8px 10px;margin-bottom:6px}
 .jw-month-panel .jw-sources{margin-bottom:6px;gap:8px}
+.jw-month-panel .jwt{table-layout:fixed}
+.jw-month-panel .jwt :is(th,td):not(:first-child){text-align:center}
 .jw-month-panel .jwt td{padding:2px 3px}
+.jw-month-panel .jwt input{text-align:center}
 .jw-month-panel .jwt input{min-height:32px;padding:3px 4px;font-size:inherit}
 .jw-month-panel .jwt tfoot{background:var(--home-inset)}
 .jw-paid-panel{display:grid;gap:6px}
 .jw-paid-panel .row{align-items:center}
+#jwRem{font-size:26px}
+.jw-paid-panel .jwin{width:100px}
 .jw-pdf-heading{margin-top:6px}
 .jw-hour-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
 .jw-hour-card{
@@ -387,6 +405,57 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
 }
 .jw-hour-card span{color:var(--muted);font-size:12px}
 .jw-hour-card strong{font-size:16px;font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+  [data-view="j"]{--balance-gap:clamp(5px,calc((100dvh - 640px) / 12),12px)}
+  .wrap:has([data-view="j"]:not(.hidden)){padding-bottom:calc(65px + env(safe-area-inset-bottom,0px))}
+  .jw-year-controls{gap:6px;padding-bottom:var(--balance-gap)}
+  .jw-year-controls .btn,.jw-year-controls input{min-height:38px;padding-block:4px}
+  .jw-month-panel,.jw-paid-panel{padding:5px 9px;margin-bottom:var(--balance-gap)}
+  .jw-month-panel .jw-sources{margin-bottom:3px}
+  .jw-sources label{margin-bottom:2px}
+  .jw-sources .job-select-trigger{min-height:38px;padding-block:3px}
+  .jw-month-panel .jwt{font-size:14px;line-height:1.15}
+  .jw-month-panel .jwt th{padding:3px}
+  .jw-month-panel .jwt td{padding:0 3px}
+  .jw-month-panel .jwt input{min-height:clamp(20px,calc((100dvh - 462px - 4 * var(--balance-gap)) / 12),36px);padding:1px 3px;line-height:1.1}
+  .jw-hour-cards{gap:var(--balance-gap);margin-bottom:var(--balance-gap)}
+  .jw-hour-card{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 6px;padding:4px 9px}
+  .jw-paid-panel{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 10px;line-height:1.2}
+  .jw-paid-panel .row{gap:4px;margin:0}
+  .jw-paid-panel .row:last-child{grid-column:1/-1}
+  .jw-paid-panel .lbl{font-size:12px;margin:0}
+  .jw-paid-panel .row:nth-child(2) span{min-width:0}
+  .jw-paid-panel .jwin{width:clamp(60px,19vw,84px);min-height:34px;padding:3px 4px}
+  #jwRem{font-size:21px}
+  #annualDirect{min-height:42px;padding-block:5px}
+}
+@media(max-width:640px) and (max-height:690px){
+  [data-view="j"]{--balance-gap:4px}
+  .wrap:has([data-view="j"]:not(.hidden)){padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+  .jw-year-controls .btn,.jw-year-controls input,.jw-sources .job-select-trigger{min-height:34px}
+  .jw-month-panel,.jw-paid-panel{padding-block:3px;margin-bottom:4px}
+  .jw-month-panel .jwt input{min-height:20px;padding-block:0}
+  .jw-month-panel .jwt th{padding-block:2px}
+  .jw-sources .field{display:flex;align-items:center;gap:4px;min-width:0}
+  .jw-sources label{font-size:11px;margin:0}
+  .jw-sources .job-select-trigger{min-width:0;font-size:12px;line-height:1.15}
+  .jw-sources .job-select-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .jw-sources .job-select-trigger .ui-icon{flex:none;width:12px;height:12px}
+  .jw-hour-card{padding-block:3px}
+  .jw-paid-panel .jwin{min-height:30px}
+  #annualDirect{min-height:38px}
+}
+@media(max-width:640px) and (min-height:691px){
+  body:has([data-view="j"]:not(.hidden)){
+    display:flex;flex-direction:column;min-height:calc(100dvh - env(safe-area-inset-top,0px));
+  }
+  body:has([data-view="j"]:not(.hidden)) > .nav{position:sticky}
+  .wrap:has([data-view="j"]:not(.hidden)){
+    display:flex;flex:1;width:100%;margin-block:0;padding-bottom:7px;
+  }
+  [data-view="j"],.jw-month-panel{display:flex;flex:1;flex-direction:column;min-width:0}
+  .jw-month-panel .jwt{flex:1}
+}
 .history-calendar{padding:9px;margin:10px 0}
 #historyCalendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .history-weekday{padding:2px 0 4px;color:var(--muted);font-size:11px}
@@ -429,7 +498,7 @@ span.history-cell{background:transparent;border-color:transparent;color:var(--mu
 .history-period .field{min-width:0}
 .history-period .btn{min-width:30px;min-height:36px;padding:3px 7px}
 .history-period .field input{min-height:36px;padding:3px 5px;text-align:center}
-.history-navigation .hseg{flex:none}
+.history-navigation .hseg{flex:none;margin:0}
 .history-navigation .hseg button{padding:6px 9px}
 .history-month-field{overflow:clip;border:1px solid var(--line);border-radius:var(--ore-control-radius);background:var(--home-inset)}
 .history-month-field input{opacity:0;cursor:pointer}
@@ -457,9 +526,16 @@ span.history-cell{background:transparent;border-color:transparent;color:var(--mu
 #histChips .history-jobs-menu{flex:0 0 40px;height:40px;margin-left:auto;padding:0}
 .history-jobs-menu .ui-icon{width:15px;height:15px}
 .history-calendar{margin:7px 0 2px}
-.history-month-total{gap:16px;padding:2px 2px 0}
-.history-month-total > div{display:flex;align-items:baseline;gap:5px}
+.history-month-total{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:5px 0;
+  border:1px solid var(--line);border-radius:var(--ore-control-radius);background:var(--home-card);
+}
+.history-month-total > div{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 6px;padding:0 4px}
+.history-month-total > div + div{border-inline-start:1px solid var(--line)}
 .history-month-total strong{font-size:17px}
+#historyPdf{width:100%;margin-top:7px}
+#historyPdfMessage{margin:5px 0 0}
+#historyPdfMessage:empty{display:none}
 @media(max-width:350px){
   #histChips :is(.job-chip,#historyAll){padding-inline:2px;font-size:12px}
   .history-navigation .hseg button{padding-inline:7px}
@@ -472,8 +548,37 @@ span.history-cell{background:transparent;border-color:transparent;color:var(--mu
   [data-view="hist"] .stat{padding-block:8px}
 }
 @media(max-width:640px){
-  #historyCalendar{--history-cell-height:clamp(36px,calc((100dvh - 480px) / var(--history-weeks,6)),62px)}
-  .history-cell{min-height:var(--history-cell-height,44px);font-size:14px}
+  body:has([data-view="hist"]:not(.hidden) #monthView:not(.hidden)){
+    display:flex;flex-direction:column;min-height:calc(100dvh - env(safe-area-inset-top,0px));
+  }
+  body:has([data-view="hist"]:not(.hidden) #monthView:not(.hidden)) > .nav{position:sticky}
+  .wrap:has([data-view="hist"]:not(.hidden) #monthView:not(.hidden)){
+    display:flex;flex:1;width:100%;margin-block:0;padding-bottom:6px;
+  }
+  [data-view="hist"]:has(#monthView:not(.hidden)),#monthView,.history-calendar{
+    display:flex;flex:1;flex-direction:column;min-width:0;
+  }
+  [data-view="hist"]:has(#monthView:not(.hidden)) .stat{padding:8px 10px}
+  [data-view="hist"]:has(#monthView:not(.hidden)) .stat strong{line-height:1.15}
+  #monthView{gap:6px}
+  .history-calendar{margin-bottom:0}
+  #historyCalendar{flex:1;grid-template-rows:auto;grid-auto-rows:minmax(min-content,1fr)}
+  .history-cell,.history-cell-placeholder{min-height:36px}
+  .history-cell{font-size:14px}
+}
+@media(max-width:640px) and (max-height:690px){
+  [data-view="hist"]:has(#monthView:not(.hidden)) .stat{padding:6px 8px;line-height:1.2}
+  [data-view="hist"]:has(#monthView:not(.hidden)) .stat .lbl{font-size:13px}
+  [data-view="hist"]:has(#monthView:not(.hidden)) .stat strong{font-size:21px;margin:2px 0}
+  [data-view="hist"]:has(#monthView:not(.hidden)) .stat small{font-size:12px;margin-top:3px}
+  [data-view="hist"]:has(#monthView:not(.hidden)) .stat .bar{margin-top:3px;height:4px}
+  #histChips{margin-bottom:5px}
+  .history-calendar{padding:5px;margin-top:5px}
+  #monthView{gap:4px}
+  .history-month-total{padding-block:3px}
+  #historyCalendar{gap:3px}
+  .history-cell,.history-cell-placeholder{min-height:31px}
+  .history-cell{padding-block:2px;gap:2px}
 }
 @media(max-width:640px) and (min-height:740px){
   .history-cell{padding-top:7px}
@@ -482,6 +587,7 @@ span.history-cell{background:transparent;border-color:transparent;color:var(--mu
 #historyCalendar{gap:4px;border-radius:9px;overflow:hidden;background:var(--bg)}
 #historyCalendar :is(.history-weekday,.history-cell-placeholder,span.history-cell){background:var(--surface)}
 #historyCalendar .history-cell{border:0;border-radius:0}
+#historyCalendar button.history-cell{background:color-mix(in srgb,var(--surface) 78%,var(--bg))}
 #historyCalendar .history-cell:focus-visible{outline-offset:-3px}
 </style>
 
@@ -568,6 +674,8 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     <div class="sum"><div><small data-i18n="total_hours">Ore totali</small><strong id="yearTotal">00:00</strong></div><div><small data-i18n="days_worked">Giorni lavorati</small><strong id="yearDays">0</strong></div><div><small data-i18n="shifts">Turni</small><strong id="yearShifts">0</strong></div></div>
     <div class="list" id="monthRows"></div>
   </div>
+  <button class="btn" id="historyPdf" type="button" data-i18n="history_pdf">Esporta storico in PDF</button>
+  <p class="note" id="historyPdfMessage" role="status"></p>
 </section>
 <section data-view="exp" class="hidden">
   <div class="panel"><h2 data-i18n="exp_title">Esporta e salva</h2>
@@ -597,8 +705,8 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   </div>
   <div class="panel jw-paid-panel">
     <div class="row"><span data-i18n="jw_diff">Diff.</span><b id="jwSD"></b></div>
-    <div class="row"><label for="jwPaid" data-i18n="jw_paid" style="font-weight:700"></label><span><input id="jwPaid" class="jwin" inputmode="text" placeholder="00:00" style="width:100px"></span></div>
-    <div class="row"><div><strong data-i18n="jw_rem"></strong><div class="lbl" data-i18n="jw_remSub"></div></div><strong id="jwRem" style="font-size:26px"></strong></div>
+    <div class="row"><label for="jwPaid" data-i18n="jw_paid" style="font-weight:700"></label><span><input id="jwPaid" class="jwin" inputmode="text" placeholder="00:00"></span></div>
+    <div class="row"><div><strong data-i18n="jw_rem"></strong><div class="lbl" data-i18n="jw_remSub"></div></div><strong id="jwRem"></strong></div>
   </div><button class="btn" id="annualDirect" type="button" style="width:100%">Esporta bilancio PDF</button>
 </section>
 </main>
@@ -669,11 +777,12 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     <p class="note" id="backupSettingsMessage" aria-live="polite" style="margin-top:10px"></p>
   </div>
   <div class="ore-card settings-preference">
-    <label for="langSel" data-i18n="settings_language">Lingua</label>
-    <select class="langsel" id="langSel">
+    <label for="langSelButton" data-i18n="settings_language">Lingua</label>
+    <button class="job-select-trigger language-trigger" id="langSelButton" type="button" data-language-select="langSel" data-picker-kind="language" aria-haspopup="dialog" aria-controls="jobPicker"><span class="job-select-value">English</span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <select id="langSel" hidden>
       <option value="it" lang="it">Italiano</option>
       <option value="fr" lang="fr">Français</option>
-      <option value="en" lang="en">English</option>
+      <option value="en" lang="en" selected>English</option>
       <option value="nl" lang="nl">Nederlands</option>
     </select>
   </div>
@@ -722,7 +831,8 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   let sliderStartX = 0, sliderCurrentX = 0, dragging = false, sliderPointerId = null;
 
 
-  let lang = 'it';
+  const DEFAULT_LANGUAGE = 'en';
+  let lang = DEFAULT_LANGUAGE;
   const T = {
     it: {
       nav_log:'Registra', nav_hist:'Storico', nav_exp:'Esporta', today:'Oggi', none_today:'Nessun turno registrato oggi', this_week:'Questa settimana', this_month:'Questo mese',
@@ -851,6 +961,10 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   T.en.settings_title='Settings'; T.en.settings_language='Language';
   T.en.theme_toggle='Light/dark theme'; T.en.acct_title='Account and sync'; T.en.acct_in='Sign in and sync'; T.en.acct_on='Connected to your account: shifts and summary are synced.'; T.en.acct_off='Not connected: your data stays on this device only.'; T.en.acct_na='Sync is not available in this version: your data stays on this device only.'; T.en.acct_hint='Each person syncs only with their own account: someone who opens the app with another account starts empty and never sees your data.';
   T.it.pick_job='Scegli un lavoro'; T.fr.pick_job='Choisissez un travail'; T.nl.pick_job='Kies een werk'; T.en.pick_job='Pick a job'; T.it.nav_sum='Bilancio ore'; T.fr.nav_sum='Résumé'; T.nl.nav_sum='Samenvatting'; T.en.nav_sum='Summary';
+  T.it.history_pdf='Esporta storico in PDF';
+  T.en.history_pdf='Export history as PDF';
+  T.fr.history_pdf='Exporter l’historique en PDF';
+  T.nl.history_pdf='Geschiedenis exporteren als PDF';
   const t = (k, ...a) => { const v = T[lang][k] ?? T.it[k]; return typeof v === 'function' ? v(...a) : v; };
   const loc = () => ({it:'it-IT',fr:'fr-FR',en:'en-GB',nl:'nl-BE'}[lang] || 'it-IT');
   const saveSettings = touch => { if(touch) su = Date.now(); try{ accountStorage.setItem(SETTINGS_KEY, JSON.stringify({weekTarget, lang, jobs, su})); }catch(e){} };
@@ -880,16 +994,21 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const syncOptionPicker = select => {
     const trigger = $(select.id+'Button');
     if (!trigger) return;
-    trigger.querySelector('.job-select-value').textContent = select.selectedOptions[0]?.textContent || '';
+    const label = trigger.querySelector('.job-select-value');
+    label.textContent = select.selectedOptions[0]?.textContent || '';
+    if (trigger.dataset.languageSelect) {
+      trigger.dataset.language = select.value;
+      label.lang = select.value;
+    }
     const hasJob = !!(trigger.dataset.jobSelect && select.value);
     trigger.style.cssText = hasJob ? jobStyle(select.value) : '';
     trigger.classList.toggle('has-job',hasJob);
   };
   let activeOptionSelect;
   const jobPicker = $('jobPicker');
-  document.querySelectorAll('[data-job-select],[data-period-select]').forEach(trigger=>trigger.addEventListener('click',()=>{
+  document.querySelectorAll('[data-job-select],[data-period-select],[data-language-select]').forEach(trigger=>trigger.addEventListener('click',()=>{
     const kind = trigger.dataset.pickerKind || 'job';
-    activeOptionSelect = $(trigger.dataset.jobSelect || trigger.dataset.periodSelect);
+    activeOptionSelect = $(trigger.dataset.jobSelect || trigger.dataset.periodSelect || trigger.dataset.languageSelect);
     jobPicker.dataset.kind = kind;
     $('jobPickerTitle').textContent = activeOptionSelect.id==='histJob'
       ? t('all_jobs') : trigger.labels[0]?.textContent || t('f_job');
@@ -899,6 +1018,10 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       button.className = 'job-picker-option';
       button.dataset.optionIndex = String(index);
       button.setAttribute('aria-pressed',String(option.selected));
+      if (kind==='language') {
+        button.dataset.language = option.value;
+        button.lang = option.lang;
+      }
       if (kind==='month' && index===0) button.classList.add('whole-year');
       if (kind==='job' && option.value) {
         button.style.cssText = jobStyle(option.value);
@@ -1175,6 +1298,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
     document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
     $('langSel').value = lang;
+    syncOptionPicker($('langSel'));
     $('formMessage').textContent = ''; renderChips(); setExportNote(); setSync(...syncSt); resetSaveBtn(); refresh(); jwRender(); refreshAcct();
   };
 
@@ -1414,7 +1538,6 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const daysInMonth = new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
     const blanks = (first.getDay()+6)%7;
     const calendar = $('historyCalendar');
-    calendar.style.setProperty('--history-weeks',Math.ceil((blanks+daysInMonth)/7));
     $('historyMonthDisplay').textContent = first.toLocaleDateString(loc(),{month:'long',year:'numeric'});
     const today = todayISO();
     const weekdays = Array.from({length:7},(_,i)=>{
@@ -1540,11 +1663,12 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     downloadBlob(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),`shift-${month}${jobSlug(job)}.csv`);
     $('exportMessage').textContent=t('csv_done');
   };
-  const exportPDF = (mode) => {
-    if(!window.jspdf || !window.jspdf.jsPDF){$('exportMessage').textContent=t('pdf_nolib');return;}
-    const month=$('pdfMonth').value||currentMonth();
-    const job=$('pdfJob').value, list=entries.filter(e=>e.date.startsWith(month)&&(!job||e.job===job)).sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
-    if(!list.length){$('exportMessage').textContent=t('nothing');return;}
+  const exportPDF = (mode, {
+    month=$('pdfMonth').value||currentMonth(), job=$('pdfJob').value, message=$('exportMessage')
+  }={}) => {
+    if(!window.jspdf || !window.jspdf.jsPDF){message.textContent=t('pdf_nolib');return;}
+    const list=entries.filter(e=>e.date.startsWith(month)&&(!job||e.job===job)).sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
+    if(!list.length){message.textContent=t('nothing');return;}
     const {jsPDF}=window.jspdf, W=210;
     const [y,m]=month.split('-').map(Number), days=new Date(y,m,0).getDate();
     const names=t('days_short');
@@ -1609,8 +1733,41 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     if(mode==='preview'){ showPreview({title,rows,meta,total,frac,ACC,fillOf,days,job,scale,stats:[[t('pdf_s1'),`${worked} / ${days}`],[t('pdf_s2'),fmt(worked?total/worked:0)],[t('pdf_s3'),String(weekendWorked)]]}); return; }
     let k=1, doc; do{ doc=build(k); k-=.08; }while(doc.getNumberOfPages()>1 && k>.45);
     downloadBlob(doc.output('blob'),`ORE_${job?job.replace(/[^\p{L}\p{N}_-]/gu,"_"):"Tutti"}_${month}.pdf`);
-    $('exportMessage').textContent=t('pdf_done');
+    message.textContent=t('pdf_done');
   };
+  const exportHistoryPDF = () => {
+    const job=$('histJob').value, message=$('historyPdfMessage');
+    if(histMode==='month'){
+      exportPDF('save',{month:$('monthFilter').value||currentMonth(),job,message});
+      return;
+    }
+    const year=String($('yearFilter').value||new Date().getFullYear());
+    const list=histEntries().filter(e=>e.date.startsWith(year+'-'));
+    if(!list.length){message.textContent=t('nothing');return;}
+    if(!window.jspdf?.jsPDF){message.textContent=t('pdf_nolib');return;}
+    const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+    doc.setFontSize(22);
+    doc.text('ORE · '+year,14,24);
+    doc.setFontSize(11);
+    const subtitle=doc.splitTextToSize(t('nav_hist')+' · '+(job||t('all_jobs')),182);
+    doc.text(subtitle,14,34);
+    const workedDays = shifts => new Set(shifts.filter(e=>durationMinutes(e)>0).map(e=>e.date)).size;
+    const rows=Array.from({length:12},(_,i)=>{
+      const month=year+'-'+String(i+1).padStart(2,'0');
+      const shifts=list.filter(e=>e.date.startsWith(month));
+      return [new Date(+year,i,1).toLocaleDateString(loc(),{month:'long'}),shifts.length,workedDays(shifts),fmt(sum(shifts))];
+    });
+    doc.autoTable({
+      startY:37+subtitle.length*5,theme:'grid',margin:{left:14,right:14},
+      head:[[t('view_month'),t('shifts'),t('days_worked'),t('total_hours')]],
+      body:rows,foot:[[t('csv_total'),list.length,workedDays(list),fmt(sum(list))]],
+      headStyles:{fillColor:[16,26,43]},footStyles:{fillColor:[16,26,43]},
+      columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'}}
+    });
+    downloadBlob(doc.output('blob'),`ORE_${job?job.replace(/[^\p{L}\p{N}_-]/gu,'_'):'Tutti'}_${year}.pdf`);
+    message.textContent=t('pdf_done');
+  };
+  $('historyPdf').addEventListener('click',exportHistoryPDF);
   try{ const st=JSON.parse(accountStorage.getItem(SETTINGS_KEY)||'{}'); if(st.weekTarget>0) weekTarget=st.weekTarget; if(['it','fr','en','nl'].includes(st.lang)) lang=st.lang; su=Number(st.su)||0; syncOn=!!st.sync; if(Array.isArray(st.jobs)&&st.jobs.length){ const hm=/^\d\d:\d\d$/; const jl=st.jobs.filter(j=>j&&String(j.n||'').trim()).map(j=>({n:String(j.n).trim().slice(0,30),s:hm.test(j.s)?j.s:'07:00',e:hm.test(j.e)?j.e:'15:30',p:Math.max(0,Math.min(1440,Number(j.p??30)||0)),c:/^#[0-9a-f]{6}$/i.test(j.c||'')?j.c:undefined,a:j.a!==false})).slice(0,8); if(jl.length) jobs=jl; }
   else if(Array.isArray(st.jobNames)&&st.jobNames.length===3) jobs=st.jobNames.map((n,i)=>({...DEFAULT_JOBS[i],n:String(n||'').trim().slice(0,30)||DEFAULT_JOBS[i].n})); }catch(e){}
   $('weekTarget').value=weekTarget;
@@ -1851,6 +2008,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     }
     const usingDefaultJob = !$('editId').value && $('job').value === jobs[0]?.n;
     activeAccountNamespace=user ? user.uid : 'guest';
+    lang = DEFAULT_LANGUAGE;
     // Svuota i dati in memoria prima di caricare quelli del nuovo account.
     entries=[]; tomb={}; try{tomb=JSON.parse(accountStorage.getItem('adi_work_tracker_del_v1')||'{}')||{};}catch(err){}
     load();
