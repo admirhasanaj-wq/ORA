@@ -766,7 +766,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       <details class="ore-info"><summary aria-label="Informazioni">ⓘ</summary><p class="note">Backup nel tuo Drive personale. Il backup automatico facoltativo parte il sabato o alla prima apertura successiva. Non funziona con app chiusa.</p></details>
     </div>
     <p class="note" id="driveStatus" aria-live="polite">Drive non collegato.</p>
-    <div class="actions" style="margin:8px 0 0"><button class="btn secondary" id="driveBackup" type="button" disabled>Backup ora</button><button class="btn secondary" id="driveRestore" type="button" disabled>Ripristina backup</button></div><div id="driveAutoRow" class="ore-auto-row hidden"><button class="btn" id="driveConnect" type="button" hidden disabled>Esci</button><label class="ore-auto-label" for="driveAuto"><span>Backup auto<small id="driveAutoCaption">Ogni sabato</small></span><input id="driveAuto" type="checkbox" role="switch"></label></div>
+    <div class="actions" style="margin:8px 0 0"><button class="btn secondary" id="driveBackup" type="button" disabled>Backup ora</button><button class="btn secondary" id="driveRestore" type="button" disabled>Ripristina backup</button></div><div id="driveAutoRow" class="ore-auto-row hidden"><button class="btn" id="driveConnect" type="button" hidden disabled>Esci</button><label class="ore-auto-label" for="driveAuto"><span>Backup auto<small id="driveAutoCaption">Ogni giorno alle 21:00</small></span><input id="driveAuto" type="checkbox" role="switch"></label></div>
   </div>
   </div><div class="ore-card">
     <div class="backup-heading">
@@ -1106,7 +1106,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const updateDriveUI = () => {
     const connected=!!window.timeoraUser, linked=connected&&driveEnabled;
     $('driveConnect').disabled=!linked||driveBusy;
-    $('driveConnect').textContent='↪ Esci';$('driveAutoRow').classList.toggle('hidden',!linked);$('driveAuto').checked=accountStorage.getItem('ore_auto_weekly')==='1';$('driveAuto').disabled=!linked||driveBusy;$('driveAutoCaption').textContent=$('driveAuto').checked?'Ogni sabato':'Disattivato';
+    $('driveConnect').textContent='↪ Esci';$('driveAutoRow').classList.toggle('hidden',!linked);$('driveAuto').checked=accountStorage.getItem('ore_auto_weekly')==='1';$('driveAuto').disabled=!linked||driveBusy;$('driveAutoCaption').textContent=$('driveAuto').checked?'Ogni giorno alle 21:00':'Disattivato';
     $('driveConnect').hidden=!linked;
     $('driveConnect').classList.toggle('hidden',!linked);
     $('driveConnect').classList.toggle('danger',linked);
@@ -1125,7 +1125,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       } else driveStatus('Google Drive non collegato. Per riprovare, esci e accedi nuovamente con Google.');
     }catch(err){driveStatus(err.status===401?'Sessione ORE scaduta. Accedi nuovamente.':'Impossibile verificare Google Drive: '+err.message);}
     updateDriveUI();
-    if(driveStatusChecked) await maybeWeeklyBackup();
+    if(driveStatusChecked) await maybeDailyBackup();
   };
   const connectDrive = async () => {
     if(!window.timeoraUser){driveStatus('Accedi prima a ORE con Google.');return;}
@@ -1161,13 +1161,35 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       return false;
     }finally{driveBusy=false;updateDriveUI();}
   };
-  // Backup settimanale facoltativo, solo con app aperta e Drive autorizzato.
-  const weeklyBoundary=(now)=>{const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+1)%7));return d.getTime();};
-  const maybeWeeklyBackup=async()=>{if(!window.timeoraUser||!driveEnabled||!driveStatusChecked||driveBusy||driveRestoring||accountStorage.getItem('ore_auto_weekly')!=='1'||!navigator.onLine)return;const boundary=weeklyBoundary(Date.now());const enabled=Number(accountStorage.getItem('ore_auto_enabled_at')||0);if(boundary<enabled&&new Date(enabled).getDay()!==6)return;const last=Date.parse(driveLastBackup||'');if(Number.isFinite(last)&&last>=boundary)return;await uploadDriveBackup(false,false);};
-  $('driveAuto').addEventListener('change',()=>{accountStorage.setItem('ore_auto_weekly',$('driveAuto').checked?'1':'0');if($('driveAuto').checked)accountStorage.setItem('ore_auto_enabled_at',String(Date.now()));updateDriveUI();maybeWeeklyBackup();});
-  window.addEventListener('online',()=>{if(window.timeoraUser&&!driveBusy)checkDriveStatus();});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window.timeoraUser&&!driveBusy)checkDriveStatus();});
-  setInterval(()=>{if(!document.hidden&&window.timeoraUser&&driveEnabled&&!driveBusy&&accountStorage.getItem('ore_auto_weekly')==='1')checkDriveStatus();},300000);
+  // Mantiene la preferenza di chi aveva già attivato il backup settimanale.
+  const dailyBackupDue = (now = new Date()) => {
+    if(accountStorage.getItem('ore_auto_weekly')!=='1')return false;
+    const boundary = new Date(now);
+    boundary.setHours(21,0,0,0);
+    if(boundary > now)boundary.setDate(boundary.getDate()-1);
+    const enabled = Number(accountStorage.getItem('ore_auto_enabled_at')||0);
+    if(boundary.getTime()<enabled)return false;
+    const last = Date.parse(driveLastBackup||'');
+    return !Number.isFinite(last)||last<boundary.getTime();
+  };
+  const maybeDailyBackup = async () => {
+    if(document.hidden||!window.timeoraUser||!driveEnabled||!driveStatusChecked||driveBusy||driveRestoring||!navigator.onLine||!dailyBackupDue())return;
+    await uploadDriveBackup(false,false);
+  };
+  $('driveAuto').addEventListener('change',()=>{
+    accountStorage.setItem('ore_auto_weekly',$('driveAuto').checked?'1':'0');
+    if($('driveAuto').checked)accountStorage.setItem('ore_auto_enabled_at',String(Date.now()));
+    updateDriveUI();
+    maybeDailyBackup();
+  });
+  const refreshDriveOnResume = () => {
+    if(!document.hidden&&navigator.onLine&&window.timeoraUser&&!driveBusy)checkDriveStatus();
+  };
+  window.addEventListener('online',refreshDriveOnResume);
+  document.addEventListener('visibilitychange',refreshDriveOnResume);
+  setInterval(()=>{
+    if(driveEnabled&&dailyBackupDue())refreshDriveOnResume();
+  },60000);
   const getCloud = async () => {
     if(!driveEnabled)return null;
     return await driveApi('/status');
