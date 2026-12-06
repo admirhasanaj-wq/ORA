@@ -4,7 +4,8 @@ import { decryptSecret, encryptSecret } from "./crypto.js";
 const GOOGLE_JWKS = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
 const DRIVE_API = "https://www.googleapis.com/drive/v3";
 const DRIVE_UPLOAD = "https://www.googleapis.com/upload/drive/v3";
-const BACKUP_NAME = "TIMEORA-backup.json";
+const BACKUP_NAME = "ORE-backup.json";
+const LEGACY_BACKUP_NAME = "TIMEORA-backup.json";
 
 export function oauthRedirectUri(env) {
   return `${new URL(env.APP_ORIGIN).origin}/api/drive/callback`;
@@ -90,7 +91,7 @@ async function getConnection(uid, env) {
 }
 
 async function findBackupFile(accessToken) {
-  const q = encodeURIComponent(`name='${BACKUP_NAME}' and trashed=false`);
+  const q = encodeURIComponent(`(name='${BACKUP_NAME}' or name='${LEGACY_BACKUP_NAME}') and trashed=false`);
   const fields = encodeURIComponent("files(id,name,mimeType,modifiedTime)");
   const response = await driveRequest(
     accessToken,
@@ -149,9 +150,10 @@ function validatePayload(payload) {
   return payload;
 }
 
-async function writeNewFile(accessToken, payload) {
+async function writeBackupFile(accessToken, payload, fileId) {
   const boundary = `timeora_${crypto.randomUUID().replace(/-/g, "")}`;
-  const metadata = { name: BACKUP_NAME, mimeType: "application/json", appProperties: { timeora: "backup-v2" } };
+  const metadata = fileId ? { name: BACKUP_NAME }
+    : { name: BACKUP_NAME, mimeType: "application/json", appProperties: { timeora: "backup-v2" } };
   const body = [
     `--${boundary}`,
     "Content-Type: application/json; charset=UTF-8",
@@ -164,21 +166,13 @@ async function writeNewFile(accessToken, payload) {
     `--${boundary}--`,
     ""
   ].join("\r\n");
-  const response = await driveRequest(accessToken, `${DRIVE_UPLOAD}/files?uploadType=multipart&fields=id,name,modifiedTime`, {
-    method: "POST",
+  const path = fileId ? `/files/${encodeURIComponent(fileId)}` : "/files";
+  const response = await driveRequest(accessToken, `${DRIVE_UPLOAD}${path}?uploadType=multipart&fields=id,name,modifiedTime`, {
+    method: fileId ? "PATCH" : "POST",
     headers: { "Content-Type": `multipart/related; boundary=${boundary}` },
     body
   });
   return response.json();
-}
-
-async function updateFile(accessToken, fileId, payload) {
-  const response = await driveRequest(
-    accessToken,
-    `${DRIVE_UPLOAD}/files/${encodeURIComponent(fileId)}?uploadType=media`,
-    { method: "PATCH", headers: { "Content-Type": "application/json; charset=UTF-8" }, body: JSON.stringify(payload) }
-  );
-  return response.json().catch(() => ({}));
 }
 
 export async function driveStatus(uid, env) {
@@ -217,12 +211,11 @@ export async function backupToDrive(uid, payload, force, env) {
       }
     }
   }
-  if (file) await updateFile(accessToken, file.id, payload);
-  else file = await writeNewFile(accessToken, payload);
+  file = await writeBackupFile(accessToken, payload, file?.id);
 
   // Verifica reale post-scrittura: rilegge il contenuto dal file Drive.
   const verified = await readFile(accessToken, file.id);
-  if (verified?.app !== "TIMEORA" || Number(verified.updatedAt) !== Number(payload.updatedAt)) {
+  if (file.name !== BACKUP_NAME || verified?.app !== "TIMEORA" || Number(verified.updatedAt) !== Number(payload.updatedAt)) {
     throw new Error("Verifica del backup su Google Drive non riuscita.");
   }
   const completedAt = Date.now();
@@ -241,7 +234,7 @@ export async function restoreFromDrive(uid, env) {
   const accessToken = await googleAccessToken(connection, env);
   const file = await resolveFile(connection, accessToken, env);
   if (!file) {
-    const error = new Error("Nessun file TIMEORA-backup.json trovato nel tuo Google Drive.");
+    const error = new Error("Nessun backup ORE trovato nel tuo Google Drive.");
     error.status = 404; throw error;
   }
   const backup = validatePayload(await readFile(accessToken, file.id));
