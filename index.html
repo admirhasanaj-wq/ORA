@@ -35,7 +35,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px}.chip{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:9px 15px;font-weight:700;font-size:14px}.chip:active{border-color:var(--accent);color:var(--accent)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px;font-weight:600}
 .field input{width:100%;min-height:48px;padding:11px 13px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);outline:none}.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
-.savebtn{width:100%;min-height:60px;margin-top:18px;border:0;border-radius:18px;font-size:18px;font-weight:800;background:var(--accent);color:var(--accent-ink);transition:background .2s,color .2s,transform .1s}.savebtn:active{transform:scale(.98)}.savebtn.done{background:var(--ok);color:var(--ok-ink)}
+.savebtn{width:100%;min-height:60px;margin-top:18px;border:0;border-radius:18px;font-size:18px;font-weight:800;background:var(--accent);color:var(--accent-ink);transition:background .2s,color .2s,transform .1s}.savebtn:active{transform:scale(.985)}.savebtn.done{background:var(--ok);color:var(--ok-ink)}
 .btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:var(--accent);color:var(--accent-ink)}.btn.secondary{background:var(--sunk);color:var(--ink)}.btn.danger{background:transparent;color:var(--bad)}.btn.small{padding:7px 10px;font-size:13px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.note{color:var(--muted);font-size:13px;margin:0}
 .mhead{display:flex;align-items:end;gap:8px;padding:10px 0}.mhead .field{flex:1}.mhead .btn{min-height:48px;font-size:18px}
@@ -229,13 +229,16 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
 .pv-actions{display:flex;gap:8px;margin-left:auto}
 .pv-action{width:44px;min-height:44px;padding:0;display:grid;place-items:center}
 .pv-action svg{width:21px;height:21px}
-#jwPvMsg:empty{display:none}
+:is(#jwPvMsg,#pvMsg):empty{display:none}
 @page{size:A4;margin:10mm}
 @media print{
   body:has(> .pv:not(.hidden)) > :not(.pv:not(.hidden)){display:none!important}
   body > .pv:not(.hidden){position:static;display:block;padding:0;background:#fff}
-  .pv:not(.hidden) :is(.pv-bar,#jwPvMsg){display:none!important}
-  .pv:not(.hidden) .pv-wrap{overflow:visible;padding:0}
+  .pv:not(.hidden) :is(.pv-bar,#jwPvMsg,#pvMsg){display:none!important}
+  body > .pv:not(.hidden){backdrop-filter:none}
+  .pv:not(.hidden) .pv-card{animation:none}
+  .pv:not(.hidden) .pv-card{display:block;width:auto;max-height:none;overflow:visible;border:0;border-radius:0;background:#fff;box-shadow:none}
+  .pv:not(.hidden) .pv-wrap{overflow:visible;padding:0;background:#fff}
   .pv:not(.hidden) .pv-hold{width:auto!important;height:auto!important}
   .pv:not(.hidden) .paper{position:relative;transform:none!important;zoom:1.16;margin:auto;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}
 }
@@ -266,12 +269,12 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
 #workDateOpen #workDateDisplay{margin-left:auto}
 #workDateDialog{width:min(360px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;padding:14px;border:1px solid var(--line);border-radius:var(--ore-card-radius);background:var(--surface);color:var(--ink);box-shadow:0 12px 40px #0005}
 /* Keep the active panel sharp and soften only the page behind it. */
-#timeDialog{
+:is(#timeDialog,#monthDialog){
   width:min(340px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;padding:14px;
   border:1px solid var(--line);border-radius:var(--ore-card-radius);background:var(--surface);
   color:var(--ink);box-shadow:0 12px 40px #0005;text-align:center;
 }
-#timeDialog h2{margin:0 0 8px;font-size:17px}
+:is(#timeDialog,#monthDialog) h2{margin:0 0 8px;font-size:17px}
 .time-picker-display{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 0 12px;font-size:38px;line-height:1.15;font-weight:650}
 .time-picker-display :is(button,input){width:2.2ch;box-sizing:content-box;padding:3px 6px;border:1px solid transparent;border-radius:10px;background:var(--home-inset);text-align:center}
 .time-picker-display button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 23%,var(--home-inset));border-color:var(--accent)}
@@ -289,9 +292,33 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
 .time-picker-actions .btn{min-height:44px;padding:6px;display:grid;place-items:center}
 .time-picker-actions svg{width:21px;height:21px}
 #timePickerError:not(:empty){margin:0 0 8px;color:var(--bad);font-size:13px}
+#monthDialog{width:min(310px,calc(100% - 24px))}
+.month-picker-year{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:6px;margin-bottom:9px}
+.month-picker-year input{width:100%;min-width:0;text-align:center;padding:6px;border:1px solid var(--line);border-radius:var(--ore-control-radius);background:var(--home-inset)}
+.month-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:10px}
+.month-picker-grid button{min-height:38px;border:0;border-radius:var(--ore-control-radius);background:var(--home-inset);color:var(--ink);font-weight:650}
+.month-picker-grid button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+#monthDialog .time-picker-actions{grid-template-columns:repeat(3,1fr)}
+#monthPickerError{margin:0;color:var(--bad);font-size:13px}
+#monthPickerError:not(:empty){margin-bottom:8px}
+.history-month-field .month-picker-open{width:100%;min-height:36px;border:0;background:transparent}
+.month-picker-open .shift-picker-value{display:block;width:100%}
 dialog::backdrop{background:#0b12206b;backdrop-filter:blur(2px)}
 .sheet{backdrop-filter:blur(2px)}
-.pv:not(.hidden){background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(2px)}
+.pv:not(.hidden){
+  align-items:center;justify-content:center;backdrop-filter:blur(2px);background:#0b12206b;
+  padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px))
+    max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+}
+.pv-card{
+  display:flex;flex-direction:column;width:min(100%,660px);max-height:100%;overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--ore-card-radius);background:var(--surface);
+  box-shadow:0 12px 40px #0005;
+}
+.pv-card .pv-bar{flex:none;padding:10px;border-bottom:1px solid var(--line)}
+.pv-card .pv-bar .btn{border-radius:14px}
+.pv-card .pv-wrap{padding-bottom:12px;background:var(--home-inset)}
+
 .date-dialog-heading,.date-month-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .date-dialog-heading h2{margin:0;font-size:18px}
 .date-dialog-heading .btn,.date-month-controls .btn{min-width:40px;min-height:40px;padding:0;border-radius:var(--ore-control-radius);font-size:21px}
@@ -302,11 +329,11 @@ dialog::backdrop{background:#0b12206b;backdrop-filter:blur(2px)}
 .date-grid button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 17%,var(--surface));font-weight:750}
 .date-today{margin-top:8px;border-radius:var(--ore-control-radius)}
 @media(prefers-reduced-motion:no-preference){
-  #workDateDialog[open],.sheet:not(.hidden) .sheet-card{animation:oreDialogIn .22s cubic-bezier(.2,.8,.2,1) both}
+  dialog[open],.sheet:not(.hidden) .sheet-card,.pv:not(.hidden) .pv-card{animation:oreDialogIn .24s cubic-bezier(.2,.75,.25,1) both}
   [data-view]:not(.hidden){animation:oreViewIn .18s ease-out both}
   #entryForm .chip,.date-grid button{transition:background-color .2s ease-out,filter .18s ease-out,transform .15s ease-out}
 }
-@keyframes oreDialogIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes oreDialogIn{from{opacity:0;transform:translateY(4px) scale(.99)}to{opacity:1;transform:none}}
 @keyframes oreViewIn{from{opacity:.55;translate:0 3px}to{opacity:1;translate:0 0}}
 .shift-panel :is(input,label,summary,.shift-picker,.pause-toggle),.home-today summary{
   -webkit-tap-highlight-color:transparent;
@@ -323,7 +350,11 @@ dialog::backdrop{background:#0b12206b;backdrop-filter:blur(2px)}
   outline-offset:2px;
 }
 #entryForm .pause-row{gap:4px;padding-right:2px}
-#entryForm .pause-row input{min-width:0;flex:1}
+#entryForm .pause-row input{min-width:0;width:7ch;flex:none;margin-inline-start:auto}
+#entryForm .pause-row,input[aria-controls="timeDialog"]:not([readonly]){cursor:pointer}
+.time-picker-display[data-duration] :is(button,input){width:4.7ch;min-width:0}
+.time-picker-display[data-duration] input{width:5.1ch}
+
 #entryForm .pause-toggle{
   display:grid;place-items:center;min-width:38px;min-height:36px;padding:0;
   background:transparent;border:0;border-radius:var(--ore-control-radius);
@@ -342,6 +373,15 @@ dialog::backdrop{background:#0b12206b;backdrop-filter:blur(2px)}
   border-color:var(--jc);background:var(--jc);color:var(--job-ink,#fff);
 }
 .job-chip.on::before,.job-picker-option.has-job[aria-pressed="true"]::before{background:currentColor}
+#entryForm #chips{justify-content:center;align-items:center;flex-wrap:nowrap;gap:6px;overflow:visible}
+#shiftChipBtns{display:contents}
+#chips .job-chip{flex:0 1 98px;min-width:0;height:40px;padding-inline:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chips .job-chip::before{width:7px;height:7px;margin-right:4px}
+#chips #shiftJobsMore{
+  flex:0 0 40px;height:40px;padding:0;border:1.5px solid var(--line);
+  border-radius:99px;background:var(--home-inset);color:var(--ink);
+}
+#shiftJobsMore .ui-icon{width:15px;height:15px}
 #histChips .more{border-radius:99px}
 .job-select-trigger{
   display:flex;align-items:center;gap:6px;min-height:44px;width:100%;padding:6px 9px;
@@ -380,9 +420,6 @@ dialog::backdrop{background:#0b12206b;backdrop-filter:blur(2px)}
 .job-picker-option[aria-pressed="true"]:not(.has-job){background:var(--sunk)}
 .job-picker-option.has-job[aria-pressed="true"]::before{background:currentColor}
 .job-picker-option[aria-pressed="true"]::after{content:'✓';margin-left:auto}
-@media(prefers-reduced-motion:no-preference){
-  .job-picker[open]{animation:oreDialogIn .22s cubic-bezier(.2,.8,.2,1) both}
-}
 .job-picker[data-kind="year"] #jobPickerOptions{grid-template-columns:repeat(2,minmax(0,1fr))}
 .job-picker[data-kind="month"] #jobPickerOptions{grid-template-columns:repeat(3,minmax(0,1fr))}
 .job-picker[data-kind="month"] .whole-year{grid-column:1/-1}
@@ -514,9 +551,6 @@ span.history-cell{background:transparent;border-color:transparent;color:var(--mu
 #entryList .entry-side .actions{gap:4px}
 #entryList .entry-side .btn{min-height:34px;padding:4px 7px}
 .history-empty-day{margin:6px 0}
-@media(prefers-reduced-motion:no-preference){
-  #historyDayDialog[open]{animation:oreDialogIn .22s cubic-bezier(.2,.8,.2,1) both}
-}
 .history-navigation{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .history-navigation .history-period{padding:0;gap:4px;flex:1 1 0;min-width:0;align-items:center}
 .history-period .field{min-width:0}
@@ -633,6 +667,10 @@ span.history-cell{background:transparent;border-color:transparent;color:var(--mu
 #sheet :is(#google-auth-message,#backupSettingsMessage,#driveAlert):empty{display:none}
 #sheet #driveStatus{margin-block:4px}
 #sheet #driveAutoCaption{display:block;color:var(--muted)}
+.history-pdf-table{width:100%;margin-top:24px;border-collapse:collapse;font-size:14px}
+.history-pdf-table :is(td,th){padding:9px 10px;text-align:right;border-bottom:1px solid #e3e8ef}
+.history-pdf-table :is(td,th):first-child{text-align:left}
+.history-pdf-table :is(thead,tfoot){background:#101a2b;color:#fff;font-weight:700}
 </style>
 
 <meta name="application-name" content="ORE">
@@ -677,7 +715,11 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
         <div class="field shift-inline"><label for="job" data-i18n="f_job">Lavoro / sede</label><input id="job" type="text" data-i18n-ph="ph_job" maxlength="60"></div>
         <div class="shift-options-actions"><span class="shift-net"><span data-i18n="shift_net">Netto</span> <strong id="liveTotal">00:00</strong></span><button class="btn secondary small" type="button" id="resetForm" data-i18n="clear">Pulisci</button></div>
       </details>
-      <div class="chips" id="chips" role="group" data-i18n-aria="f_job" aria-label="Lavoro / sede"></div>
+      <div class="chips" id="chips" role="group" data-i18n-aria="f_job" aria-label="Lavoro / sede">
+        <span id="shiftChipBtns"></span>
+        <button class="chip more history-jobs-menu hidden" type="button" id="shiftJobsMore" data-job-select="shiftJobs" aria-haspopup="dialog" aria-controls="jobPicker" data-i18n-aria="all_jobs" aria-label="Tutti i lavori"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <select id="shiftJobs" hidden></select>
+      </div>
       <div class="grid time-grid">
         <div class="field"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><label for="startTime" data-i18n="f_start">Inizio</label><span class="shift-picker"><input id="startTime" type="time" aria-haspopup="dialog" aria-controls="timeDialog" value="07:00" required><span class="shift-picker-value" id="startTimeDisplay" aria-hidden="true"></span></span></div>
         <div class="field"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><label for="endTime" data-i18n="f_end">Fine</label><span class="shift-picker"><input id="endTime" type="time" aria-haspopup="dialog" aria-controls="timeDialog" value="15:30" required><span class="shift-picker-value" id="endTimeDisplay" aria-hidden="true"></span></span></div>
@@ -685,7 +727,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       <div class="shift-pause">
         <div class="field shift-inline pause-row">
           <label for="breakMinutes"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h13v7a6 6 0 0 1-12 0V3m12 2h2a3 3 0 0 1 0 6h-2M3 21h17"/></svg><span data-i18n="shift_pause">Pausa</span></label>
-          <input id="breakMinutes" type="text" placeholder="00:00" value="00:30" required>
+          <input id="breakMinutes" aria-haspopup="dialog" aria-controls="timeDialog" inputmode="none" data-time-kind="pause" data-time-label="shift_pause" type="text" placeholder="00:00" value="00:30" required>
           <button type="button" class="pause-toggle" id="pauseToggle" aria-expanded="false" aria-controls="pausePresets" data-i18n-aria="pause_presets" aria-label="Pause predefinite"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
         <div class="ore-pause hidden" id="pausePresets" role="group" data-i18n-aria="pause_presets" aria-label="Pause predefinite"><button class="btn secondary small" type="button" data-pause="0">00:00</button><button class="btn secondary small" type="button" data-pause="15">00:15</button><button class="btn secondary small" type="button" data-pause="30">00:30</button><button class="btn secondary small" type="button" data-pause="60">01:00</button></div>
@@ -706,7 +748,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     <select id="histJob" hidden></select>
   </div>
   <div class="history-navigation">
-    <div class="mhead history-period" id="historyMonthNav"><button class="btn secondary" type="button" id="prevMonth" data-i18n-aria="prev_m" aria-label="Mese precedente">‹</button><div class="field shift-picker history-month-field"><input id="monthFilter" type="month" data-i18n-aria="f_month" aria-label="Mese"><span id="historyMonthDisplay" class="shift-picker-value" aria-hidden="true"></span></div><button class="btn secondary" type="button" id="nextMonth" data-i18n-aria="next_m" aria-label="Mese successivo">›</button></div>
+    <div class="mhead history-period" id="historyMonthNav"><button class="btn secondary" type="button" id="prevMonth" data-i18n-aria="prev_m" aria-label="Mese precedente">‹</button><div class="field shift-picker history-month-field"><input id="monthFilter" class="hidden" type="month" hidden><button class="month-picker-open" type="button" data-month-picker="monthFilter" aria-haspopup="dialog" aria-controls="monthDialog"><span id="historyMonthDisplay" class="shift-picker-value"></span></button></div><button class="btn secondary" type="button" id="nextMonth" data-i18n-aria="next_m" aria-label="Mese successivo">›</button></div>
     <div class="mhead history-period hidden" id="historyYearNav"><button class="btn secondary" type="button" id="prevYear" data-i18n-aria="prev_y" aria-label="Anno precedente">‹</button><div class="field"><input id="yearFilter" type="number" data-i18n-aria="f_year" aria-label="Anno" min="2000" max="2100" step="1"></div><button class="btn secondary" type="button" id="nextYear" data-i18n-aria="next_y" aria-label="Anno successivo">›</button></div>
     <div class="seg hseg"><button class="on" type="button" data-hv="month" data-i18n="view_month">Mese</button><button type="button" data-hv="year" data-i18n="view_year">Anno</button></div>
   </div>
@@ -718,12 +760,12 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     <div class="sum"><div><small data-i18n="total_hours">Ore totali</small><strong id="yearTotal">00:00</strong></div><div><small data-i18n="days_worked">Giorni lavorati</small><strong id="yearDays">0</strong></div><div><small data-i18n="shifts">Turni</small><strong id="yearShifts">0</strong></div></div>
     <div class="list" id="monthRows"></div>
   </div>
-  <button class="btn" id="historyPdf" type="button" data-i18n="history_pdf">Esporta storico in PDF</button>
+  <button class="btn" id="historyPdf" type="button" data-i18n="history_pdf">Esporta storico</button>
   <p class="note" id="historyPdfMessage" role="status"></p>
 </section>
 <section data-view="exp" class="hidden">
   <div class="panel"><h2 data-i18n="exp_title">Esporta e salva</h2>
-    <div class="field"><label for="pdfMonth" data-i18n="exp_month">Mese da esportare</label><input id="pdfMonth" type="month"></div>
+    <div class="field"><label for="pdfMonthOpen" data-i18n="exp_month">Mese da esportare</label><input id="pdfMonth" class="hidden" type="month" hidden><button class="job-select-trigger month-picker-open" id="pdfMonthOpen" type="button" data-month-picker="pdfMonth" aria-haspopup="dialog" aria-controls="monthDialog"><span id="pdfMonthDisplay" class="shift-picker-value"></span></button></div>
     <div class="field" style="margin-top:12px"><label for="pdfJobButton" data-i18n="exp_job">Lavoro</label><button class="job-select-trigger" type="button" id="pdfJobButton" data-job-select="pdfJob" aria-haspopup="dialog" aria-controls="jobPicker"><span class="job-select-value">Lavoro</span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><select id="pdfJob" hidden></select></div>
     <div class="actions"><button class="btn" id="pvBtn" type="button" data-i18n="preview">Anteprima PDF</button><button class="btn secondary" id="pdfBtn" type="button" data-i18n="save_pdf">Salva PDF</button><button class="btn secondary" id="csvBtn" type="button">CSV</button></div>
     <p class="note" id="exportMessage" aria-live="polite" style="margin-top:14px"></p>
@@ -749,9 +791,9 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   </div>
   <div class="panel jw-paid-panel">
     <div class="row"><span data-i18n="jw_diff">Diff.</span><b id="jwSD"></b></div>
-    <div class="row"><label for="jwPaid" data-i18n="jw_paid" style="font-weight:700"></label><span><input id="jwPaid" class="jwin" inputmode="text" placeholder="00:00"></span></div>
+    <div class="row"><label for="jwPaid" data-i18n="jw_paid" style="font-weight:700"></label><span><input id="jwPaid" class="jwin" aria-haspopup="dialog" aria-controls="timeDialog" inputmode="none" data-time-kind="balance" data-time-label="jw_paid" placeholder="00:00"></span></div>
     <div class="row"><div><strong data-i18n="jw_rem"></strong><div class="lbl" data-i18n="jw_remSub"></div></div><strong id="jwRem"></strong></div>
-  </div><button class="btn" id="annualDirect" type="button" style="width:100%">Esporta bilancio PDF</button>
+  </div><button class="btn" id="annualDirect" type="button" data-i18n="balance_export" style="width:100%">Esporta bilancio</button>
 </section>
 </main>
 <dialog id="historyDayDialog" aria-labelledby="historyDayTitle">
@@ -765,6 +807,23 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
 <dialog id="jobPicker" class="job-picker" aria-labelledby="jobPickerTitle">
   <div class="date-dialog-heading"><h2 id="jobPickerTitle"></h2><button class="btn secondary date-close" id="jobPickerClose" type="button" data-i18n-aria="close" aria-label="Chiudi">×</button></div>
   <div id="jobPickerOptions"></div>
+</dialog>
+<dialog id="monthDialog" aria-labelledby="monthPickerTitle">
+  <form id="monthPickerForm" novalidate>
+    <h2 id="monthPickerTitle" data-i18n="f_month">Mese</h2>
+    <div class="month-picker-year">
+      <button class="btn secondary" id="monthPickerPrevYear" type="button" data-i18n-aria="prev_y" aria-label="Anno precedente">‹</button>
+      <input id="monthPickerYear" type="text" inputmode="numeric" maxlength="4" data-i18n-aria="f_year" aria-label="Anno">
+      <button class="btn secondary" id="monthPickerNextYear" type="button" data-i18n-aria="next_y" aria-label="Anno successivo">›</button>
+    </div>
+    <div class="month-picker-grid" id="monthPickerGrid"></div>
+    <p id="monthPickerError" role="status"></p>
+    <div class="time-picker-actions">
+    <button class="btn secondary" id="monthClear" type="button" data-i18n-aria="time_clear" aria-label="Cancella"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <button class="btn secondary" id="monthCancel" type="button" data-i18n-aria="time_cancel" aria-label="Annulla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-5 5 5 5M4 11h10a5 5 0 0 1 0 10"/></svg></button>
+    <button class="btn" id="monthApply" type="submit" data-i18n-aria="time_apply" aria-label="Imposta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>
+    </div>
+  </form>
 </dialog>
 <dialog id="timeDialog" aria-labelledby="timePickerTitle">
   <form id="timePickerForm" novalidate>
@@ -795,7 +854,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   <div class="date-grid" id="workDateDays"></div>
   <button class="btn secondary date-today" id="workDateToday" type="button" data-i18n="today">Oggi</button>
 </dialog>
-<div id="jwPvBox" class="pv hidden" role="dialog" aria-modal="true"><div class="pv-bar"><button class="btn secondary" id="jwPvClose" type="button" data-i18n="jw_close"></button><div class="pv-actions"><button class="btn secondary pv-action" id="jwPvSave" type="button" data-i18n-aria="save_pdf" aria-label="Salva PDF"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2Z"/><path d="M7 3v6h9V3M7 21v-7h10v7"/></svg></button><button class="btn secondary pv-action" id="jwPvPrint" type="button" data-i18n-aria="print_pdf" aria-label="Stampa"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM17 11h2"/></svg></button></div></div><p class="note" id="jwPvMsg" style="text-align:center"></p><div class="pv-wrap" id="jwPvWrap"><div class="pv-hold" id="jwPvHold"><div class="paper" id="jwPaper"></div></div></div></div>
+<div id="jwPvBox" class="pv hidden" role="dialog" aria-modal="true"><div class="pv-card"><div class="pv-bar"><button class="btn secondary" id="jwPvClose" type="button" data-i18n="jw_close"></button><div class="pv-actions"><button class="btn secondary pv-action" id="jwPvSave" type="button" data-i18n-aria="save_pdf" aria-label="Salva PDF"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2Z"/><path d="M7 3v6h9V3M7 21v-7h10v7"/></svg></button><button class="btn secondary pv-action" id="jwPvPrint" type="button" data-i18n-aria="print_pdf" aria-label="Stampa"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM17 11h2"/></svg></button></div></div><p class="note" id="jwPvMsg" style="text-align:center"></p><div class="pv-wrap" id="jwPvWrap"><div class="pv-hold" id="jwPvHold"><div class="paper" id="jwPaper"></div></div></div></div></div>
 <div id="jwSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="jwSetT"><div class="sheet-card" style="max-height:92dvh;overflow:auto">
   <h2 id="jwSetT" data-i18n="jw_set"></h2>
   <div class="field"><label for="jwName" data-i18n="jw_name"></label><input id="jwName" type="text"></div>
@@ -857,7 +916,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
 
   <div class="actions"><button class="btn secondary" id="namesCancel" type="button" data-i18n="close">Chiudi</button></div>
 </div></div>
-<div id="pv" class="pv hidden" role="dialog" aria-modal="true"><div class="pv-bar"><button class="btn secondary" id="pvClose" type="button" data-i18n="close">Chiudi</button><div class="pv-actions"><button class="btn secondary pv-action" id="pvSave" type="button" data-i18n-aria="save_pdf" aria-label="Salva PDF"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2Z"/><path d="M7 3v6h9V3M7 21v-7h10v7"/></svg></button><button class="btn secondary pv-action" id="pvPrint" type="button" data-i18n-aria="print_pdf" aria-label="Stampa"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM17 11h2"/></svg></button></div></div><div class="pv-wrap" id="pvWrap"><div class="pv-hold" id="pvHold"><div class="paper" id="paper"></div></div></div></div>
+<div id="pv" class="pv hidden" role="dialog" aria-modal="true"><div class="pv-card"><div class="pv-bar"><button class="btn secondary" id="pvClose" type="button" data-i18n="close">Chiudi</button><div class="pv-actions"><button class="btn secondary pv-action" id="pvSave" type="button" data-i18n-aria="save_pdf" aria-label="Salva PDF"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2Z"/><path d="M7 3v6h9V3M7 21v-7h10v7"/></svg></button><button class="btn secondary pv-action" id="pvPrint" type="button" data-i18n-aria="print_pdf" aria-label="Stampa"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM17 11h2"/></svg></button></div></div><p class="note" id="pvMsg" role="status" style="text-align:center"></p><div class="pv-wrap" id="pvWrap"><div class="pv-hold" id="pvHold"><div class="paper" id="paper"></div></div></div></div></div>
 <nav class="nav"><button class="on" type="button" data-go="log"><b><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4v8"/></svg></b><span data-i18n="nav_log">Registra</span></button><button type="button" data-go="hist"><b><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1m-1 6h1m-1 6h1"/></svg></b><span data-i18n="nav_hist">Storico</span></button><button type="button" data-go="j"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-9M12 20V5M19 20v-7"/></svg></b><span data-i18n="nav_sum">Riassunto</span></button></nav>
 <script src="https://accounts.google.com/gsi/client" async defer onload="window.__timeoraGisLoaded=true;window.dispatchEvent(new Event('timeora-gis-loaded'))" onerror="window.__timeoraGisLoadError=true;window.dispatchEvent(new Event('timeora-gis-error'))"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1025,10 +1084,18 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   T.en.settings_title='Settings'; T.en.settings_language='Language';
   T.en.theme_toggle='Light/dark theme'; T.en.acct_title='Account and sync'; T.en.acct_in='Sign in and sync'; T.en.acct_on='Connected to your account: shifts and summary are synced.'; T.en.acct_off='Not connected: your data stays on this device only.'; T.en.acct_na='Sync is not available in this version: your data stays on this device only.'; T.en.acct_hint='Each person syncs only with their own account: someone who opens the app with another account starts empty and never sees your data.';
   T.it.pick_job='Scegli un lavoro'; T.fr.pick_job='Choisissez un travail'; T.nl.pick_job='Kies een werk'; T.en.pick_job='Pick a job'; T.it.nav_sum='Bilancio ore'; T.fr.nav_sum='Résumé'; T.nl.nav_sum='Samenvatting'; T.en.nav_sum='Summary';
-  T.it.history_pdf='Esporta storico in PDF';
-  T.en.history_pdf='Export history as PDF';
-  T.fr.history_pdf='Exporter l’historique en PDF';
-  T.nl.history_pdf='Geschiedenis exporteren als PDF';
+  T.it.history_pdf='Esporta storico';
+  T.en.history_pdf='Export history';
+  T.fr.history_pdf='Exporter l’historique';
+  T.nl.history_pdf='Geschiedenis exporteren';
+  T.it.balance_export='Esporta bilancio';
+  T.en.balance_export='Export balance';
+  T.fr.balance_export='Exporter le bilan';
+  T.nl.balance_export='Urensaldo exporteren';
+  T.it.month_invalid_year='Inserisci un anno valido.';
+  T.en.month_invalid_year='Enter a valid year.';
+  T.fr.month_invalid_year='Saisissez une année valide.';
+  T.nl.month_invalid_year='Voer een geldig jaar in.';
   const timeLabels = {
     it:['Ore','Minuti','Tastiera','Cancella','Annulla','Imposta','Quadrante','Inserisci un orario valido.'],
     en:['Hours','Minutes','Keyboard','Clear','Cancel','Set','Clock dial','Enter a valid time.'],
@@ -1118,8 +1185,23 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   $('jobPickerClose').addEventListener('click',()=>jobPicker.close());
   jobPicker.addEventListener('click',e=>{if(e.target===jobPicker)jobPicker.close();});
   const tintForm = () => { const j=$('job').value.trim(); if(j) $('saveBtn').style.setProperty('--sb', jobCss(j)); else $('saveBtn').style.removeProperty('--sb'); };
-  const closePreview = () => $('pv').classList.add('hidden');
-  const showPreview = d => {
+  let savePreviewPDF;
+  const closePreview = () => {
+    $('pv').classList.add('hidden');
+    savePreviewPDF=null;
+  };
+  const openPDFPreview = save => {
+    savePreviewPDF=save;
+    $('pvMsg').textContent='';
+    $('pv').classList.remove('hidden');
+    const scale=Math.min(1,($('pvWrap').clientWidth-32)/595);
+    $('paper').style.transform=`scale(${scale})`;
+    $('pvHold').style.width=595*scale+'px';
+    $('pvHold').style.height=842*scale+'px';
+    $('pvWrap').scrollTop=0;
+    $('pvClose').focus();
+  };
+  const showPreview = (d,save) => {
     const rgb = c => `rgb(${c.join(',')})`, rh = Math.floor(560/(d.days+2)), fs = Math.max(7, Math.min(11, rh-6)), cir = 2*Math.PI*38;
     const rowsHtml = d.rows.map((r,i)=>{ const mt=d.meta[i], c=mt.col||d.ACC, g=mt.worked?'':' pg', dc=mt.dow===6?'#2f6fe0':mt.dow===0?'#d63c3c':'inherit';
       return `<div class="pr" style="height:${rh}px;background:${rgb(d.fillOf(mt))};font-size:${fs}px"><b style="color:${dc}">${r[0]}</b><span class="${g}">${escapeHTML(r[1])}</span><span class="pc${g}">${r[2]}</span><span class="pc${g}">${r[3]}</span><span class="pc${g}">${r[4]}</span><span class="ph"><i><u style="width:${mt.mins>0?Math.max(8,mt.mins/d.scale*100):0}%;background:${rgb(c)}"></u></i><b style="color:${mt.worked?rgb(c):'#a0a8b4'}">${r[5]}</b></span></div>`; }).join('');
@@ -1128,9 +1210,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     $('paper').innerHTML = `<div class="p-top"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="38" fill="none" stroke="#e3e8ef" stroke-width="12"/><circle cx="48" cy="48" r="38" fill="none" stroke="${rgb(d.frac>=1?[15,122,79]:d.ACC)}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${cir}" stroke-dashoffset="${cir*(1-d.frac)}" transform="rotate(-90 48 48)"/></svg><div class="p-ringtxt"><b>${fmt(d.total)}</b><small>${t('pdf_total_small')}</small></div><div class="p-title"><small>ORE</small><h3>${escapeHTML(d.title)}</h3><span>${escapeHTML(d.job?t('pdf_sub')+' - '+d.job:t('pdf_sub'))}</span></div><img alt="ORE" src="${PDF_LOGO}" style="position:absolute;right:0;top:0;width:52px;height:52px;object-fit:contain"></div>`
       + `<div class="p-stats">${d.stats.map(s=>`<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join('')}</div><div class="p-head" style="height:${rh}px">${head}</div>${rowsHtml}`
       + `<div class="p-foot" style="height:${rh}px"><span>${t('pdf_foot')}</span><b style="color:${rgb(mixW(d.ACC,.45))}">${fmt(d.total)}</b></div><div class="p-leg">${leg}<span>${t('pdf_bar')}</span></div>`;
-    $('pv').classList.remove('hidden');
-    const sc = Math.min(1, ($('pvWrap').clientWidth-32)/595);
-    $('paper').style.transform = `scale(${sc})`; $('pvHold').style.width = 595*sc+'px'; $('pvHold').style.height = 842*sc+'px';
+    openPDFPreview(save);
   };
   let su = 0, syncOn = false, syncBusy = false, syncPending = false, syncTimer = null, dailySyncTimer = null, remoteSyncTimer = null, syncSkip = false, lastSync = 0, tomb = {}, syncSt = ['off'], cloud = null;
   const DRIVE_FILE_NAME = 'TIMEORA-backup.json';
@@ -1339,7 +1419,33 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     }
     return false;
   };
-  const renderChips = () => { $('chips').innerHTML = jobs.map((j,i)=>`<button class="chip job-chip" type="button" style="${jobStyle(j.n)}" data-shortcut="${i}">${escapeHTML(j.n)}</button>`).join(''); $('job').placeholder = t('eg')+(jobs[0]?jobs[0].n:'Work 1'); };
+  let shiftShortcutMarkup;
+  const renderShiftShortcuts = () => {
+    const current=$('job').value.trim(), selected=jobs.findIndex(job=>job.n===current);
+    const indices=jobs.slice(0,3).map((_,i)=>i);
+    if(selected>=3)indices[2]=selected;
+    const chips=$('shiftChipBtns');
+    const markup=indices.map(i=>{
+      const job=jobs[i], name=escapeHTML(job.n);
+      return `<button class="chip job-chip" type="button" title="${name}" style="${jobStyle(job.n)}" data-shortcut="${i}">${name}</button>`;
+    }).join('');
+    if(shiftShortcutMarkup!==markup){
+      chips.innerHTML=markup;
+      shiftShortcutMarkup=markup;
+    }
+    for(const button of chips.children){
+      const on=Number(button.dataset.shortcut)===selected;
+      button.classList.toggle('on',on);
+      button.setAttribute('aria-pressed',String(on));
+    }
+    $('shiftJobsMore').classList.toggle('hidden',jobs.length<=3);
+    $('shiftJobs').selectedIndex=selected;
+  };
+  const renderChips = () => {
+    $('shiftJobs').replaceChildren(...jobs.map(job=>new Option(job.n,job.n)));
+    renderShiftShortcuts();
+    $('job').placeholder=t('eg')+(jobs[0]?.n||'Work 1');
+  };
   const renderDraft = (openIndex = -1) => {
     $('jobEditor').innerHTML = draft.map((j,i)=>{
       const color = /^#[0-9a-f]{6}$/i.test(j.c||'') ? j.c : PAL[i%PAL.length][0];
@@ -1350,7 +1456,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
           <div class="jt">
             <label>${t('f_start')}<input class="js" data-i="${i}" type="time" aria-haspopup="dialog" aria-controls="timeDialog" value="${escapeHTML(j.s||'07:00')}"></label>
             <label>${t('f_end')}<input class="je" data-i="${i}" type="time" aria-haspopup="dialog" aria-controls="timeDialog" value="${escapeHTML(j.e||'15:30')}"></label>
-            <label>${t('shift_pause')}<input class="jp" data-i="${i}" type="text" placeholder="00:00" value="${fmt(j.p??30)}"></label>
+            <label>${t('shift_pause')}<input class="jp" aria-haspopup="dialog" aria-controls="timeDialog" inputmode="none" data-time-kind="pause" data-time-label="shift_pause" data-i="${i}" type="text" placeholder="00:00" value="${fmt(j.p??30)}"></label>
             <label>${t('job_color')}<input class="jc" data-i="${i}" type="color" value="${color}"></label>
           </div>
           <div class="job-fields-footer">
@@ -1420,6 +1526,62 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const currentMonth = () => todayISO().slice(0,7);
   const show = v => { document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('hidden',x.dataset.view!==v)); document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v)); window.scrollTo(0,0); };
   const dayLabel = d => new Date(d+'T12:00:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'});
+  const monthDialog=$('monthDialog'), monthYear=$('monthPickerYear'), monthGrid=$('monthPickerGrid');
+  let monthTarget, pickedMonth;
+  const monthText = value => new Date((value||currentMonth())+'-01T12:00:00')
+    .toLocaleDateString(loc(),{month:'long',year:'numeric'});
+  const syncMonthPickerLabels = () => {
+    $('historyMonthDisplay').textContent=monthText($('monthFilter').value);
+    $('pdfMonthDisplay').textContent=monthText($('pdfMonth').value);
+  };
+  const selectPickerMonth = month => {
+    pickedMonth=month;
+    for(const button of monthGrid.children)button.setAttribute('aria-pressed',String(Number(button.dataset.monthNumber)===month));
+  };
+  document.querySelectorAll('[data-month-picker]').forEach(trigger=>trigger.addEventListener('click',()=>{
+    monthTarget=$(trigger.dataset.monthPicker);
+    const [year,month]=(monthTarget.value||currentMonth()).split('-');
+    monthYear.value=year;
+    $('monthPickerError').textContent='';
+    monthGrid.replaceChildren(...Array.from({length:12},(_,i)=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.dataset.monthNumber=String(i+1);
+      const date=new Date(2024,i,1);
+      button.textContent=date.toLocaleDateString(loc(),{month:'short'});
+      button.setAttribute('aria-label',date.toLocaleDateString(loc(),{month:'long'}));
+      return button;
+    }));
+    selectPickerMonth(Number(month));
+    monthDialog.showModal();
+    monthGrid.querySelector('[aria-pressed="true"]').focus();
+  }));
+  const movePickerYear = offset => {
+    const year=Number(monthYear.value)||new Date().getFullYear();
+    monthYear.value=String(Math.max(1,Math.min(9999,year+offset)));
+    $('monthPickerError').textContent='';
+  };
+  $('monthPickerPrevYear').addEventListener('click',()=>movePickerYear(-1));
+  $('monthPickerNextYear').addEventListener('click',()=>movePickerYear(1));
+  monthYear.addEventListener('input',()=>{$('monthPickerError').textContent='';});
+  monthGrid.addEventListener('click',e=>{
+    const button=e.target.closest('[data-month-number]');
+    if(button)selectPickerMonth(Number(button.dataset.monthNumber));
+  });
+  const applyPickedMonth = value => {
+    monthTarget.value=value;
+    monthDialog.close();
+    monthTarget.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  $('monthClear').addEventListener('click',()=>applyPickedMonth(''));
+  $('monthCancel').addEventListener('click',()=>monthDialog.close());
+  $('monthPickerForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const year=monthYear.value.trim();
+    if(!/^\d{1,4}$/.test(year)||Number(year)<1){$('monthPickerError').textContent=t('month_invalid_year');return;}
+    applyPickedMonth(`${year.padStart(4,'0')}-${String(pickedMonth).padStart(2,'0')}`);
+  });
+  monthDialog.addEventListener('click',e=>{if(e.target===monthDialog)monthDialog.close();});
   const shiftMonth = n => { const [y,m]=($('monthFilter').value||currentMonth()).split('-').map(Number), d=new Date(y,m-1+n,1); $('monthFilter').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; renderList(); };
   const parseTime = value => {
     if (!/^\d{2}:\d{2}$/.test(value || '')) return NaN;
@@ -1428,18 +1590,19 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   };
   const timeDialog = $('timeDialog');
   const timeDial = $('timePickerDial');
-  let timeTarget, timeHour, timeMinute, timePart, timeManual, timeDrag;
+  let timeTarget, timeHour, timeMinute, timePart, timeManual, timeDrag, timeKind, timeNegative;
   const padTime = value => String(value).padStart(2,'0');
   const drawTimePicker = () => {
     const isHour = timePart==='hour';
-    $('timeHours').textContent=padTime(timeHour);
+    $('timeHours').textContent=(timeNegative?'-':'')+padTime(timeHour);
     $('timeMinutes').textContent=padTime(timeMinute);
     $('timeHours').setAttribute('aria-pressed',String(isHour));
     $('timeMinutes').setAttribute('aria-pressed',String(!isHour));
     timeDial.dataset.part=timePart;
     const hand=document.createElement('span');
     hand.className='time-picker-hand';
-    hand.style.width=isHour&&(timeHour===0||timeHour>12)?'27%':'42%';
+    const hourOnDial=timeHour%24;
+    hand.style.width=isHour&&(hourOnDial===0||hourOnDial>12)?'27%':'42%';
     hand.style.transform=`rotate(${(isHour?timeHour*30:timeMinute*6)-90}deg)`;
     const points=isHour?[12,1,2,3,4,5,6,7,8,9,10,11,0,13,14,15,16,17,18,19,20,21,22,23]:Array.from({length:12},(_,i)=>i*5);
     if(!isHour&&timeMinute%5)hand.dataset.exact='';
@@ -1453,22 +1616,32 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       button.style.left=(50+radius*Math.sin(angle))+'%';
       button.style.top=(50-radius*Math.cos(angle))+'%';
       button.textContent=isHour&&value!==0?value:padTime(value);
-      button.setAttribute('aria-pressed',String(value===(isHour?timeHour:timeMinute)));
+      button.setAttribute('aria-pressed',String(value===(isHour?hourOnDial:timeMinute)));
       return button;
     }));
   };
   const setTimePart = part => {timePart=part;drawTimePicker();};
+  const selectedTimeText = () => (timeNegative?'-':'')+`${padTime(timeHour)}:${padTime(timeMinute)}`;
+  const validPickedTime = value => {
+    if(timeKind==='pause')return validPause(parsePause(value));
+    if(timeKind==='balance')return jwParseInput(value)!==null;
+    return Number.isFinite(parseTime(value));
+  };
   const readManualTime = () => {
-    const parts=[$('timeInputHours'),$('timeInputMinutes')].map(field=>field.value.trim());
-    return parts.every(value=>/^\d{1,2}$/.test(value))?parseTime(parts.map(padTime).join(':')):NaN;
+    const hours=$('timeInputHours').value.trim(), minutes=$('timeInputMinutes').value.trim();
+    const hourPattern=timeKind==='balance'?/^[+-]?\d+$/:/^\d{1,2}$/;
+    const value=(hours.startsWith('-')?'-':'')+`${padTime(hours.replace(/^[+-]/,''))}:${padTime(minutes)}`;
+    if(!hourPattern.test(hours)||!/^\d{1,2}$/.test(minutes)||Number(minutes)>59||!validPickedTime(value)){
+      $('timePickerError').textContent=t('time_invalid');
+      return false;
+    }
+    timeNegative=hours.startsWith('-');
+    timeHour=Math.abs(Number(hours));
+    timeMinute=Number(minutes);
+    return true;
   };
   const setTimeMode = manual => {
-    if(timeManual&&!manual){
-      const minutes=readManualTime();
-      if(!Number.isFinite(minutes)){$('timePickerError').textContent=t('time_invalid');return;}
-      timeHour=Math.floor(minutes/60);
-      timeMinute=minutes%60;
-    }
+    if(timeManual&&!manual&&!readManualTime())return;
     timeManual=manual;
     $('timePickerError').textContent='';
     $('timePickerManual').classList.toggle('hidden',!manual);
@@ -1481,33 +1654,41 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     keyboardIcon.classList.toggle('hidden',manual);
     clockIcon.classList.toggle('hidden',!manual);
     if(manual){
-      $('timeInputHours').value=padTime(timeHour);
+      $('timeInputHours').value=(timeNegative?'-':'')+padTime(timeHour);
       $('timeInputMinutes').value=padTime(timeMinute);
       $('timeInputHours').focus();
       $('timeInputHours').select();
     }else drawTimePicker();
   };
   const openTimePicker = input => {
-    const parsed=parseTime(input.value), now=new Date();
+    timeKind=input.dataset.timeKind||'clock';
+    const parsed=timeKind==='pause'?parsePause(input.value)
+      : timeKind==='balance'?Math.round((jwParseInput(input.value)||0)*60):parseTime(input.value);
+    const now=new Date(), absolute=Math.abs(parsed);
+    timeNegative=parsed<0;
+    $('timePickerClock').toggleAttribute('data-duration',timeKind!=='clock');
+    $('timePickerManual').toggleAttribute('data-duration',timeKind!=='clock');
+    $('timeInputHours').inputMode=timeKind==='balance'?'text':'numeric';
+    $('timeInputHours').maxLength=timeKind==='balance'?18:2;
     timeTarget=input;
-    timeHour=Number.isFinite(parsed)?Math.floor(parsed/60):now.getHours();
-    timeMinute=Number.isFinite(parsed)?parsed%60:now.getMinutes();
+    timeHour=Number.isFinite(parsed)?Math.floor(absolute/60):timeKind==='clock'?now.getHours():0;
+    timeMinute=Number.isFinite(parsed)?absolute%60:timeKind==='clock'?now.getMinutes():0;
     timePart='hour';
     timeManual=false;
     timeDrag=null;
-    $('timePickerTitle').textContent=t(input.id==='startTime'||input.classList.contains('js')?'f_start':'f_end');
+    $('timePickerTitle').textContent=t(input.dataset.timeLabel||(input.id==='startTime'||input.classList.contains('js')?'f_start':'f_end'));
     setTimeMode(false);
     timeDialog.showModal();
     $('timeHours').focus();
   };
   document.addEventListener('click',e=>{
-    const input=e.target.closest('input[type="time"]')||e.target.closest('#entryForm .time-grid .field')?.querySelector('input[type="time"]');
+    const input=e.target.closest('input[aria-controls="timeDialog"]')||e.target.closest('#entryForm .time-grid .field')?.querySelector('input[type="time"]');
     if(!input||!input.matches('[aria-controls="timeDialog"]')||input.disabled||input.readOnly)return;
     e.preventDefault();
     openTimePicker(input);
   });
   document.addEventListener('keydown',e=>{
-    if(!['Enter',' ','ArrowDown'].includes(e.key)||!e.target.matches('input[type="time"][aria-controls="timeDialog"]:enabled:not([readonly])'))return;
+    if(!['Enter',' ','ArrowDown'].includes(e.key)||!e.target.matches('input[aria-controls="timeDialog"]:enabled:not([readonly])'))return;
     e.preventDefault();
     openTimePicker(e.target);
   });
@@ -1520,7 +1701,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     return Math.hypot(x,y)<box.width*.34?(hour?hour+12:0):(hour||12);
   };
   const selectTimePoint = value => {
-    if(timePart==='hour'){timeHour=value;setTimePart('minute');$('timeMinutes').focus();}
+    if(timePart==='hour'){timeHour=timeKind==='balance'?Math.floor(timeHour/24)*24+value:value;setTimePart('minute');$('timeMinutes').focus();}
     else{timeMinute=value;drawTimePicker();$('timeApply').focus();}
   };
   timeDial.addEventListener('pointerdown',e=>{
@@ -1545,7 +1726,19 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   $('timeHours').addEventListener('click',()=>setTimePart('hour'));
   $('timeMinutes').addEventListener('click',()=>setTimePart('minute'));
   $('timeKeyboard').addEventListener('click',()=>setTimeMode(!timeManual));
-  $('timePickerManual').addEventListener('input',()=>{$('timePickerError').textContent='';});
+  const focusTimeMinutes = () => {
+    $('timeInputMinutes').focus();
+    $('timeInputMinutes').select();
+  };
+  $('timePickerManual').addEventListener('input',e=>{
+    $('timePickerError').textContent='';
+    if(e.target.id!=='timeInputHours'||timeKind==='balance'||e.isComposing)return;
+    const hours=e.target.value;
+    if(/^\d{2}$/.test(hours)&&Number(hours)<=(timeKind==='pause'?24:23))focusTimeMinutes();
+  });
+  $('timeInputHours').addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.isComposing){e.preventDefault();focusTimeMinutes();}
+  });
   const applyPickedTime = value => {
     const input=timeTarget;
     timeDialog.close();
@@ -1558,13 +1751,10 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   $('timeCancel').addEventListener('click',()=>timeDialog.close());
   $('timePickerForm').addEventListener('submit',e=>{
     e.preventDefault();
-    if(timeManual){
-      const minutes=readManualTime();
-      if(!Number.isFinite(minutes)){$('timePickerError').textContent=t('time_invalid');return;}
-      timeHour=Math.floor(minutes/60);
-      timeMinute=minutes%60;
-    }
-    applyPickedTime(`${padTime(timeHour)}:${padTime(timeMinute)}`);
+    if(timeManual&&!readManualTime())return;
+    const value=selectedTimeText();
+    if(!validPickedTime(value)){$('timePickerError').textContent=t('time_invalid');return;}
+    applyPickedTime(value);
   });
   timeDialog.addEventListener('click',e=>{if(e.target===timeDialog)timeDialog.close();});
   const durationMinutes = entry => {
@@ -1628,9 +1818,9 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const showTapFeedback = (control, press = false) => {
     if (tapMotion.matches) return;
     control.animate(
-      press ? [{transform:'scale(.98)',filter:'brightness(1.12)'},{transform:'none',filter:'none'}]
-            : [{filter:'brightness(1.12)'},{filter:'none'}],
-      {duration:220,easing:'cubic-bezier(.2,.8,.2,1)'}
+      press ? [{transform:'scale(.985)',filter:'brightness(1.08)'},{transform:'none',filter:'none'}]
+            : [{filter:'brightness(1.08)'},{filter:'none'}],
+      {duration:180,easing:'cubic-bezier(.2,.8,.2,1)'}
     );
   };
   const timeControl = '.time-grid .field,.pause-row';
@@ -1646,7 +1836,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const control = e.target.closest('button:not(:disabled), summary');
     if (!control) return;
     const card = control.closest(timeControl);
-    if (!card) showTapFeedback(control);
+    if (!card) showTapFeedback(control,true);
     else if (e.detail===0) showTapFeedback(card,true);
   });
   let dateCursor;
@@ -1740,11 +1930,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     $('endTimeDisplay').textContent = end || '—';
     $('liveTotal').textContent = start && end && validPause(pause) ? fmt(durationMinutes({start,end,pause})) : '--:--';
     $('shiftTitle').textContent = $('job').value.trim() || t('f_job');
-    document.querySelectorAll('#chips [data-shortcut]').forEach(b=>{
-      const selected = jobs[+b.dataset.shortcut]?.n===$('job').value;
-      b.classList.toggle('on',selected);
-      b.setAttribute('aria-pressed',String(selected));
-    });
+    renderShiftShortcuts();
     document.querySelectorAll('[data-pause]').forEach(b=>b.classList.toggle('on',Number(b.dataset.pause)===pause));
   };
   const refresh = () => {
@@ -1790,7 +1976,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const daysInMonth = new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
     const blanks = (first.getDay()+6)%7;
     const calendar = $('historyCalendar');
-    $('historyMonthDisplay').textContent = first.toLocaleDateString(loc(),{month:'long',year:'numeric'});
+    syncMonthPickerLabels();
     const today = todayISO();
     const weekdays = Array.from({length:7},(_,i)=>{
       const date = new Date(monday);
@@ -1916,12 +2102,11 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     $('exportMessage').textContent=t('csv_done');
   };
   const exportPDF = (mode, {
-    month=$('pdfMonth').value||currentMonth(), job=$('pdfJob').value, message=$('exportMessage')
+    month=$('pdfMonth').value||currentMonth(), job=$('pdfJob').value, message=$('exportMessage'), allowEmpty=false
   }={}) => {
-    if(!window.jspdf || !window.jspdf.jsPDF){message.textContent=t('pdf_nolib');return;}
     const list=entries.filter(e=>e.date.startsWith(month)&&(!job||e.job===job)).sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
-    if(!list.length){message.textContent=t('nothing');return;}
-    const {jsPDF}=window.jspdf, W=210;
+    if(!allowEmpty&&!list.length){message.textContent=t('nothing');return;}
+
     const [y,m]=month.split('-').map(Number), days=new Date(y,m,0).getDate();
     const names=t('days_short');
     const title=new Date(y,m-1,1).toLocaleDateString(loc(),{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase());
@@ -1938,7 +2123,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const INK=[23,32,51], MUT=[110,120,135], ACC=[33,103,237], OK=[15,122,79], SLATE=[16,26,43], SUNK=[227,232,239];
     const fillOf=mt=>mt.dow===0?(mt.worked?[255,214,218]:[255,236,238]):mt.dow===6?(mt.worked?[210,226,255]:[235,243,255]):(mt.worked?mixW(mt.col||ACC,.88):[255,255,255]);
     const build=k=>{
-      const doc=new jsPDF({unit:'mm',format:'a4'}), cx=32, cy=32, r=14;
+      const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}), cx=32, cy=32, r=14;
       doc.setLineWidth(4.2); doc.setDrawColor(...SUNK); doc.circle(cx,cy,r,'S');
       if(frac>0){ doc.setDrawColor(...(frac>=1?OK:ACC)); doc.setLineCap('round'); const n=Math.max(2,Math.ceil(frac*120)); let px=cx, py=cy-r;
         for(let i=1;i<=n;i++){const a=-Math.PI/2+2*Math.PI*frac*i/n, nx=cx+r*Math.cos(a), ny=cy+r*Math.sin(a); doc.line(px,py,nx,ny); px=nx; py=ny;} }
@@ -1982,42 +2167,54 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       doc.text(t('pdf_bar'),14+4*40,ly+3.2);
       doc.setFontSize(7.5); doc.text(t('pdf_gen')+new Date().toLocaleDateString(loc()),14,ly+11);
       return doc;};
-    if(mode==='preview'){ showPreview({title,rows,meta,total,frac,ACC,fillOf,days,job,scale,stats:[[t('pdf_s1'),`${worked} / ${days}`],[t('pdf_s2'),fmt(worked?total/worked:0)],[t('pdf_s3'),String(weekendWorked)]]}); return; }
-    let k=1, doc; do{ doc=build(k); k-=.08; }while(doc.getNumberOfPages()>1 && k>.45);
-    downloadBlob(doc.output('blob'),`ORE_${job?job.replace(/[^\p{L}\p{N}_-]/gu,"_"):"Tutti"}_${month}.pdf`);
-    message.textContent=t('pdf_done');
+    const save = () => {
+      if(!window.jspdf?.jsPDF){(mode==='preview'?$('pvMsg'):message).textContent=t('pdf_nolib');return;}
+      let k=1, doc; do{ doc=build(k); k-=.08; }while(doc.getNumberOfPages()>1 && k>.45);
+      downloadBlob(doc.output('blob'),`ORE_${job?job.replace(/[^\p{L}\p{N}_-]/gu,"_"):"Tutti"}_${month}.pdf`);
+      message.textContent=t('pdf_done');
+    };
+    if(mode==='preview'){ showPreview({title,rows,meta,total,frac,ACC,fillOf,days,job,scale,stats:[[t('pdf_s1'),`${worked} / ${days}`],[t('pdf_s2'),fmt(worked?total/worked:0)],[t('pdf_s3'),String(weekendWorked)]]},save); return; }
+    save();
   };
   const exportHistoryPDF = () => {
     const job=$('histJob').value, message=$('historyPdfMessage');
     if(histMode==='month'){
-      exportPDF('save',{month:$('monthFilter').value||currentMonth(),job,message});
+      exportPDF('preview',{month:$('monthFilter').value||currentMonth(),job,message,allowEmpty:true});
       return;
     }
     const year=String($('yearFilter').value||new Date().getFullYear());
     const list=histEntries().filter(e=>e.date.startsWith(year+'-'));
-    if(!list.length){message.textContent=t('nothing');return;}
-    if(!window.jspdf?.jsPDF){message.textContent=t('pdf_nolib');return;}
-    const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
-    doc.setFontSize(22);
-    doc.text('ORE · '+year,14,24);
-    doc.setFontSize(11);
-    const subtitle=doc.splitTextToSize(t('nav_hist')+' · '+(job||t('all_jobs')),182);
-    doc.text(subtitle,14,34);
     const workedDays = shifts => new Set(shifts.filter(e=>durationMinutes(e)>0).map(e=>e.date)).size;
     const rows=Array.from({length:12},(_,i)=>{
       const month=year+'-'+String(i+1).padStart(2,'0');
       const shifts=list.filter(e=>e.date.startsWith(month));
       return [new Date(+year,i,1).toLocaleDateString(loc(),{month:'long'}),shifts.length,workedDays(shifts),fmt(sum(shifts))];
     });
-    doc.autoTable({
-      startY:37+subtitle.length*5,theme:'grid',margin:{left:14,right:14},
-      head:[[t('view_month'),t('shifts'),t('days_worked'),t('total_hours')]],
-      body:rows,foot:[[t('csv_total'),list.length,workedDays(list),fmt(sum(list))]],
-      headStyles:{fillColor:[16,26,43]},footStyles:{fillColor:[16,26,43]},
-      columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'}}
+    const head=[t('view_month'),t('shifts'),t('days_worked'),t('total_hours')];
+    const foot=[t('csv_total'),list.length,workedDays(list),fmt(sum(list))];
+    const cellRow=(row,tag)=>row.map(cell=>`<${tag}>${escapeHTML(String(cell))}</${tag}>`).join('');
+    $('paper').innerHTML=`<h2>ORE · ${escapeHTML(year)}</h2><p>${escapeHTML(t('nav_hist')+' · '+(job||t('all_jobs')))}</p>
+      <table class="history-pdf-table"><thead><tr>${cellRow(head,'th')}</tr></thead>
+      <tbody>${rows.map(row=>`<tr>${cellRow(row,'td')}</tr>`).join('')}</tbody>
+      <tfoot><tr>${cellRow(foot,'td')}</tr></tfoot></table>`;
+    openPDFPreview(()=>{
+      if(!window.jspdf?.jsPDF){$('pvMsg').textContent=t('pdf_nolib');return;}
+      const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+      doc.setFontSize(22);
+      doc.text('ORE · '+year,14,24);
+      doc.setFontSize(11);
+      const subtitle=doc.splitTextToSize(t('nav_hist')+' · '+(job||t('all_jobs')),182);
+      doc.text(subtitle,14,34);
+      doc.autoTable({
+        startY:37+subtitle.length*5,theme:'grid',margin:{left:14,right:14},
+        head:[head],
+        body:rows,foot:[foot],
+        headStyles:{fillColor:[16,26,43]},footStyles:{fillColor:[16,26,43]},
+        columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'}}
+      });
+      downloadBlob(doc.output('blob'),`ORE_${job?job.replace(/[^\p{L}\p{N}_-]/gu,'_'):'Tutti'}_${year}.pdf`);
+      message.textContent=t('pdf_done');
     });
-    downloadBlob(doc.output('blob'),`ORE_${job?job.replace(/[^\p{L}\p{N}_-]/gu,'_'):'Tutti'}_${year}.pdf`);
-    message.textContent=t('pdf_done');
   };
   $('historyPdf').addEventListener('click',exportHistoryPDF);
   try{ const st=JSON.parse(accountStorage.getItem(SETTINGS_KEY)||'{}'); if(st.weekTarget>0) weekTarget=st.weekTarget; if(['it','fr','en','nl'].includes(st.lang)) lang=st.lang; su=Number(st.su)||0; syncOn=!!st.sync; if(Array.isArray(st.jobs)&&st.jobs.length){ const hm=/^\d\d:\d\d$/; const jl=st.jobs.filter(j=>j&&String(j.n||'').trim()).map(j=>({n:String(j.n).trim().slice(0,30),s:hm.test(j.s)?j.s:'07:00',e:hm.test(j.e)?j.e:'15:30',p:Math.max(0,Math.min(1440,Number(j.p??30)||0)),c:/^#[0-9a-f]{6}$/i.test(j.c||'')?j.c:undefined,a:j.a!==false})).slice(0,8); if(jl.length) jobs=jl; }
@@ -2079,7 +2276,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const jwCls = n => Math.round(Math.abs(n)*60)===0?'jw-zero':n>0?'jw-pos':'jw-neg';
   const jwInp = v => v ? jwFmt(v) : '';
   const jwEsc = x => String(x).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  (() => { let h=''; for(let i=0;i<12;i++) h+='<tr data-i="'+i+'"><td></td><td class="jwe"><input inputmode="text" data-k="e" placeholder="00:00"></td><td class="jwo"><input inputmode="text" data-k="o" placeholder="00:00"></td><td></td></tr>'; $('jwBody').innerHTML=h; })();
+  (() => { let h=''; for(let i=0;i<12;i++) h+='<tr data-i="'+i+'"><td></td><td class="jwe"><input aria-haspopup="dialog" aria-controls="timeDialog" inputmode="none" data-time-kind="balance" data-time-label="jw_eff" data-k="e" placeholder="00:00"></td><td class="jwo"><input aria-haspopup="dialog" aria-controls="timeDialog" inputmode="none" data-time-kind="balance" data-time-label="jw_off" data-k="o" placeholder="00:00"></td><td></td></tr>'; $('jwBody').innerHTML=h; })();
   function jwRowDiff(i){ const m=jwRow(jwY(),jwYear,i), d=m.e-m.o, c=$('jwBody').rows[i].cells[3], has=m.e||m.o; c.textContent=jwSgn(d); c.className=has?jwCls(d):'jw-zero'; }
   function jwTotals(){ const y=jwY(); let e=0,o=0; for(let i=0;i<12;i++){const m=jwRow(y,jwYear,i);e+=m.e;o+=m.o;} const d=e-o, r=d-y.paid;
     $('jwSE').textContent=jwFmt(e); $('jwSO').textContent=jwFmt(o); $('jwSD').textContent=jwSgn(d); $('jwSD').className=jwCls(d);
@@ -2155,6 +2352,9 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       +'<div class="p-foot" style="display:grid;'+g+';height:'+rh+'px"><span>'+escapeHTML(t('jw_tot'))+'</span><span class="pc">'+jwFmt(D.e)+'</span><span class="pc">'+jwFmt(D.o)+'</span><b style="text-align:right;color:'+rgb(mixW(JW_ACC,.45))+'">'+jwSgn(D.d)+'</b></div>'
       +sum+'<div class="p-leg">'+leg+'<span>'+escapeHTML(t('jw_bar'))+'</span></div>';
     $('jwSheet').classList.add('hidden'); $('jwPvBox').classList.remove('hidden');
+    $('jwPvMsg').textContent='';
+    $('jwPvWrap').scrollTop=0;
+    $('jwPvClose').focus();
     const sc=Math.min(1,($('jwPvWrap').clientWidth-32)/595);
     $('jwPaper').style.transform='scale('+sc+')'; $('jwPvHold').style.width=595*sc+'px'; $('jwPvHold').style.height=842*sc+'px';
   };
@@ -2222,7 +2422,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   jwOn('jwClose', 'click', () => $('jwSheet').classList.add('hidden'));
   const jwExpCtx = () => { jwCtx={yr:+$('jwExpYear').value||jwYear, upto:+$('jwExpMonth').value}; };
   jwOn('jwExpPv', 'click', () => { jwExpCtx(); jwPreview(); });
-  jwOn('annualDirect','click',()=>{jwCtx={yr:jwYear,upto:11};jwPdf();});
+  jwOn('annualDirect','click',()=>{jwCtx={yr:jwYear,upto:11};jwPreview();});
   jwOn('jwExpPdf', 'click', () => { jwExpCtx(); jwPdf(); });
   jwOn('jwPvSave', 'click', jwPdf);
   jwOn('jwPvPrint', 'click', () => window.print());
@@ -2239,6 +2439,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   jwOn('histChipBtns', 'click', e => { const b = e.target.closest('[data-hjob]'); if(!b) return; const sel = $('histJob'); sel.value = sel.value === b.dataset.hjob ? '' : b.dataset.hjob; renderHistChips(); renderList(); renderYear(); });
   load(); setShortcut(0, false); applyLang(); refreshAcct(); updateDriveUI();
   setTimeout(()=>$('splash').classList.add('out'),1100); setTimeout(()=>$('splash').remove(),1700);
+  $('shiftJobs').addEventListener('change',e=>setShortcut(e.target.selectedIndex));
   $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-shortcut]'); if(b) setShortcut(+b.dataset.shortcut);});
   $('menuBtn').addEventListener('click',openNames);
   $('settingsExport').addEventListener('click',closeNames);
@@ -2305,14 +2506,17 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   });
   $('jobEditor').addEventListener('click',e=>{ const b=e.target.closest('[data-rm]'); if(b&&confirm("Rimuovere il lavoro? I turni registrati saranno conservati.")){ draft.splice(+b.dataset.rm,1); renderDraft(); } });
   $('addJob').addEventListener('click',()=>{ draft.push({n:'',s:'07:00',e:'15:30',orig:null}); renderDraft(draft.length-1); $('jobEditor').lastElementChild.querySelector('.jn').focus(); }); $('namesCancel').addEventListener('click',closeNames); $('namesSave').addEventListener('click',saveNames);
-  $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeNames();}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('workDateDialog').open&&!jobPicker.open&&!historyDialog.open&&!timeDialog.open){closeNames();closePreview();}});
+  $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeNames();}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('workDateDialog').open&&!jobPicker.open&&!historyDialog.open&&!timeDialog.open&&!monthDialog.open){closeNames();closePreview();}});
   $('resetForm').addEventListener('click',resetForm);
   const showPausePresets = open => {
     $('pausePresets').classList.toggle('hidden',!open);
     $('pauseToggle').setAttribute('aria-expanded',String(open));
   };
-  $('breakMinutes').addEventListener('focus',()=>showPausePresets(true));
-  $('pauseToggle').addEventListener('click',()=>showPausePresets($('pausePresets').classList.contains('hidden')));
+  $('pauseToggle').closest('.pause-row').addEventListener('click',e=>{
+    if(e.target===$('breakMinutes'))return;
+    e.preventDefault();
+    showPausePresets($('pausePresets').classList.contains('hidden'));
+  });
   $('pausePresets').addEventListener('click',e=>{
     const button = e.target.closest('[data-pause]');
     if (!button) return;
@@ -2323,6 +2527,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     showTapFeedback($('pauseToggle').closest('.pause-row'),true);
   });
   $('monthFilter').addEventListener('change',renderList);
+  $('pdfMonth').addEventListener('change',syncMonthPickerLabels);
   $('entryList').addEventListener('click',e=>{
     const edit=e.target.closest('[data-edit]'), del=e.target.closest('[data-delete]');
     if(edit){ historyDialog.close(); editEntry(edit.dataset.edit); }
@@ -2346,7 +2551,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   $('backupBtn').addEventListener('click',exportBackup);
   $('importBtn').addEventListener('click',()=>$('importFile').click());
   $('importFile').addEventListener('change',e=>{if(e.target.files[0])importBackup(e.target.files[0]);});
-  $('pdfBtn').addEventListener('click',()=>exportPDF('save')); $('pvBtn').addEventListener('click',()=>exportPDF('preview')); $('pvClose').addEventListener('click',closePreview); $('pvSave').addEventListener('click',()=>exportPDF('save'));
+  $('pdfBtn').addEventListener('click',()=>exportPDF('save')); $('pvBtn').addEventListener('click',()=>exportPDF('preview')); $('pvClose').addEventListener('click',closePreview); $('pvSave').addEventListener('click',()=>savePreviewPDF?.());
   $('pvPrint').addEventListener('click',()=>window.print());
   window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY){load();refresh();}});
 })();
