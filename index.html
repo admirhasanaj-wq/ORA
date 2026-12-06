@@ -158,15 +158,6 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
 .shift-panel .chip{border-color:var(--line)}
 .shift-panel .chips{flex-wrap:wrap}
 .shift-panel .note-field{margin-top:8px}
-.history-day{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-top:8px}
-.history-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line)}
-.history-day-head h3{margin:0;font-size:14px}
-.history-day .entry{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 8px;border-left-width:3px}
-.history-day .entry:last-child{border-bottom:0}
-.history-day .entry-title{color:var(--ink);overflow-wrap:anywhere}
-.history-day .entry-title:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--jc);margin-right:6px}
-.history-day .entry-meta{overflow-wrap:anywhere}
-#entryList{border-top:0}
 .nav button.on{background:transparent;box-shadow:inset 0 -3px var(--accent)}
 
 /* Registra: layout della schermata approvata. */
@@ -269,7 +260,7 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
 .job-editor-actions{margin-top:8px}
 #jobDetails .job-editor-actions #namesSave{margin:0;margin-inline-start:auto}
 :root{--ore-card-radius:18px;--ore-control-radius:12px}
-.wrap :is(.panel,.hero,.stat,.home-today,.history-day),#sheet .ore-card,#google-account-box{border-radius:var(--ore-card-radius)}
+.wrap :is(.panel,.hero,.stat,.home-today),#sheet .ore-card,#google-account-box{border-radius:var(--ore-card-radius)}
 #entryForm :is(.shift-inline,.chip,.savebtn),#entryForm .time-grid .field,.wrap .field :is(input,select),.wrap .btn{border-radius:var(--ore-control-radius)}
 #workDateOpen{width:100%;text-align:left}
 #workDateOpen #workDateDisplay{margin-left:auto}
@@ -396,6 +387,102 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
 }
 .jw-hour-card span{color:var(--muted);font-size:12px}
 .jw-hour-card strong{font-size:16px;font-variant-numeric:tabular-nums}
+.history-calendar{padding:9px;margin:10px 0}
+#historyCalendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.history-weekday{padding:2px 0 4px;color:var(--muted);font-size:11px}
+.history-cell{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;
+  min-width:0;min-height:44px;padding:4px 2px;border:1px solid var(--line);border-radius:8px;
+  background:var(--home-inset);color:var(--ink);font-size:13px;
+}
+span.history-cell{background:transparent;border-color:transparent;color:var(--muted)}
+.history-cell[aria-current="date"]{box-shadow:inset 0 0 0 1px var(--accent);font-weight:750}
+.history-calendar [data-weekday="6"]{color:var(--sat)}
+.history-calendar [data-weekday="0"]{color:var(--sun)}
+.history-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+.history-dots i{width:8px;height:8px;border-radius:50%;background:var(--jc)}
+#historyEmpty{margin:8px 0 0;text-align:center}
+#historyDayDialog{
+  width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;
+  padding:12px;border:1px solid var(--line);border-radius:var(--ore-card-radius);
+  background:var(--surface);color:var(--ink);box-shadow:0 12px 40px #0005;
+}
+#historyDayDialog::backdrop{background:#0b1220a0}
+.history-day-total{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;color:var(--muted);font-size:13px}
+.history-day-total strong{color:var(--ink)}
+#entryList{display:grid;gap:6px}
+#entryList .entry{
+  grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:8px;border:1px solid var(--line);
+  border-left:3px solid var(--jc);border-radius:var(--ore-control-radius);background:var(--home-inset);
+}
+#entryList :is(.entry-title,.entry-meta){overflow-wrap:anywhere}
+#entryList .entry-title{color:var(--ink)}
+#entryList .entry-hours{font-size:16px}
+#entryList .entry-side .actions{gap:4px}
+#entryList .entry-side .btn{min-height:34px;padding:4px 7px}
+.history-empty-day{margin:6px 0}
+@media(prefers-reduced-motion:no-preference){
+  #historyDayDialog[open]{animation:oreDialogIn .22s cubic-bezier(.2,.8,.2,1) both}
+}
+.history-navigation{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.history-navigation .history-period{padding:0;gap:4px;flex:1 1 0;min-width:0;align-items:center}
+.history-period .field{min-width:0}
+.history-period .btn{min-width:30px;min-height:36px;padding:3px 7px}
+.history-period .field input{min-height:36px;padding:3px 5px;text-align:center}
+.history-navigation .hseg{flex:none}
+.history-navigation .hseg button{padding:6px 9px}
+.history-month-field{overflow:clip;border:1px solid var(--line);border-radius:var(--ore-control-radius);background:var(--home-inset)}
+.history-month-field input{opacity:0;cursor:pointer}
+.history-month-field:focus-within{border-color:var(--accent)}
+.history-month-field .shift-picker-value{text-align:center;font-size:clamp(12px,3.8vw,15px);padding:0 16px 0 4px;overflow-wrap:anywhere}
+.history-month-field .shift-picker-value::after{right:7px}
+[data-view="hist"] .home-stats{margin-bottom:7px}
+[data-view="hist"] .stat{padding:10px}
+[data-view="hist"] .stat strong{font-size:24px;margin:3px 0}
+[data-view="hist"] .stat small{margin-top:5px}
+#histChips{align-items:center;gap:6px;margin-bottom:7px;overflow:visible}
+#histChipBtns{display:contents}
+#histChips :is(.job-chip,#historyAll){
+  flex:1 1 0;width:0;min-width:0;height:40px;padding:0 4px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#histChips .job-chip::before{width:7px;height:7px;margin-right:4px}
+#histChips #historyAll,#histChips .history-jobs-menu{
+  border:1.5px solid var(--line);border-radius:99px;background:var(--home-inset);
+  color:var(--ink);font-size:14px;font-weight:700;
+}
+#histChips #historyAll[aria-pressed="true"]{
+  border-color:var(--primary);background:var(--primary);color:#fff;
+}
+#histChips .history-jobs-menu{flex:0 0 40px;height:40px;margin-left:auto;padding:0}
+.history-jobs-menu .ui-icon{width:15px;height:15px}
+.history-calendar{margin:7px 0 2px}
+.history-month-total{gap:16px;padding:2px 2px 0}
+.history-month-total > div{display:flex;align-items:baseline;gap:5px}
+.history-month-total strong{font-size:17px}
+@media(max-width:350px){
+  #histChips :is(.job-chip,#historyAll){padding-inline:2px;font-size:12px}
+  .history-navigation .hseg button{padding-inline:7px}
+  .history-period .btn{min-width:28px}
+}
+@media(max-width:640px) and (max-height:760px){
+  .history-calendar{padding:6px}
+  .history-cell{padding-block:3px}
+  #historyEmpty{margin-top:4px;font-size:12px}
+  [data-view="hist"] .stat{padding-block:8px}
+}
+@media(max-width:640px){
+  #historyCalendar{--history-cell-height:clamp(36px,calc((100dvh - 480px) / var(--history-weeks,6)),62px)}
+  .history-cell{min-height:var(--history-cell-height,44px);font-size:14px}
+}
+@media(max-width:640px) and (min-height:740px){
+  .history-cell{padding-top:7px}
+  .history-dots i{width:9px;height:9px}
+}
+#historyCalendar{gap:4px;border-radius:9px;overflow:hidden;background:var(--bg)}
+#historyCalendar :is(.history-weekday,.history-cell-placeholder,span.history-cell){background:var(--surface)}
+#historyCalendar .history-cell{border:0;border-radius:0}
+#historyCalendar .history-cell:focus-visible{outline-offset:-3px}
 </style>
 
 <meta name="application-name" content="ORE">
@@ -462,15 +549,22 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
 </section>
 <section data-view="hist" class="hidden">
   <div class="home-stats"><div class="stat"><div class="lbl"><span class="stat-icon">▦</span> <span data-i18n="this_week">Settimana</span></div><strong id="weekTotal">00:00</strong><div class="bar" id="weekBar"><i></i></div><small id="weekGoal"></small></div><div class="stat"><div class="lbl"><span class="stat-icon">▥</span> <span id="monthLbl" data-i18n="this_month">Mese</span></div><strong id="monthTotal">00:00</strong><div class="bar" id="monthBar"><i></i></div><small id="monthGoal"></small></div></div>
-  <div class="chips" id="histChips" style="margin-bottom:12px;flex-wrap:wrap;overflow:visible"><span id="histChipBtns" style="display:contents"></span><button class="chip more" type="button" data-job-select="histJob" aria-haspopup="dialog" aria-controls="jobPicker" data-i18n-aria="all_jobs" aria-label="Tutti i lavori"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><select id="histJob" hidden></select></div>
-  <div class="seg hseg"><button class="on" type="button" data-hv="month" data-i18n="view_month">Mese</button><button type="button" data-hv="year" data-i18n="view_year">Anno</button></div>
+  <div class="chips" id="histChips">
+    <span id="histChipBtns"></span>
+    <button id="historyAll" type="button" data-i18n="hist_all_short" aria-pressed="true">Tutto</button>
+    <button class="chip more history-jobs-menu" type="button" data-job-select="histJob" aria-haspopup="dialog" aria-controls="jobPicker" data-i18n-aria="all_jobs" aria-label="Tutti i lavori"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <select id="histJob" hidden></select>
+  </div>
+  <div class="history-navigation">
+    <div class="mhead history-period" id="historyMonthNav"><button class="btn secondary" type="button" id="prevMonth" data-i18n-aria="prev_m" aria-label="Mese precedente">‹</button><div class="field shift-picker history-month-field"><input id="monthFilter" type="month" data-i18n-aria="f_month" aria-label="Mese"><span id="historyMonthDisplay" class="shift-picker-value" aria-hidden="true"></span></div><button class="btn secondary" type="button" id="nextMonth" data-i18n-aria="next_m" aria-label="Mese successivo">›</button></div>
+    <div class="mhead history-period hidden" id="historyYearNav"><button class="btn secondary" type="button" id="prevYear" data-i18n-aria="prev_y" aria-label="Anno precedente">‹</button><div class="field"><input id="yearFilter" type="number" data-i18n-aria="f_year" aria-label="Anno" min="2000" max="2100" step="1"></div><button class="btn secondary" type="button" id="nextYear" data-i18n-aria="next_y" aria-label="Anno successivo">›</button></div>
+    <div class="seg hseg"><button class="on" type="button" data-hv="month" data-i18n="view_month">Mese</button><button type="button" data-hv="year" data-i18n="view_year">Anno</button></div>
+  </div>
   <div id="monthView">
-    <div class="mhead"><button class="btn secondary" type="button" id="prevMonth" data-i18n-aria="prev_m" aria-label="Mese precedente">‹</button><div class="field"><label for="monthFilter" data-i18n="f_month">Mese</label><input id="monthFilter" type="month"></div><button class="btn secondary" type="button" id="nextMonth" data-i18n-aria="next_m" aria-label="Mese successivo">›</button></div>
-    <div class="sum"><div><small data-i18n="shifts">Turni</small><strong id="periodCount">0</strong></div><div><small data-i18n="total_hours">Ore totali</small><strong id="periodTotal">00:00</strong></div></div>
-    <div class="list" id="entryList"></div>
+    <div class="panel history-calendar"><div id="historyCalendar"></div><p class="note hidden" id="historyEmpty" data-i18n="empty_month"></p></div>
+    <div class="sum history-month-total"><div><small data-i18n="shifts">Turni</small><strong id="periodCount">0</strong></div><div><small data-i18n="total_hours">Ore totali</small><strong id="periodTotal">00:00</strong></div></div>
   </div>
   <div id="yearView" class="hidden">
-    <div class="mhead"><button class="btn secondary" type="button" id="prevYear" data-i18n-aria="prev_y" aria-label="Anno precedente">‹</button><div class="field"><label for="yearFilter" data-i18n="f_year">Anno</label><input id="yearFilter" type="number" min="2000" max="2100" step="1"></div><button class="btn secondary" type="button" id="nextYear" data-i18n-aria="next_y" aria-label="Anno successivo">›</button></div>
     <div class="sum"><div><small data-i18n="total_hours">Ore totali</small><strong id="yearTotal">00:00</strong></div><div><small data-i18n="days_worked">Giorni lavorati</small><strong id="yearDays">0</strong></div><div><small data-i18n="shifts">Turni</small><strong id="yearShifts">0</strong></div></div>
     <div class="list" id="monthRows"></div>
   </div>
@@ -508,6 +602,14 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   </div><button class="btn" id="annualDirect" type="button" style="width:100%">Esporta bilancio PDF</button>
 </section>
 </main>
+<dialog id="historyDayDialog" aria-labelledby="historyDayTitle">
+  <div class="date-dialog-heading">
+    <h2 class="cap" id="historyDayTitle"></h2>
+    <button class="btn secondary date-close" id="historyDayClose" type="button" aria-label="Chiudi" data-i18n-aria="close">×</button>
+  </div>
+  <div class="history-day-total"><span data-i18n="total_hours">Ore totali</span><strong id="historyDayTotal"></strong></div>
+  <div id="entryList"></div>
+</dialog>
 <dialog id="jobPicker" class="job-picker" aria-labelledby="jobPickerTitle">
   <div class="date-dialog-heading"><h2 id="jobPickerTitle"></h2><button class="btn secondary date-close" id="jobPickerClose" type="button" data-i18n-aria="close" aria-label="Chiudi">×</button></div>
   <div id="jobPickerOptions"></div>
@@ -713,6 +815,8 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   T.it.job_color='Colore'; T.it.job_preset='Orario predefinito';
   T.it.print_pdf='Stampa';
   T.it.jw_eff_full='Ore effettive'; T.it.jw_off_full='Ore ufficiali'; T.it.jw_pdf_heading='Intestazione PDF';
+  T.it.hist_all_short='Tutto';
+  T.it.empty_day='Nessun turno per questo giorno.';
   T.it.pause_presets='Pause predefinite';
   T.it.settings_title='Impostazioni'; T.it.settings_language='Lingua';
   T.it.theme_toggle='Tema chiaro/scuro'; T.it.acct_title='Account e sincronizzazione'; T.it.acct_in='Accedi e sincronizza'; T.it.acct_on='Collegato al tuo account: turni e riassunto sono sincronizzati.'; T.it.acct_off='Non collegato: i dati restano solo su questo dispositivo.'; T.it.acct_na='Backup e account non disponibile in questa versione: i dati restano solo su questo dispositivo.'; T.it.acct_hint='Ogni persona sincronizza solo con il proprio account: chi apre l’app con un altro account parte da zero e non vede i tuoi dati.';
@@ -721,6 +825,8 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   T.fr.job_color='Couleur'; T.fr.job_preset='Horaire prédéfini';
   T.fr.print_pdf='Imprimer';
   T.fr.jw_eff_full='Heures effectives'; T.fr.jw_off_full='Heures officielles'; T.fr.jw_pdf_heading='En-tête PDF';
+  T.fr.hist_all_short='Tout';
+  T.fr.empty_day='Aucun poste pour cette journée.';
   T.fr.pause_presets='Pauses prédéfinies';
   T.fr.settings_title='Paramètres'; T.fr.settings_language='Langue';
   T.fr.theme_toggle='Thème clair/sombre'; T.fr.acct_title='Compte et synchronisation'; T.fr.acct_in='Se connecter et synchroniser'; T.fr.acct_on='Connecté à votre compte : postes et résumé sont synchronisés.'; T.fr.acct_off='Non connecté : les données restent uniquement sur cet appareil.'; T.fr.acct_na='Synchronisation indisponible dans cette version : les données restent uniquement sur cet appareil.'; T.fr.acct_hint='Chaque personne se synchronise uniquement avec son propre compte : quelqu’un qui ouvre l’app avec un autre compte repart de zéro et ne voit pas vos données.';
@@ -729,6 +835,8 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   T.nl.job_color='Kleur'; T.nl.job_preset='Standaardtijden';
   T.nl.print_pdf='Afdrukken';
   T.nl.jw_eff_full='Effectieve uren'; T.nl.jw_off_full='Officiële uren'; T.nl.jw_pdf_heading='PDF-koptekst';
+  T.nl.hist_all_short='Alles';
+  T.nl.empty_day='Geen diensten voor deze dag.';
   T.nl.pause_presets='Vooraf ingestelde pauzes';
   T.nl.settings_title='Instellingen'; T.nl.settings_language='Taal';
   T.nl.theme_toggle='Licht/donker thema'; T.nl.acct_title='Account en synchronisatie'; T.nl.acct_in='Inloggen en synchroniseren'; T.nl.acct_on='Verbonden met je account: diensten en samenvatting worden gesynchroniseerd.'; T.nl.acct_off='Niet verbonden: de gegevens blijven alleen op dit toestel.'; T.nl.acct_na='Synchronisatie is niet beschikbaar in deze versie: de gegevens blijven alleen op dit toestel.'; T.nl.acct_hint='Elke persoon synchroniseert alleen met het eigen account: wie de app met een ander account opent, begint leeg en ziet jouw gegevens niet.';
@@ -737,6 +845,8 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   T.en.job_color='Colour'; T.en.job_preset='Default hours';
   T.en.print_pdf='Print';
   T.en.jw_eff_full='Actual hours'; T.en.jw_off_full='Official hours'; T.en.jw_pdf_heading='PDF header';
+  T.en.hist_all_short='All';
+  T.en.empty_day='No shifts for this day.';
   T.en.pause_presets='Break presets';
   T.en.settings_title='Settings'; T.en.settings_language='Language';
   T.en.theme_toggle='Light/dark theme'; T.en.acct_title='Account and sync'; T.en.acct_in='Sign in and sync'; T.en.acct_on='Connected to your account: shifts and summary are synced.'; T.en.acct_off='Not connected: your data stays on this device only.'; T.en.acct_na='Sync is not available in this version: your data stays on this device only.'; T.en.acct_hint='Each person syncs only with their own account: someone who opens the app with another account starts empty and never sees your data.';
@@ -1043,6 +1153,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const jobSlug = j => j ? '-'+j.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') : '';
   const histEntries = () => { const k = $('histJob').value; return k ? entries.filter(e => String(e.job||'').trim() === k) : entries; };
   const renderHistChips = () => { const cur = $('histJob').value, list = jobs.slice(0,3).map(j=>j.n); if(cur && !list.includes(cur)) list.push(cur);
+    $('historyAll').setAttribute('aria-pressed',String(!cur));
     $('histChipBtns').innerHTML = list.map(n=>`<button class="chip job-chip${n===cur?' on':''}" type="button" aria-pressed="${n===cur}" style="${jobStyle(n)}" data-hjob="${escapeHTML(n)}">${escapeHTML(n)}</button>`).join(''); };
   const fillHistJob = () => { const sel = $('histJob'), cur = sel.value, names = [...new Set([...jobs.map(j=>j.n), ...entries.map(e=>e.job).filter(Boolean)])];
     sel.innerHTML = `<option value="">${t('all_jobs')}</option>` + names.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join(''); sel.value = names.includes(cur) ? cur : ''; renderHistChips(); };
@@ -1056,7 +1167,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     $('monthRows').innerHTML = mins.map((v,i) => { const mm = `${yr}-${String(i+1).padStart(2,'0')}`, dc = new Set(list.filter(e=>e.date.startsWith(mm)).map(e=>e.date)).size;
       return `<button class="mrow" type="button" data-month="${mm}"><span class="mn cap">${new Date(+yr,i,1).toLocaleDateString(loc(),{month:'long'})}</span><span class="mb"><i style="width:${v/max*100}%"></i></span><span class="mh">${fmt(v)}</span><span class="md">${dc} ${t('days_abbr')}</span></button>`; }).join('');
   };
-  const setHist = v => { histMode = v; $('monthView').classList.toggle('hidden', v!=='month'); $('yearView').classList.toggle('hidden', v!=='year'); document.querySelectorAll('[data-hv]').forEach(b=>b.classList.toggle('on', b.dataset.hv===v)); renderYear(); };
+  const setHist = v => { histMode = v; $('historyMonthNav').classList.toggle('hidden',v!=='month'); $('historyYearNav').classList.toggle('hidden',v!=='year'); $('monthView').classList.toggle('hidden', v!=='month'); $('yearView').classList.toggle('hidden', v!=='year'); document.querySelectorAll('[data-hv]').forEach(b=>b.classList.toggle('on', b.dataset.hv===v)); renderYear(); };
   const setExportNote = () => { let lb=null; try{ lb=accountStorage.getItem(STORAGE_KEY+'_lastBackup'); }catch(e){} $('exportMessage').textContent = lb ? t('last_backup', dayLabel(lb)) : t('export_note'); };
   const applyLang = () => {
     document.documentElement.lang = lang;
@@ -1277,25 +1388,65 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     refreshMonth();
     renderList(); renderYear(); fillJobs(); jwRender();
   };
+  const historyDialog = $('historyDayDialog');
+  let historyDate;
+  const renderHistoryDay = shifts => {
+    $('historyDayTitle').textContent = new Date(historyDate+'T12:00:00').toLocaleDateString(loc(),{dateStyle:'full'});
+    $('historyDayTotal').textContent = fmt(sum(shifts));
+    $('entryList').innerHTML = shifts.length ? shifts.map(e => `
+      <article class="entry" style="--jc:${e.job?jobCss(e.job):'var(--line)'}">
+      <div class="entry-main"><div class="entry-title">${escapeHTML(e.job || t('default_job'))}</div><div class="entry-meta">${t('entry_meta',e.start,e.end,fmt(e.pause),e.note?escapeHTML(e.note):'')}</div></div>
+      <div class="entry-side"><div class="entry-hours">${fmt(durationMinutes(e))}</div><div class="actions"><button class="btn secondary small" type="button" data-edit="${escapeHTML(e.id)}">${t('edit')}</button><button class="btn danger small" type="button" data-delete="${escapeHTML(e.id)}">${t('del')}</button></div></div>
+      </article>`).join('') : `<p class="note history-empty-day">${t('empty_day')}</p>`;
+  };
   const renderList = () => {
     const month = $('monthFilter').value || currentMonth();
-    const list = histEntries().filter(e=>e.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date)||b.start.localeCompare(a.start));
+    const list = histEntries().filter(e=>e.date.startsWith(month)).sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
     $('periodCount').textContent = list.length;
     $('periodTotal').textContent = fmt(sum(list));
+    $('historyEmpty').classList.toggle('hidden',!!list.length);
     const groups = new Map();
     for (const entry of list) {
       if (!groups.has(entry.date)) groups.set(entry.date, []);
       groups.get(entry.date).push(entry);
     }
-    $('entryList').innerHTML = list.length ? [...groups].map(([date, shifts]) => `
-      <section class="history-day">
-      <div class="history-day-head"><h3 class="cap">${escapeHTML(dayLabel(date))}</h3><strong>${fmt(sum(shifts))}</strong></div>
-      ${shifts.map(e => `
-      <article class="entry" style="--jc:${e.job?jobCss(e.job):'var(--line)'}">
-      <div class="entry-main"><div class="entry-title">${escapeHTML(e.job || t('default_job'))}</div><div class="entry-meta">${t('entry_meta',e.start,e.end,fmt(e.pause),e.note?escapeHTML(e.note):'')}</div></div>
-      <div class="entry-side"><div class="entry-hours">${fmt(durationMinutes(e))}</div><div class="actions"><button class="btn secondary small" type="button" data-edit="${e.id}">${t('edit')}</button><button class="btn danger small" type="button" data-delete="${e.id}">${t('del')}</button></div></div>
-      </article>`).join('')}</section>`).join('') : '<div class="empty">'+t('empty_month')+'</div>';
+    const first = new Date(month+'-01T12:00:00'), monday = new Date(mondayOf(localISO(first))+'T12:00:00');
+    const daysInMonth = new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+    const blanks = (first.getDay()+6)%7;
+    const calendar = $('historyCalendar');
+    calendar.style.setProperty('--history-weeks',Math.ceil((blanks+daysInMonth)/7));
+    $('historyMonthDisplay').textContent = first.toLocaleDateString(loc(),{month:'long',year:'numeric'});
+    const today = todayISO();
+    const weekdays = Array.from({length:7},(_,i)=>{
+      const date = new Date(monday);
+      date.setDate(date.getDate()+i);
+      return `<span class="history-weekday" data-weekday="${date.getDay()}">${date.toLocaleDateString(loc(),{weekday:'short'})}</span>`;
+    }).join('');
+    const days = Array.from({length:daysInMonth},(_,i)=>{
+      const date = new Date(first);
+      date.setDate(i+1);
+      const iso = localISO(date), shifts = groups.get(iso);
+      const day = `<span class="history-day-number" data-weekday="${date.getDay()}">${i+1}</span>`;
+      const current = iso===today ? ' aria-current="date"' : '';
+      if (!shifts) return `<span class="history-cell"${current}>${day}</span>`;
+      const label = escapeHTML(date.toLocaleDateString(loc(),{dateStyle:'full'})+' · '+t('shifts')+': '+shifts.length);
+      const dots = shifts.map(e=>`<i style="--jc:${e.job?jobCss(e.job):'var(--muted)'}"></i>`).join('');
+      return `<button class="history-cell" type="button" data-history-date="${iso}" aria-haspopup="dialog" aria-controls="historyDayDialog" aria-label="${label}"${current}>${day}<span class="history-dots" aria-hidden="true">${dots}</span></button>`;
+    }).join('');
+    const emptyCell = '<span class="history-cell-placeholder" aria-hidden="true"></span>';
+    const trailing = (7-(blanks+daysInMonth)%7)%7;
+    calendar.innerHTML = weekdays+emptyCell.repeat(blanks)+days+emptyCell.repeat(trailing);
+    if (historyDialog.open) renderHistoryDay(groups.get(historyDate) || []);
   };
+  $('historyCalendar').addEventListener('click',e=>{
+    const button = e.target.closest('[data-history-date]');
+    if (!button) return;
+    historyDate = button.dataset.historyDate;
+    renderHistoryDay(histEntries().filter(e=>e.date===historyDate).sort((a,b)=>a.start.localeCompare(b.start)));
+    historyDialog.showModal();
+  });
+  $('historyDayClose').addEventListener('click',()=>historyDialog.close());
+  historyDialog.addEventListener('click',e=>{ if(e.target===historyDialog) historyDialog.close(); });
   const resetForm = () => {
     $('entryForm').reset(); $('editId').value=''; $('workDate').value=todayISO();
     $('startTime').value='07:00'; $('endTime').value='15:30'; $('breakMinutes').value='00:30';
@@ -1671,6 +1822,11 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   $('themeBtn').addEventListener('click', () => { const next = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', next); try{ accountStorage.setItem('shift_theme', next); }catch(e){} paintTheme(); saveSettings(true);  });
   paintTheme();
   jwOn('histJob', 'change', () => { renderHistChips(); renderList(); renderYear(); });
+  $('historyAll').addEventListener('click',()=>{
+    const select = $('histJob');
+    select.value = '';
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+  });
   jwOn('histChipBtns', 'click', e => { const b = e.target.closest('[data-hjob]'); if(!b) return; const sel = $('histJob'); sel.value = sel.value === b.dataset.hjob ? '' : b.dataset.hjob; renderHistChips(); renderList(); renderYear(); });
   load(); setShortcut(0, false); applyLang(); refreshAcct(); updateDriveUI();
   setTimeout(()=>$('splash').classList.add('out'),1100); setTimeout(()=>$('splash').remove(),1700);
@@ -1738,7 +1894,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   });
   $('jobEditor').addEventListener('click',e=>{ const b=e.target.closest('[data-rm]'); if(b&&confirm("Rimuovere il lavoro? I turni registrati saranno conservati.")){ draft.splice(+b.dataset.rm,1); renderDraft(); } });
   $('addJob').addEventListener('click',()=>{ draft.push({n:'',s:'07:00',e:'15:30',orig:null}); renderDraft(draft.length-1); $('jobEditor').lastElementChild.querySelector('.jn').focus(); }); $('namesCancel').addEventListener('click',closeNames); $('namesSave').addEventListener('click',saveNames);
-  $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeNames();}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('workDateDialog').open&&!jobPicker.open){closeNames();closePreview();}});
+  $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeNames();}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('workDateDialog').open&&!jobPicker.open&&!historyDialog.open){closeNames();closePreview();}});
   $('resetForm').addEventListener('click',resetForm);
   const showPausePresets = open => {
     $('pausePresets').classList.toggle('hidden',!open);
@@ -1758,9 +1914,9 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   $('monthFilter').addEventListener('change',renderList);
   $('entryList').addEventListener('click',e=>{
     const edit=e.target.closest('[data-edit]'), del=e.target.closest('[data-delete]');
-    if(edit)editEntry(edit.dataset.edit);
+    if(edit){ historyDialog.close(); editEntry(edit.dataset.edit); }
     if(del){
-      if(del.dataset.armed){ tomb[del.dataset.delete]=Date.now(); saveTomb(); entries=entries.filter(x=>x.id!==del.dataset.delete); save(); refresh(); }
+      if(del.dataset.armed){ tomb[del.dataset.delete]=Date.now(); saveTomb(); entries=entries.filter(x=>x.id!==del.dataset.delete); save(); refresh(); $('historyDayClose').focus(); }
       else {
         document.querySelectorAll('[data-delete][data-armed]').forEach(b=>{delete b.dataset.armed;b.textContent=t('del');b.classList.remove('armed');});
         del.dataset.armed='1'; del.textContent=t('del_sure'); del.classList.add('armed');
