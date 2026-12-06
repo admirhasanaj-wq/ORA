@@ -463,6 +463,7 @@ dialog::backdrop{background:#0b12206b;backdrop-filter:blur(2px)}
   display:grid;gap:2px;
   padding:7px 10px;border:1px solid var(--line);border-radius:var(--ore-card-radius);background:var(--home-card);
 }
+.jw-hour-cards[data-single]{grid-template-columns:1fr}
 .jw-hour-card span{color:var(--muted);font-size:12px}
 .jw-hour-card strong{font-size:16px;font-variant-numeric:tabular-nums}
 @media(max-width:640px){
@@ -1093,6 +1094,10 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   T.en.month_invalid_year='Enter a valid year.';
   T.fr.month_invalid_year='Saisissez une année valide.';
   T.nl.month_invalid_year='Voer een geldig jaar in.';
+  T.it.balance_none='Nessuno';
+  T.en.balance_none='None';
+  T.fr.balance_none='Aucun';
+  T.nl.balance_none='Geen';
   const timeLabels = {
     it:['Ore','Minuti','Tastiera','Cancella','Annulla','Imposta','Quadrante','Inserisci un orario valido.'],
     en:['Hours','Minutes','Keyboard','Clear','Cancel','Set','Clock dial','Enter a valid time.'],
@@ -1137,7 +1142,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       trigger.dataset.language = select.value;
       label.lang = select.value;
     }
-    const hasJob = !!(trigger.dataset.jobSelect && select.value);
+    const hasJob = !!(trigger.dataset.jobSelect && select.value && !select.selectedOptions[0]?.hasAttribute('data-no-job'));
     trigger.style.cssText = hasJob ? jobStyle(select.value) : '';
     trigger.classList.toggle('has-job',hasJob);
   };
@@ -1160,7 +1165,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
         button.lang = option.lang;
       }
       if (kind==='month' && index===0) button.classList.add('whole-year');
-      if (kind==='job' && option.value) {
+      if (kind==='job' && option.value && !option.hasAttribute('data-no-job')) {
         button.style.cssText = jobStyle(option.value);
         button.classList.add('has-job');
       }
@@ -2250,15 +2255,30 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     new Set([...Object.keys(L.y||{}), ...Object.keys(R.y||{})]).forEach(yr => {
       const a=(L.y||{})[yr]||{}, b=(R.y||{})[yr]||{}, m=[]; for(let i=0;i<12;i++) m.push(pick((a.m||[])[i],(b.m||[])[i]));
       const pa=a.pu||0, pb=b.pu||0; let paid, pu; if(pb>pa){ paid=b.paid; pu=pb; } else if(pa>pb){ paid=a.paid; pu=pa; } else { paid=(a.paid||b.paid||0); pu=pa; }
-      const src=(b.sourceU||0)>(a.sourceU||0)?b:a;out.y[yr]={paid:paid||0, pu, m,srcE:src.srcE||"",srcO:src.srcO||"",sourceU:src.sourceU||0}; });
+      const src=(b.sourceU||0)>(a.sourceU||0)?b:a;out.y[yr]={paid:paid||0, pu, m,srcE:src.srcE===undefined?"":src.srcE,srcO:src.srcO===undefined?"":src.srcO,sourceU:src.sourceU||0}; });
     return out; }
   const jwPack = () => ({s:jwSt.s, su:jwSt.su||0, y:jwSt.y, u:jwSt.u||0});
   const jwSave = () => { jwSt.u = Date.now(); try{ accountStorage.setItem(JW_KEY, JSON.stringify(jwSt)); }catch(e){} };
   const jwY = () => jwSt.y[jwYear] || (jwSt.y[jwYear] = jwBlank());
-  const jwSource=(y,k)=>String(y[k==='e'?'srcE':'srcO']||'');
-  const jwValue=(y,yr,i,k)=>{const src=jwSource(y,k);return src?sum(entries.filter(e=>String(e.job||'').trim().toLowerCase()===src.trim().toLowerCase()&&e.date.startsWith(yr+'-'+String(i+1).padStart(2,'0'))))/60:jwNum(y.m[i]?.[k]);};
+  const JW_NONE='\u0000';
+  const jwSource=(y,k)=>y[k==='e'?'srcE':'srcO'];
+  const jwSingleSource = y => jwSource(y,'e')===null?'o':jwSource(y,'o')===null?'e':'';
+  const jwSingleLabel = (y,key) => jwSource(y,key)||t('total_hours');
+  const jwValue=(y,yr,i,k)=>{const src=jwSource(y,k);return src===null?0:src?sum(entries.filter(e=>String(e.job||'').trim().toLowerCase()===src.trim().toLowerCase()&&e.date.startsWith(yr+'-'+String(i+1).padStart(2,'0'))))/60:jwNum(y.m[i]?.[k]);};
   const jwRow=(y,yr,i)=>({e:jwValue(y,yr,i,'e'),o:jwValue(y,yr,i,'o')});
-  const jwOptions=(id,k)=>{const el=$(id),y=jwY(),src=jwSource(y,k);el.replaceChildren();const names=[...new Set([...jobs.map(j=>j.n),...entries.map(e=>e.job),src].filter(Boolean))];el.add(new Option(({it:'Manuale',fr:'Manuel',en:'Manual',nl:'Handmatig'})[lang],''));names.forEach(n=>el.add(new Option(n,n)));el.value=src;syncOptionPicker(el);};
+  const jwOptions = (id,key) => {
+    const select=$(id),y=jwY(),source=jwSource(y,key);
+    const names=[...new Set([...jobs.map(j=>j.n),...entries.map(e=>e.job),source].filter(Boolean))];
+    select.replaceChildren(new Option(({it:'Manuale',fr:'Manuel',en:'Manual',nl:'Handmatig'})[lang],''));
+    if(jwSource(y,key==='e'?'o':'e')!==null||source===null){
+      const option=new Option(t('balance_none'),JW_NONE);
+      option.dataset.noJob='';
+      select.add(option);
+    }
+    names.forEach(name=>select.add(new Option(name,name)));
+    select.value=source===null?JW_NONE:source||'';
+    syncOptionPicker(select);
+  };
   const jwNum = v => { const n=parseFloat(String(v).replace(',','.')); return isFinite(n)?n:0; };
   const jwParseInput = value => {
     const text = value.trim();
@@ -2284,14 +2304,26 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     $('jwRem').textContent=jwSgn(r); $('jwRem').className=jwCls(r); }
   function jwRender(){ try{ jwRender0(); }catch(e){ console.error(e); } }
   function jwRender0(){
-    const y=jwY(), now=new Date(), ms=t('jw_m'), s=jwSt.s;
+    const y=jwY(), now=new Date(), ms=t('jw_m'), s=jwSt.s, single=jwSingleSource(y);
     $('jwYear').value=jwYear;
     $('jwWho').textContent=[s.comp,s.name,s.addr].filter(Boolean).join(' · ');
     $('jwThM').textContent=t('jw_month');
     jwOptions('jwSelectE','e');jwOptions('jwSelectO','o');$('jwThE').textContent=t('jw_eff');
     $('jwThO').textContent=t('jw_off');
     $('jwThD').textContent=t('jw_diff');
+    const hiddenColumns=[false,single==='o',single==='e',!!single];
+    $('jwThD').parentElement.querySelectorAll('th').forEach((cell,i)=>cell.classList.toggle('hidden',hiddenColumns[i]));
+    const cards=$('jwSE').closest('.jw-hour-cards');
+    cards.toggleAttribute('data-single',!!single);
+    for(const [key,total,full] of [['e','jwSE','jw_eff_full'],['o','jwSO','jw_off_full']]){
+      const card=$(total).parentElement;
+      card.classList.toggle('hidden',!!single&&single!==key);
+      card.firstElementChild.textContent=t(single?'total_hours':full);
+    }
+    $('jwPaid').closest('.jw-paid-panel').classList.toggle('hidden',!!single);
+    if(single)$(single==='e'?'jwThE':'jwThO').textContent=jwSingleLabel(y,single);
     for(let i=0;i<12;i++){ const tr=$('jwBody').rows[i]; tr.className=(jwYear===now.getFullYear()&&i===now.getMonth())?'now':''; tr.cells[0].textContent=ms[i];
+      Array.from(tr.cells).forEach((cell,j)=>cell.classList.toggle('hidden',hiddenColumns[j]));
       const a=tr.cells[1].firstChild, b=tr.cells[2].firstChild; const m=jwRow(y,jwYear,i);a.readOnly=!!jwSource(y,"e");b.readOnly=!!jwSource(y,"o");a.value=a.readOnly?jwFmt(m.e):jwInp(m.e);b.value=b.readOnly?jwFmt(m.o):jwInp(m.o);
       a.setAttribute('aria-label',ms[i]+' '+t('jw_eff')); b.setAttribute('aria-label',ms[i]+' '+t('jw_off')); jwRowDiff(i); }
     $('jwPaid').value=jwInp(y.paid); jwTotals(); jwFillFields(); jwFillExp();
@@ -2315,7 +2347,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const row = e.target.closest('tr');
     if (row && !e.target.readOnly) e.target.value = jwInp(jwY().m[Number(row.dataset.i)][e.target.dataset.k]);
   });
-  for(const [id,k] of [['jwSelectE','srcE'],['jwSelectO','srcO']])jwOn(id,'change',e=>{jwY()[k]=e.target.value;jwY().sourceU=Date.now();jwSave();jwRender();});
+  for(const [id,k] of [['jwSelectE','srcE'],['jwSelectO','srcO']])jwOn(id,'change',e=>{jwY()[k]=e.target.value===JW_NONE?null:e.target.value;jwY().sourceU=Date.now();jwSave();jwRender();});
   jwOn('jwPaid', 'input', e => {
     const value = jwParseInput(e.target.value);
     if (value===null) return;
@@ -2335,11 +2367,33 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const jwData = () => { const c=jwCtx||{yr:jwYear,upto:11}, y=jwSt.y[c.yr]||jwBlank(), ms=t('jw_m'), s=jwSt.s; let e=0,o=0,mx=1;
     const rows=Array.from({length:c.upto+1},(_,i)=>jwRow(y,c.yr,i)).map((m,i)=>{ e+=m.e; o+=m.o; mx=Math.max(mx,m.e,m.o); return {n:ms[i],e:m.e,o:m.o,d:m.e-m.o,has:!!(m.e||m.o)}; });
     const d=e-o;
-    return {year:c.yr,upto:c.upto,rows,e,o,d,r:d-y.paid,paid:y.paid,mx,frac:o>0?Math.min(1,e/o):(e>0?1:0),title:t('nav_sum')+' '+c.yr+(c.upto<11?' · '+ms[0]+'–'+ms[c.upto]:''),sub:[s.name,s.comp,s.addr].filter(Boolean).join('  |  '),srcE:jwSource(y,"e"),srcO:jwSource(y,"o"),
+    const single=jwSingleSource(y);
+    return {single,singleLabel:single?jwSingleLabel(y,single):'',year:c.yr,upto:c.upto,rows,e,o,d,r:d-y.paid,paid:y.paid,mx,frac:o>0?Math.min(1,e/o):(e>0?1:0),title:t('nav_sum')+' '+c.yr+(c.upto<11?' · '+ms[0]+'–'+ms[c.upto]:''),sub:[s.name,s.comp,s.addr].filter(Boolean).join('  |  '),srcE:jwSource(y,"e"),srcO:jwSource(y,"o"),
       hE:t('jw_eff')+(jwSource(y,'e')?' ('+jwSource(y,'e')+')':''),hO:t('jw_off')+(jwSource(y,'o')?' ('+jwSource(y,'o')+')':'')}; };
 
+  const openBalancePreview = () => {
+    $('jwSheet').classList.add('hidden'); $('jwPvBox').classList.remove('hidden');
+    $('jwPvMsg').textContent='';
+    $('jwPvWrap').scrollTop=0;
+    $('jwPvClose').focus();
+    const sc=Math.min(1,($('jwPvWrap').clientWidth-32)/595);
+    $('jwPaper').style.transform='scale('+sc+')'; $('jwPvHold').style.width=595*sc+'px'; $('jwPvHold').style.height=842*sc+'px';
+  };
+  const jwSingleTable = data => ({
+    head:[t('jw_month'),data.singleLabel],
+    body:data.rows.map(row=>[row.n,jwFmt(row[data.single])]),
+    foot:[t('total_hours'),jwFmt(data[data.single])]
+  });
   const jwPreview = () => {
-    const D=jwData(), rgb=c=>'rgb('+c.join(',')+')', rh=Math.floor(476/14), fs=11, cir=2*Math.PI*38, tint=mixW(JW_ACC,.88), g='grid-template-columns:40fr 40fr 40fr 62fr';
+    const D=jwData();
+    if(D.single){
+      const {head,body,foot}=jwSingleTable(D);
+      const row=(cells,tag)=>'<tr>'+cells.map(text=>`<${tag}>${escapeHTML(text)}</${tag}>`).join('')+'</tr>';
+      $('jwPaper').innerHTML=`<h2>${escapeHTML(D.title)}</h2><p>${escapeHTML(D.sub)}</p><table class="history-pdf-table"><thead>${row(head,'th')}</thead><tbody>${body.map(cells=>row(cells,'td')).join('')}</tbody><tfoot>${row(foot,'td')}</tfoot></table>`;
+      openBalancePreview();
+      return;
+    }
+    const rgb=c=>'rgb('+c.join(',')+')', rh=Math.floor(476/14), fs=11, cir=2*Math.PI*38, tint=mixW(JW_ACC,.88), g='grid-template-columns:40fr 40fr 40fr 62fr';
     const rowsHtml=D.rows.map(r=>'<div class="pr" style="'+g+';height:'+rh+'px;background:'+(r.has?rgb(tint):'#fff')+';font-size:'+fs+'px"><b>'+escapeHTML(r.n)+'</b><span class="pc'+(r.has?'':' pg')+'">'+jwFmt(r.e)+'</span><span class="pc'+(r.has?'':' pg')+'">'+jwFmt(r.o)+'</span><span class="ph"><i><u style="width:'+(r.e>0?Math.max(8,r.e/D.mx*100):0)+'%;background:'+rgb(JW_ACC)+'"></u></i><b style="color:'+rgb(r.has?jwCol(r.d):JW_GREY)+'">'+(r.has?jwSgn(r.d):'-')+'</b></span></div>').join('');
     const head='<div class="p-head" style="'+g+';height:'+rh+'px"><span>'+escapeHTML(t('jw_month'))+'</span><span class="pc">'+escapeHTML(D.hE)+'</span><span class="pc">'+escapeHTML(D.hO)+'</span><span class="pr5">'+escapeHTML(t('jw_diff'))+'</span></div>';
     const rc=n=>n>0.004?rgb(JW_OK):n<-0.004?rgb(JW_BAD):'#8a93a8', row='display:flex;justify-content:space-between;align-items:center';
@@ -2352,12 +2406,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       +'<div style="height:14px"></div>'+head+rowsHtml
       +'<div class="p-foot" style="display:grid;'+g+';height:'+rh+'px"><span>'+escapeHTML(t('jw_tot'))+'</span><span class="pc">'+jwFmt(D.e)+'</span><span class="pc">'+jwFmt(D.o)+'</span><b style="text-align:right;color:'+rgb(mixW(JW_ACC,.45))+'">'+jwSgn(D.d)+'</b></div>'
       +sum+'<div class="p-leg">'+leg+'<span>'+escapeHTML(t('jw_bar'))+'</span></div>';
-    $('jwSheet').classList.add('hidden'); $('jwPvBox').classList.remove('hidden');
-    $('jwPvMsg').textContent='';
-    $('jwPvWrap').scrollTop=0;
-    $('jwPvClose').focus();
-    const sc=Math.min(1,($('jwPvWrap').clientWidth-32)/595);
-    $('jwPaper').style.transform='scale('+sc+')'; $('jwPvHold').style.width=595*sc+'px'; $('jwPvHold').style.height=842*sc+'px';
+    openBalancePreview();
   };
 
   const jwPdf = async () => {
@@ -2365,6 +2414,20 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     if(!window.jspdf || !window.jspdf.jsPDF){ msg('PDF: libreria non disponibile'); return; }
     try{
       const {jsPDF}=window.jspdf, D=jwData(), INK=[23,32,51], MUT=[110,120,135], SLATE=[16,26,43], SUNK=[227,232,239], ACC=JW_ACC, tint=mixW(ACC,.88);
+      if(D.single){
+        const {head,body,foot}=jwSingleTable(D);
+        const doc=new jsPDF({unit:'mm',format:'a4'});
+        doc.setFontSize(20);
+        doc.text(D.title,14,24);
+        doc.setFontSize(10);
+        const subtitle=doc.splitTextToSize(D.sub,182);
+        doc.text(subtitle,14,33);
+        doc.autoTable({startY:36+subtitle.length*5,head:[head],body,foot:[foot],
+          margin:{left:14,right:14},theme:'grid',headStyles:{fillColor:SLATE},footStyles:{fillColor:SLATE},
+          columnStyles:{1:{halign:'right'}}});
+        await downloadBlob(doc.output('blob'),`ORE_Bilancio_${D.year}${D.upto<11?'-'+String(D.upto+1).padStart(2,'0'):''}.pdf`);
+        return;
+      }
       const build = pad => {
         const doc=new jsPDF({unit:'mm',format:'a4'}), cx=32, cy=32, r=14;
         doc.setLineWidth(4.2); doc.setDrawColor(...SUNK); doc.circle(cx,cy,r,'S');
