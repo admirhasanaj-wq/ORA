@@ -265,7 +265,33 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
 #workDateOpen{width:100%;text-align:left}
 #workDateOpen #workDateDisplay{margin-left:auto}
 #workDateDialog{width:min(360px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;padding:14px;border:1px solid var(--line);border-radius:var(--ore-card-radius);background:var(--surface);color:var(--ink);box-shadow:0 12px 40px #0005}
-#workDateDialog::backdrop{background:#0b1220a0}
+/* Keep the active panel sharp and soften only the page behind it. */
+#timeDialog{
+  width:min(340px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;padding:14px;
+  border:1px solid var(--line);border-radius:var(--ore-card-radius);background:var(--surface);
+  color:var(--ink);box-shadow:0 12px 40px #0005;text-align:center;
+}
+#timeDialog h2{margin:0 0 8px;font-size:17px}
+.time-picker-display{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 0 12px;font-size:38px;line-height:1.15;font-weight:650}
+.time-picker-display :is(button,input){width:2.2ch;box-sizing:content-box;padding:3px 6px;border:1px solid transparent;border-radius:10px;background:var(--home-inset);text-align:center}
+.time-picker-display button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 23%,var(--home-inset));border-color:var(--accent)}
+.time-picker-display input{width:2.5ch;border-color:var(--line)}
+.time-picker-dial{position:relative;width:min(100%,258px);aspect-ratio:1;margin:0 auto 12px;background:var(--home-inset);border:1px solid var(--line);border-radius:50%;touch-action:none;user-select:none}
+.time-picker-dial::before{content:'';position:absolute;inset:23%;border:1px solid var(--line);border-radius:50%;pointer-events:none}
+.time-picker-dial[data-part="minute"]::before{display:none}
+.time-picker-hand{position:absolute;left:50%;top:50%;height:2px;background:var(--accent);transform-origin:left center;pointer-events:none}
+.time-picker-hand::before{content:'';position:absolute;inset:-3px auto auto -4px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.time-picker-hand[data-exact]::after{content:'';position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.time-picker-point{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;font-size:14px;font-weight:650}
+.time-picker-point[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.time-picker-point[data-inner]{font-size:12px}
+.time-picker-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.time-picker-actions .btn{min-height:44px;padding:6px;display:grid;place-items:center}
+.time-picker-actions svg{width:21px;height:21px}
+#timePickerError:not(:empty){margin:0 0 8px;color:var(--bad);font-size:13px}
+dialog::backdrop{background:#0b12206b;backdrop-filter:blur(2px)}
+.sheet{backdrop-filter:blur(2px)}
+.pv:not(.hidden){background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(2px)}
 .date-dialog-heading,.date-month-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .date-dialog-heading h2{margin:0;font-size:18px}
 .date-dialog-heading .btn,.date-month-controls .btn{min-width:40px;min-height:40px;padding:0;border-radius:var(--ore-control-radius);font-size:21px}
@@ -342,7 +368,6 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
 .job-picker .job-picker-option[data-language][aria-pressed="true"]{
   border-color:var(--language-color);background:color-mix(in srgb,var(--language-color) 14%,var(--home-inset));
 }
-.job-picker::backdrop{background:#0b1220a0}
 #jobPickerOptions{display:grid;gap:5px}
 .job-picker-option{
   display:flex;align-items:center;gap:8px;min-height:38px;padding:5px 9px;text-align:left;
@@ -476,7 +501,6 @@ span.history-cell{background:transparent;border-color:transparent;color:var(--mu
   padding:12px;border:1px solid var(--line);border-radius:var(--ore-card-radius);
   background:var(--surface);color:var(--ink);box-shadow:0 12px 40px #0005;
 }
-#historyDayDialog::backdrop{background:#0b1220a0}
 .history-day-total{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;color:var(--muted);font-size:13px}
 .history-day-total strong{color:var(--ink)}
 #entryList{display:grid;gap:6px}
@@ -589,6 +613,26 @@ span.history-cell{background:transparent;border-color:transparent;color:var(--mu
 #historyCalendar .history-cell{border:0;border-radius:0}
 #historyCalendar button.history-cell{background:color-mix(in srgb,var(--surface) 78%,var(--bg))}
 #historyCalendar .history-cell:focus-visible{outline-offset:-3px}
+#sheet{
+  align-items:center;
+  padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px))
+    max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+}
+#sheet .sheet-card{max-height:100%;padding:10px 14px;gap:5px;border-radius:26px}
+#namesCancel{width:100%;text-align:center}
+#sheetTitle{margin:0;font-size:18px}
+#sheet #google-account-box,#sheet .sheet-card > .ore-card{padding:6px 10px}
+#sheet #jobDetails > summary{padding:4px 0;font-size:16px}
+#sheet .sheet-card > .settings-link{min-height:44px}
+#sheet .ore-heading{margin-bottom:4px}
+#sheet .backup-heading{margin-bottom:4px}
+#sheet .ore-divider{margin:7px 0}
+#sheet .ore-auto-row{margin-top:7px;padding-top:6px}
+#sheet .actions{margin:0}
+#sheet .btn,#sheet .language-trigger,#sheet #themeBtn{min-height:40px;padding-block:6px}
+#sheet :is(#google-auth-message,#backupSettingsMessage,#driveAlert):empty{display:none}
+#sheet #driveStatus{margin-block:4px}
+#sheet #driveAutoCaption{display:block;color:var(--muted)}
 </style>
 
 <meta name="application-name" content="ORE">
@@ -635,8 +679,8 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       </details>
       <div class="chips" id="chips" role="group" data-i18n-aria="f_job" aria-label="Lavoro / sede"></div>
       <div class="grid time-grid">
-        <div class="field"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><label for="startTime" data-i18n="f_start">Inizio</label><span class="shift-picker"><input id="startTime" type="time" value="07:00" required><span class="shift-picker-value" id="startTimeDisplay" aria-hidden="true"></span></span></div>
-        <div class="field"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><label for="endTime" data-i18n="f_end">Fine</label><span class="shift-picker"><input id="endTime" type="time" value="15:30" required><span class="shift-picker-value" id="endTimeDisplay" aria-hidden="true"></span></span></div>
+        <div class="field"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><label for="startTime" data-i18n="f_start">Inizio</label><span class="shift-picker"><input id="startTime" type="time" aria-haspopup="dialog" aria-controls="timeDialog" value="07:00" required><span class="shift-picker-value" id="startTimeDisplay" aria-hidden="true"></span></span></div>
+        <div class="field"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><label for="endTime" data-i18n="f_end">Fine</label><span class="shift-picker"><input id="endTime" type="time" aria-haspopup="dialog" aria-controls="timeDialog" value="15:30" required><span class="shift-picker-value" id="endTimeDisplay" aria-hidden="true"></span></span></div>
       </div>
       <div class="shift-pause">
         <div class="field shift-inline pause-row">
@@ -722,6 +766,25 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   <div class="date-dialog-heading"><h2 id="jobPickerTitle"></h2><button class="btn secondary date-close" id="jobPickerClose" type="button" data-i18n-aria="close" aria-label="Chiudi">×</button></div>
   <div id="jobPickerOptions"></div>
 </dialog>
+<dialog id="timeDialog" aria-labelledby="timePickerTitle">
+  <form id="timePickerForm" novalidate>
+    <h2 id="timePickerTitle"></h2>
+    <div class="time-picker-display" id="timePickerClock">
+      <button id="timeHours" type="button" data-i18n-aria="time_hours" aria-label="Ore"></button><span aria-hidden="true">:</span><button id="timeMinutes" type="button" data-i18n-aria="time_minutes" aria-label="Minuti"></button>
+    </div>
+    <div class="time-picker-display hidden" id="timePickerManual">
+      <input id="timeInputHours" type="text" inputmode="numeric" maxlength="2" data-i18n-aria="time_hours" aria-label="Ore" autocomplete="off"><span aria-hidden="true">:</span><input id="timeInputMinutes" type="text" inputmode="numeric" maxlength="2" data-i18n-aria="time_minutes" aria-label="Minuti" autocomplete="off">
+    </div>
+    <div class="time-picker-dial" id="timePickerDial"></div>
+    <p id="timePickerError" role="status"></p>
+    <div class="time-picker-actions">
+    <button class="btn secondary" id="timeKeyboard" type="button" data-i18n-aria="time_keyboard" aria-label="Tastiera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 9h.01M10 9h.01M14 9h.01M17 9h.01M7 12h.01M10 12h.01M14 12h.01M17 12h.01M8 15h8"/></svg><svg class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+    <button class="btn secondary" id="timeClear" type="button" data-i18n-aria="time_clear" aria-label="Cancella"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <button class="btn secondary" id="timeCancel" type="button" data-i18n-aria="time_cancel" aria-label="Annulla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-5 5 5 5M4 11h10a5 5 0 0 1 0 10"/></svg></button>
+    <button class="btn" id="timeApply" type="submit" data-i18n-aria="time_apply" aria-label="Imposta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>
+    </div>
+  </form>
+</dialog>
 <dialog id="workDateDialog" aria-labelledby="workDateTitle">
   <div class="date-dialog-heading"><h2 id="workDateTitle" data-i18n="f_date">Data</h2><button class="btn secondary date-close" id="workDateClose" type="button" data-i18n-aria="close" aria-label="Chiudi">×</button></div>
   <div class="date-month-controls">
@@ -751,7 +814,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   <button class="ore-card settings-link" id="settingsExport" type="button" data-go="exp">
     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="exp_title">Esporta e salva</span><span class="settings-chevron" aria-hidden="true">›</span>
   </button>
-  <div id="google-account-box" style="padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)">
+  <div id="google-account-box" style="border:1px solid var(--line);border-radius:14px;background:var(--panel)">
     <div class="ore-heading">Account Google <details class="ore-info"><summary aria-label="Informazioni">ⓘ</summary><p class="note" id="acctNote"></p></details></div><div id="google-signed-out">
       <button id="google-sign-in" class="btn secondary google-signin-mount" type="button">Accedi con <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.7-.4-4H24v7.6h11a9.4 9.4 0 0 1-4.1 6.1v5h6.6c3.9-3.6 6.1-8.8 6.1-14.7z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.7a12 12 0 0 1 0-7.4v-5.2H5.8a20 20 0 0 0 0 17.8z"/><path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3.1l5.9-5.8A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 15.1l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4z"/></svg></button>
 
@@ -763,10 +826,11 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   <hr class="ore-divider"><div>
     <div class="backup-heading">
       <div class="ore-heading"><svg width="25" height="25" viewBox="0 0 48 48"><path fill="#0F9D58" d="M17 4H31L14 34H0Z"/><path fill="#F4B400" d="M31 4L48 34H34L17 4Z"/><path fill="#4285F4" d="M0 34L7 46H41L48 34Z"/></svg>Google Drive</div>
-      <details class="ore-info"><summary aria-label="Informazioni">ⓘ</summary><p class="note">Backup nel tuo Drive personale. Il backup automatico facoltativo parte il sabato o alla prima apertura successiva. Non funziona con app chiusa.</p></details>
+      <details class="ore-info"><summary aria-label="Informazioni">ⓘ</summary><p class="note">Backup nel tuo Drive personale. Il backup automatico facoltativo parte ogni giorno alle 21:00 o alla prima apertura successiva con Internet.</p><p class="note" id="driveStatus">Drive non collegato.</p><small id="driveAutoCaption"></small></details>
     </div>
-    <p class="note" id="driveStatus" aria-live="polite">Drive non collegato.</p>
-    <div class="actions" style="margin:8px 0 0"><button class="btn secondary" id="driveBackup" type="button" disabled>Backup ora</button><button class="btn secondary" id="driveRestore" type="button" disabled>Ripristina backup</button></div><div id="driveAutoRow" class="ore-auto-row hidden"><button class="btn" id="driveConnect" type="button" hidden disabled>Esci</button><label class="ore-auto-label" for="driveAuto"><span>Backup auto<small id="driveAutoCaption">Ogni giorno alle 21:00</small></span><input id="driveAuto" type="checkbox" role="switch"></label></div>
+    <p class="note" id="driveAlert" role="status"></p>
+    <button class="btn" id="driveLink" type="button" hidden>Collega Google Drive</button>
+    <div class="actions" style="margin:8px 0 0"><button class="btn secondary" id="driveBackup" type="button" disabled>Backup ora</button><button class="btn secondary" id="driveRestore" type="button" disabled>Ripristina backup</button></div><div id="driveAutoRow" class="ore-auto-row hidden"><button class="btn" id="driveConnect" type="button" hidden disabled>Esci</button><label class="ore-auto-label" for="driveAuto"><span>Backup auto</span><input id="driveAuto" type="checkbox" role="switch"></label></div>
   </div>
   </div><div class="ore-card">
     <div class="backup-heading">
@@ -965,6 +1029,15 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   T.en.history_pdf='Export history as PDF';
   T.fr.history_pdf='Exporter l’historique en PDF';
   T.nl.history_pdf='Geschiedenis exporteren als PDF';
+  const timeLabels = {
+    it:['Ore','Minuti','Tastiera','Cancella','Annulla','Imposta','Quadrante','Inserisci un orario valido.'],
+    en:['Hours','Minutes','Keyboard','Clear','Cancel','Set','Clock dial','Enter a valid time.'],
+    fr:['Heures','Minutes','Clavier','Effacer','Annuler','Valider','Cadran','Saisissez une heure valide.'],
+    nl:['Uren','Minuten','Toetsenbord','Wissen','Annuleren','Instellen','Wijzerplaat','Voer een geldige tijd in.']
+  };
+  Object.entries(timeLabels).forEach(([language,labels])=>{
+    ['hours','minutes','keyboard','clear','cancel','apply','dial','invalid'].forEach((key,i)=>{T[language]['time_'+key]=labels[i];});
+  });
   const t = (k, ...a) => { const v = T[lang][k] ?? T.it[k]; return typeof v === 'function' ? v(...a) : v; };
   const loc = () => ({it:'it-IT',fr:'fr-FR',en:'en-GB',nl:'nl-BE'}[lang] || 'it-IT');
   const saveSettings = touch => { if(touch) su = Date.now(); try{ accountStorage.setItem(SETTINGS_KEY, JSON.stringify({weekTarget, lang, jobs, su})); }catch(e){} };
@@ -1074,7 +1147,10 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const user=window.timeoraUser;
     n.textContent=user ? 'Account ORE collegato. Google Drive viene collegato automaticamente dopo il consenso e i backup restano nel Drive personale.' : 'Accedi con Google per utilizzare ORE e autorizzare Drive.';
   }
-  const driveStatus = msg => { const el=$('driveStatus'); if(el) el.textContent=msg; };
+  const driveStatus = (msg, visible = false) => {
+    $('driveStatus').textContent=msg;
+    $('driveAlert').textContent=visible?msg:'';
+  };
   const driveApi = async (path, options={}) => {
     if(!window.timeoraAuthToken) throw new Error('Autenticazione ORE non disponibile. Accedi nuovamente.');
     const idToken=await window.timeoraAuthToken();
@@ -1105,8 +1181,10 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   };
   const updateDriveUI = () => {
     const connected=!!window.timeoraUser, linked=connected&&driveEnabled;
+    $('driveLink').hidden=!connected||linked;
+    $('driveLink').disabled=!connected||linked||driveBusy;
     $('driveConnect').disabled=!linked||driveBusy;
-    $('driveConnect').textContent='↪ Esci';$('driveAutoRow').classList.toggle('hidden',!linked);$('driveAuto').checked=accountStorage.getItem('ore_auto_weekly')==='1';$('driveAuto').disabled=!linked||driveBusy;$('driveAutoCaption').textContent=$('driveAuto').checked?'Ogni giorno alle 21:00':'Disattivato';
+    $('driveConnect').textContent='↪ Esci';$('driveAutoRow').classList.toggle('hidden',!linked);$('driveAuto').checked=accountStorage.getItem('ore_auto_weekly')==='1';$('driveAuto').disabled=!linked||driveBusy;$('driveAutoCaption').textContent=linked?($('driveAuto').checked?'Backup auto · Ogni giorno alle 21:00':'Backup auto disattivato'):'';
     $('driveConnect').hidden=!linked;
     $('driveConnect').classList.toggle('hidden',!linked);
     $('driveConnect').classList.toggle('danger',linked);
@@ -1122,19 +1200,20 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       driveEnabled=!!data.connected;driveLastBackup=data.lastBackupAt||null;driveStatusChecked=true;
       if(driveEnabled){
         driveStatus(driveLastBackup?'Google Drive collegato · ultimo backup: '+new Date(driveLastBackup).toLocaleString(loc()):'Google Drive collegato · nessun backup ancora completato.');
-      } else driveStatus('Google Drive non collegato. Per riprovare, esci e accedi nuovamente con Google.');
-    }catch(err){driveStatus(err.status===401?'Sessione ORE scaduta. Accedi nuovamente.':'Impossibile verificare Google Drive: '+err.message);}
+      } else driveStatus('Google Drive non collegato. Premi Collega Google Drive per autorizzare il backup.');
+    }catch(err){driveStatus(err.status===401?'Sessione ORE scaduta. Accedi nuovamente.':'Impossibile verificare Google Drive: '+err.message,true);}
     updateDriveUI();
     if(driveStatusChecked) await maybeDailyBackup();
   };
   const connectDrive = async () => {
+    if(driveBusy)return;
     if(!window.timeoraUser){driveStatus('Accedi prima a ORE con Google.');return;}
     driveBusy=true;updateDriveUI();driveStatus('Apertura autorizzazione Google Drive…');
     try{
       const data=await driveApi('/connect',{method:'POST',body:JSON.stringify({})});
       if(!data.authorizationUrl)throw new Error('Il server non ha restituito l’indirizzo di autorizzazione.');
       window.location.assign(data.authorizationUrl);
-    }catch(err){driveStatus('Collegamento Google Drive non riuscito: '+err.message);driveBusy=false;updateDriveUI();}
+    }catch(err){driveStatus('Collegamento Google Drive non riuscito: '+err.message,true);driveBusy=false;updateDriveUI();}
   };
   const uploadDriveBackup = async (manual=false, force=false) => {
     if(!window.timeoraUser||!driveEnabled||driveBusy||driveRestoring)return false;
@@ -1153,11 +1232,11 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       if(err.status===409 && manual && !force){
         const yes=confirm('Il backup presente su Google Drive è più recente dei dati locali. Vuoi sostituirlo con i dati di questo dispositivo? Questa operazione non è automatica.');
         if(yes){driveBusy=false;updateDriveUI();return await uploadDriveBackup(true,true);}
-        driveStatus('Conflitto rilevato: il backup cloud è più recente. Nessun dato è stato sovrascritto.');return false;
+        driveStatus('Conflitto rilevato: il backup cloud è più recente. Nessun dato è stato sovrascritto.',true);return false;
       }
-      if(err.status===409)driveStatus('Backup non eseguito: Google Drive contiene dati più recenti. Ripristina il backup o risolvi il conflitto manualmente.');
-      else if(err.status===401)driveStatus('Autorizzazione Google scaduta o revocata. Ricollega Google Drive.');
-      else driveStatus('Backup non riuscito: '+err.message);
+      if(err.status===409)driveStatus('Backup non eseguito: Google Drive contiene dati più recenti. Ripristina il backup o risolvi il conflitto manualmente.',true);
+      else if(err.status===401)driveStatus('Autorizzazione Google scaduta o revocata. Ricollega Google Drive.',true);
+      else driveStatus('Backup non riuscito: '+err.message,true);
       return false;
     }finally{driveBusy=false;updateDriveUI();}
   };
@@ -1228,7 +1307,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     }catch(err){
       keys.forEach(k=>{try{if(before[k]===null)accountStorage.removeItem(k);else accountStorage.setItem(k,before[k]);}catch(e){}});
       try{load();tomb=JSON.parse(accountStorage.getItem(DEL_KEY)||'{}')||{};const st=JSON.parse(accountStorage.getItem(SETTINGS_KEY)||'{}');if(st.weekTarget>0)weekTarget=st.weekTarget;if(['it','fr','en','nl'].includes(st.lang))lang=st.lang;if(Array.isArray(st.jobs)&&st.jobs.length)jobs=st.jobs;const oldSummary=accountStorage.getItem(JW_KEY);jwSt=oldSummary?JSON.parse(oldSummary):jwBlank();applyLang();refresh();jwRender();}catch(e){jwSt=jwEmpty();}
-      driveStatus('Ripristino non riuscito: '+err.message+'. I dati locali precedenti sono stati mantenuti.');
+      driveStatus('Ripristino non riuscito: '+err.message+'. I dati locali precedenti sono stati mantenuti.',true);
       return false;
     }finally{driveBusy=false;driveRestoring=false;updateDriveUI();}
   };
@@ -1241,13 +1320,23 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       driveEnabled=false;driveLastBackup=null;
       sessionStorage.setItem('timeora_drive_attempt_'+window.timeoraUser.uid,'1');
       driveStatus('Google Drive disconnesso e autorizzazione revocata. Il file di backup esistente resta nel tuo Drive.');
-    }catch(err){driveStatus('Disconnessione non completata: '+err.message);}
+    }catch(err){driveStatus('Disconnessione non completata: '+err.message,true);}
     finally{driveBusy=false;updateDriveUI();}
   };
   const handleDriveReturn = async () => {
     const params=new URLSearchParams(location.search);
     if(params.get('drive')==='connected'){history.replaceState({},'',location.pathname+location.hash);driveStatus('Google Drive collegato. Verifica in corso…');await checkDriveStatus();return true;}
-    else if(params.get('drive')==='error'){const reason=params.get('reason')||'oauth_failed';history.replaceState({},'',location.pathname+location.hash);driveStatus('Collegamento Google Drive non riuscito: '+reason+'. Esci e accedi per riprovare.');return true;}
+    if(params.get('drive')==='error'){
+      const reason=params.get('reason')||'oauth_failed';
+      history.replaceState({},'',location.pathname+location.hash);
+      await checkDriveStatus();
+      if(!driveEnabled){
+        driveStatus(reason==='invalid_or_expired_state'
+          ? 'La richiesta di autorizzazione è scaduta o è già stata usata. Premi Collega Google Drive per riprovare.'
+          : 'Collegamento Google Drive non riuscito: '+reason+'. Premi Collega Google Drive per riprovare.',true);
+      }
+      return true;
+    }
     return false;
   };
   const renderChips = () => { $('chips').innerHTML = jobs.map((j,i)=>`<button class="chip job-chip" type="button" style="${jobStyle(j.n)}" data-shortcut="${i}">${escapeHTML(j.n)}</button>`).join(''); $('job').placeholder = t('eg')+(jobs[0]?jobs[0].n:'Work 1'); };
@@ -1259,8 +1348,8 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
         <div class="job-fields">
           <input class="jn" data-i="${i}" type="text" maxlength="30" value="${escapeHTML(j.n)}" aria-label="${t('f_job')}">
           <div class="jt">
-            <label>${t('f_start')}<input class="js" data-i="${i}" type="time" value="${escapeHTML(j.s||'07:00')}"></label>
-            <label>${t('f_end')}<input class="je" data-i="${i}" type="time" value="${escapeHTML(j.e||'15:30')}"></label>
+            <label>${t('f_start')}<input class="js" data-i="${i}" type="time" aria-haspopup="dialog" aria-controls="timeDialog" value="${escapeHTML(j.s||'07:00')}"></label>
+            <label>${t('f_end')}<input class="je" data-i="${i}" type="time" aria-haspopup="dialog" aria-controls="timeDialog" value="${escapeHTML(j.e||'15:30')}"></label>
             <label>${t('shift_pause')}<input class="jp" data-i="${i}" type="text" placeholder="00:00" value="${fmt(j.p??30)}"></label>
             <label>${t('job_color')}<input class="jc" data-i="${i}" type="color" value="${color}"></label>
           </div>
@@ -1337,6 +1426,147 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const [h,m] = value.split(':').map(Number);
     return h <= 23 && m <= 59 ? h*60+m : NaN;
   };
+  const timeDialog = $('timeDialog');
+  const timeDial = $('timePickerDial');
+  let timeTarget, timeHour, timeMinute, timePart, timeManual, timeDrag;
+  const padTime = value => String(value).padStart(2,'0');
+  const drawTimePicker = () => {
+    const isHour = timePart==='hour';
+    $('timeHours').textContent=padTime(timeHour);
+    $('timeMinutes').textContent=padTime(timeMinute);
+    $('timeHours').setAttribute('aria-pressed',String(isHour));
+    $('timeMinutes').setAttribute('aria-pressed',String(!isHour));
+    timeDial.dataset.part=timePart;
+    const hand=document.createElement('span');
+    hand.className='time-picker-hand';
+    hand.style.width=isHour&&(timeHour===0||timeHour>12)?'27%':'42%';
+    hand.style.transform=`rotate(${(isHour?timeHour*30:timeMinute*6)-90}deg)`;
+    const points=isHour?[12,1,2,3,4,5,6,7,8,9,10,11,0,13,14,15,16,17,18,19,20,21,22,23]:Array.from({length:12},(_,i)=>i*5);
+    if(!isHour&&timeMinute%5)hand.dataset.exact='';
+    timeDial.replaceChildren(hand,...points.map(value=>{
+      const inner=isHour&&(value===0||value>12), radius=inner?27:42, angle=(isHour?value/12:value/60)*2*Math.PI;
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='time-picker-point';
+      button.dataset.timeValue=value;
+      if(inner)button.dataset.inner='';
+      button.style.left=(50+radius*Math.sin(angle))+'%';
+      button.style.top=(50-radius*Math.cos(angle))+'%';
+      button.textContent=isHour&&value!==0?value:padTime(value);
+      button.setAttribute('aria-pressed',String(value===(isHour?timeHour:timeMinute)));
+      return button;
+    }));
+  };
+  const setTimePart = part => {timePart=part;drawTimePicker();};
+  const readManualTime = () => {
+    const parts=[$('timeInputHours'),$('timeInputMinutes')].map(field=>field.value.trim());
+    return parts.every(value=>/^\d{1,2}$/.test(value))?parseTime(parts.map(padTime).join(':')):NaN;
+  };
+  const setTimeMode = manual => {
+    if(timeManual&&!manual){
+      const minutes=readManualTime();
+      if(!Number.isFinite(minutes)){$('timePickerError').textContent=t('time_invalid');return;}
+      timeHour=Math.floor(minutes/60);
+      timeMinute=minutes%60;
+    }
+    timeManual=manual;
+    $('timePickerError').textContent='';
+    $('timePickerManual').classList.toggle('hidden',!manual);
+    $('timePickerClock').classList.toggle('hidden',manual);
+    timeDial.classList.toggle('hidden',manual);
+    const toggleLabel=t(manual?'time_dial':'time_keyboard');
+    $('timeKeyboard').setAttribute('aria-label',toggleLabel);
+    $('timeKeyboard').title=toggleLabel;
+    const [keyboardIcon,clockIcon]=$('timeKeyboard').querySelectorAll('svg');
+    keyboardIcon.classList.toggle('hidden',manual);
+    clockIcon.classList.toggle('hidden',!manual);
+    if(manual){
+      $('timeInputHours').value=padTime(timeHour);
+      $('timeInputMinutes').value=padTime(timeMinute);
+      $('timeInputHours').focus();
+      $('timeInputHours').select();
+    }else drawTimePicker();
+  };
+  const openTimePicker = input => {
+    const parsed=parseTime(input.value), now=new Date();
+    timeTarget=input;
+    timeHour=Number.isFinite(parsed)?Math.floor(parsed/60):now.getHours();
+    timeMinute=Number.isFinite(parsed)?parsed%60:now.getMinutes();
+    timePart='hour';
+    timeManual=false;
+    timeDrag=null;
+    $('timePickerTitle').textContent=t(input.id==='startTime'||input.classList.contains('js')?'f_start':'f_end');
+    setTimeMode(false);
+    timeDialog.showModal();
+    $('timeHours').focus();
+  };
+  document.addEventListener('click',e=>{
+    const input=e.target.closest('input[type="time"]')||e.target.closest('#entryForm .time-grid .field')?.querySelector('input[type="time"]');
+    if(!input||!input.matches('[aria-controls="timeDialog"]')||input.disabled||input.readOnly)return;
+    e.preventDefault();
+    openTimePicker(input);
+  });
+  document.addEventListener('keydown',e=>{
+    if(!['Enter',' ','ArrowDown'].includes(e.key)||!e.target.matches('input[type="time"][aria-controls="timeDialog"]:enabled:not([readonly])'))return;
+    e.preventDefault();
+    openTimePicker(e.target);
+  });
+  const pointTime = e => {
+    const box=timeDial.getBoundingClientRect();
+    const x=e.clientX-box.left-box.width/2, y=e.clientY-box.top-box.height/2;
+    const fraction=(Math.atan2(x,-y)/(2*Math.PI)+1)%1;
+    if(timePart==='minute')return Math.round(fraction*60)%60;
+    const hour=Math.round(fraction*12)%12;
+    return Math.hypot(x,y)<box.width*.34?(hour?hour+12:0):(hour||12);
+  };
+  const selectTimePoint = value => {
+    if(timePart==='hour'){timeHour=value;setTimePart('minute');$('timeMinutes').focus();}
+    else{timeMinute=value;drawTimePicker();$('timeApply').focus();}
+  };
+  timeDial.addEventListener('pointerdown',e=>{
+    if(e.isPrimary&&e.button===0)timeDrag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+  });
+  timeDial.addEventListener('pointermove',e=>{
+    if(timeDrag?.id!==e.pointerId||timeDrag.moved||Math.hypot(e.clientX-timeDrag.x,e.clientY-timeDrag.y)<6)return;
+    timeDrag.moved=true;
+    timeDial.setPointerCapture(e.pointerId);
+  });
+  timeDial.addEventListener('pointerup',e=>{
+    if(timeDrag?.id!==e.pointerId)return;
+    if(timeDrag.moved){selectTimePoint(pointTime(e));setTimeout(()=>{timeDrag=null;},0);}
+    else timeDrag=null;
+  });
+  timeDial.addEventListener('pointercancel',()=>{timeDrag=null;});
+  timeDial.addEventListener('click',e=>{
+    if(timeDrag?.moved)return;
+    const button=e.target.closest('[data-time-value]');
+    selectTimePoint(button?Number(button.dataset.timeValue):pointTime(e));
+  });
+  $('timeHours').addEventListener('click',()=>setTimePart('hour'));
+  $('timeMinutes').addEventListener('click',()=>setTimePart('minute'));
+  $('timeKeyboard').addEventListener('click',()=>setTimeMode(!timeManual));
+  $('timePickerManual').addEventListener('input',()=>{$('timePickerError').textContent='';});
+  const applyPickedTime = value => {
+    const input=timeTarget;
+    timeDialog.close();
+    if(input.value===value)return;
+    input.value=value;
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  $('timeClear').addEventListener('click',()=>applyPickedTime(''));
+  $('timeCancel').addEventListener('click',()=>timeDialog.close());
+  $('timePickerForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(timeManual){
+      const minutes=readManualTime();
+      if(!Number.isFinite(minutes)){$('timePickerError').textContent=t('time_invalid');return;}
+      timeHour=Math.floor(minutes/60);
+      timeMinute=minutes%60;
+    }
+    applyPickedTime(`${padTime(timeHour)}:${padTime(timeMinute)}`);
+  });
+  timeDialog.addEventListener('click',e=>{if(e.target===timeDialog)timeDialog.close();});
   const durationMinutes = entry => {
     let start = parseTime(entry.start), end = parseTime(entry.end);
     if (!Number.isFinite(start) || !Number.isFinite(end)) return 0;
@@ -2012,7 +2242,8 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-shortcut]'); if(b) setShortcut(+b.dataset.shortcut);});
   $('menuBtn').addEventListener('click',openNames);
   $('settingsExport').addEventListener('click',closeNames);
-  $('driveConnect').addEventListener('click',()=>driveEnabled?disconnectDrive():connectDrive());
+  $('driveLink').addEventListener('click',connectDrive);
+  $('driveConnect').addEventListener('click',disconnectDrive);
   $('driveBackup').addEventListener('click',()=>uploadDriveBackup(true));
   $('quickDriveBackup').addEventListener('click',()=>{if(driveEnabled)uploadDriveBackup(true);});
   $('driveRestore').addEventListener('click',()=>restoreDriveBackup(false));
@@ -2074,7 +2305,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   });
   $('jobEditor').addEventListener('click',e=>{ const b=e.target.closest('[data-rm]'); if(b&&confirm("Rimuovere il lavoro? I turni registrati saranno conservati.")){ draft.splice(+b.dataset.rm,1); renderDraft(); } });
   $('addJob').addEventListener('click',()=>{ draft.push({n:'',s:'07:00',e:'15:30',orig:null}); renderDraft(draft.length-1); $('jobEditor').lastElementChild.querySelector('.jn').focus(); }); $('namesCancel').addEventListener('click',closeNames); $('namesSave').addEventListener('click',saveNames);
-  $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeNames();}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('workDateDialog').open&&!jobPicker.open&&!historyDialog.open){closeNames();closePreview();}});
+  $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeNames();}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('workDateDialog').open&&!jobPicker.open&&!historyDialog.open&&!timeDialog.open){closeNames();closePreview();}});
   $('resetForm').addEventListener('click',resetForm);
   const showPausePresets = open => {
     $('pausePresets').classList.toggle('hidden',!open);
