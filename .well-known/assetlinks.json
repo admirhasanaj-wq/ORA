@@ -1,8 +1,22 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.byadi.ore",
-        "sha256_cert_fingerprints": ["AA:53:7F:69:3F:53:4F:FB:B4:01:E6:F8:38:BD:60:FA:A9:B3:39:62:55:BE:D6:E2:28:42:B6:EA:78:85:A7:74"]
-      }
-    }]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.byadi.ore",
+      "sha256_cert_fingerprints": [
+        "AA:53:7F:69:3F:53:4F:FB:B4:01:E6:F8:38:BD:60:FA:A9:B3:39:62:55:BE:D6:E2:28:42:B6:EA:78:85:A7:74"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.byadi.ore.launcher",
+      "sha256_cert_fingerprints": [
+        "D2:11:7B:16:F3:01:7A:42:94:14:37:A9:E9:70:DD:B4:51:F1:ED:72:B8:A0:49:4C:58:2E:47:1F:4B:E3:C5:1C"
+      ]
+    }
+  }
+]
