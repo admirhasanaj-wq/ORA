@@ -1495,10 +1495,10 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const renderHistChips = () => { const cur = $('histJob').value, list = jobs.slice(0,3).map(j=>j.n); if(cur && !list.includes(cur)) list.push(cur);
     $('historyAll').setAttribute('aria-pressed',String(!cur));
     $('histChipBtns').innerHTML = list.map(n=>`<button class="chip job-chip${n===cur?' on':''}" type="button" aria-pressed="${n===cur}" style="${jobStyle(n)}" data-hjob="${escapeHTML(n)}">${escapeHTML(n)}</button>`).join(''); };
-  const fillHistJob = () => { const sel = $('histJob'), cur = sel.value, names = [...new Set([...jobs.map(j=>j.n), ...entries.map(e=>e.job).filter(Boolean)])];
-    sel.innerHTML = `<option value="">${t('all_jobs')}</option>` + names.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join(''); sel.value = names.includes(cur) ? cur : ''; renderHistChips(); };
+  const fillHistJob = () => { const sel = $('histJob'), cur = sel.selectedIndex<0 ? null : sel.value, names = [...new Set([...jobs.map(j=>j.n), ...entries.map(e=>e.job).filter(Boolean)])];
+    sel.innerHTML = `<option value="">${t('all_jobs')}</option>` + names.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join(''); sel.value = cur===''||names.includes(cur) ? cur : (jobs[0]?.n||''); renderHistChips(); };
   const fillJobs = () => { const sel=$('pdfJob'), cur=sel.value, names=[...new Set([...jobs.map(j=>j.n),...entries.map(e=>e.job).filter(Boolean)])];
-    sel.innerHTML = `<option value="">${t('all_jobs')}</option>`+names.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join(''); sel.value = names.includes(cur) ? cur : ''; syncOptionPicker(sel); try{ fillHistJob(); }catch(e){} };
+    sel.innerHTML = `<option value="">${t('all_jobs')}</option>`+names.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join(''); sel.value = names.includes(cur) ? cur : ''; syncOptionPicker(sel); fillHistJob(); };
   const renderYear = () => {
     const yr = String($('yearFilter').value || new Date().getFullYear());
     const list = histEntries().filter(e => e.date.startsWith(yr+'-'));
@@ -1921,8 +1921,6 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     }).join('');
   };
   const refreshMonth = () => {
-    const month=currentMonth(), total=sum(entries.filter(e=>e.date.startsWith(month))), goal=weekTarget*4*60;
-    $('monthTotal').textContent=fmt(total); $('monthGoal').textContent=fmt(total)+' / '+fmt(goal); $('monthBar').firstElementChild.style.width=Math.min(100,total/goal*100)+'%';
     const date = $('workDate').value;
     $('workDateDisplay').textContent = date ? dayLabel(date) : '—';
     const start = $('startTime').value, end = $('endTime').value, pause = parsePause($('breakMinutes').value);
@@ -1933,7 +1931,7 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     document.querySelectorAll('[data-pause]').forEach(b=>b.classList.toggle('on',Number(b.dataset.pause)===pause));
   };
   const refresh = () => {
-    const today = todayISO(), month = currentMonth(), weekStart = mondayOf(today);
+    const today = todayISO();
     homeDate = today;
     renderWeek(today);
     const todayEntries = entries.filter(e=>e.date===today);
@@ -1942,12 +1940,22 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     $('todayBar').firstElementChild.style.width = dp*100+'%';
     $('todayBar').classList.toggle('over',dp>=1);
     $('dailyGoal').textContent = ({it:'Obiettivo',fr:'Objectif',en:'Target',nl:'Doel'})[lang]+' '+fmt(weekTarget*12); $('todayDetail').textContent = sum(todayEntries)>=weekTarget*12?t('goal_over',fmt(sum(todayEntries)-weekTarget*12),fmt(weekTarget*12)):t('goal_left',fmt(weekTarget*12-sum(todayEntries)),fmt(weekTarget*12));
-    const wm=sum(entries.filter(e=>e.date>=weekStart && e.date<=today)), goal=weekTarget*60;
-    $('weekTotal').textContent = fmt(wm);
-    $('weekGoal').textContent = fmt(wm)+' / '+fmt(goal);
-    $('weekBar').firstElementChild.style.width = Math.min(100,wm/goal*100)+'%'; $('weekBar').classList.toggle('over',wm>=goal);
     refreshMonth();
-    renderList(); renderYear(); fillJobs(); jwRender();
+    fillJobs();
+    refreshHistoryStats();
+    renderList(); renderYear(); jwRender();
+  };
+  const refreshHistoryStats = () => {
+    const records=histEntries(), today=todayISO(), weekStart=mondayOf(today), month=currentMonth();
+    const weekly=sum(records.filter(e=>e.date>=weekStart&&e.date<=today));
+    const monthly=sum(records.filter(e=>e.date.startsWith(month)));
+    for(const [period,total,goal] of [['week',weekly,weekTarget*60],['month',monthly,weekTarget*4*60]]){
+      $(period+'Total').textContent=fmt(total);
+      $(period+'Goal').textContent=fmt(total)+' / '+fmt(goal);
+      const bar=$(period+'Bar');
+      bar.firstElementChild.style.width=Math.min(100,total/goal*100)+'%';
+      bar.classList.toggle('over',total>=goal);
+    }
   };
   const historyDialog = $('historyDayDialog');
   let historyDate;
@@ -2422,13 +2430,13 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   jwOn('jwPvClose', 'click', () => { $('jwPvBox').classList.add('hidden'); if(!jwCtx) $('jwSheet').classList.remove('hidden'); });
   $('themeBtn').addEventListener('click', () => { const next = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', next); try{ accountStorage.setItem('shift_theme', next); }catch(e){} paintTheme(); saveSettings(true);  });
   paintTheme();
-  jwOn('histJob', 'change', () => { renderHistChips(); renderList(); renderYear(); });
+  jwOn('histJob', 'change', () => { renderHistChips(); refreshHistoryStats(); renderList(); renderYear(); });
   $('historyAll').addEventListener('click',()=>{
     const select = $('histJob');
     select.value = '';
     select.dispatchEvent(new Event('change',{bubbles:true}));
   });
-  jwOn('histChipBtns', 'click', e => { const b = e.target.closest('[data-hjob]'); if(!b) return; const sel = $('histJob'); sel.value = sel.value === b.dataset.hjob ? '' : b.dataset.hjob; renderHistChips(); renderList(); renderYear(); });
+  jwOn('histChipBtns', 'click', e => { const b = e.target.closest('[data-hjob]'); if(!b) return; const sel = $('histJob'); sel.value = b.dataset.hjob; sel.dispatchEvent(new Event('change',{bubbles:true})); });
   load(); setShortcut(0, false); applyLang(); refreshAcct(); updateDriveUI();
   setTimeout(()=>$('splash').classList.add('out'),1100); setTimeout(()=>$('splash').remove(),1700);
   $('shiftJobs').addEventListener('change',e=>{
@@ -2458,7 +2466,9 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       if(!hasLegacy || localStorage.getItem('timeora_account_'+user.uid+'_adi_work_tracker_v1')!==null) localStorage.setItem('timeora_legacy_claimed_global','1');
     }
     const usingDefaultJob = !$('editId').value && $('job').value === jobs[0]?.n;
-    activeAccountNamespace=user ? user.uid : 'guest';
+    const nextNamespace=user ? user.uid : 'guest';
+    if(activeAccountNamespace!==nextNamespace)$('histJob').selectedIndex=-1;
+    activeAccountNamespace=nextNamespace;
     lang = DEFAULT_LANGUAGE;
     // Svuota i dati in memoria prima di caricare quelli del nuovo account.
     entries=[]; tomb={}; try{tomb=JSON.parse(accountStorage.getItem('adi_work_tracker_del_v1')||'{}')||{};}catch(err){}
