@@ -177,8 +177,8 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
 .week-days li{padding:4px 0}
 .week-days li[aria-current="date"]{background:var(--register-button)!important}
 [data-view="log"] .home-today{background:var(--surface);margin-bottom:8px;padding:8px 10px}
-.home-today summary,.shift-options summary{list-style:none;cursor:pointer}
-.home-today summary::-webkit-details-marker,.shift-options summary::-webkit-details-marker{display:none}
+.home-today summary{list-style:none;cursor:pointer}
+.home-today summary::-webkit-details-marker{display:none}
 .home-today .bar{display:block;margin-top:6px;height:8px}
 .home-today .bar:not(.over) i{background:var(--register-button)}
 .home-today #todayDetail{margin:5px 0 0}
@@ -198,9 +198,7 @@ button:focus-visible, [role="button"]:focus-visible, .mrow:focus-visible, .entry
 #entryForm .time-grid svg{grid-row:span 2}
 #entryForm .time-grid label{font-size:12px;margin:0}
 #entryForm .time-grid input{background:transparent!important;text-align:left;min-height:28px;padding:0!important;font-size:17px;font-weight:650}
-.shift-options summary{display:flex;align-items:center;gap:8px;min-height:25px;padding:0 4px;color:var(--ink);font-size:13px}
-.shift-more{margin-left:auto;color:var(--muted);font-size:18px}
-.shift-options-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:6px}
+.shift-job-heading{display:flex;align-items:center;gap:8px;min-height:25px;padding:0 4px;color:var(--ink);font-size:13px}
 #entryForm .savebtn{min-height:44px;margin:2px 0 0;padding:8px 12px;border-radius:9px}
 #entryForm .savebtn:not(.done){background:var(--register-button)!important}
 #formMessage{margin:0}
@@ -377,8 +375,8 @@ dialog::backdrop{background:#0b12206b;backdrop-filter:blur(2px)}
 #shiftChipBtns{display:contents}
 #chips .job-chip{flex:0 1 98px;min-width:0;height:40px;padding-inline:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #chips .job-chip::before{width:7px;height:7px;margin-right:4px}
-#chips #shiftJobsMore{
-  flex:0 0 40px;height:40px;padding:0;border:1.5px solid var(--line);
+#shiftJobHeading #shiftJobsMore{
+  flex:0 0 40px;height:40px;margin-inline-start:auto;padding:0;border:1.5px solid var(--line);
   border-radius:99px;background:var(--home-inset);color:var(--ink);
 }
 #shiftJobsMore .ui-icon{width:15px;height:15px}
@@ -710,15 +708,14 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
       <button class="shift-inline date-field" id="workDateOpen" type="button" aria-haspopup="dialog" aria-controls="workDateDialog">
         <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span data-i18n="f_date">Data</span><span class="shift-picker-value" id="workDateDisplay"></span>
       </button>
-      <details class="shift-options">
-        <summary><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12c6 3 12 3 18 0m-9 1v3"/></svg><span data-i18n="shift_job">Lavoro</span><span class="shift-more" data-i18n-aria="shift_options" aria-label="Altre opzioni">⋯</span></summary>
-        <div class="field shift-inline"><label for="job" data-i18n="f_job">Lavoro / sede</label><input id="job" type="text" data-i18n-ph="ph_job" maxlength="60"></div>
-        <div class="shift-options-actions"><span class="shift-net"><span data-i18n="shift_net">Netto</span> <strong id="liveTotal">00:00</strong></span><button class="btn secondary small" type="button" id="resetForm" data-i18n="clear">Pulisci</button></div>
-      </details>
-      <div class="chips" id="chips" role="group" data-i18n-aria="f_job" aria-label="Lavoro / sede">
-        <span id="shiftChipBtns"></span>
+      <div class="shift-job-heading" id="shiftJobHeading">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12c6 3 12 3 18 0m-9 1v3"/></svg><span id="shiftJobLabel" data-i18n="shift_job">Lavoro</span>
         <button class="chip more history-jobs-menu hidden" type="button" id="shiftJobsMore" data-job-select="shiftJobs" aria-haspopup="dialog" aria-controls="jobPicker" data-i18n-aria="all_jobs" aria-label="Tutti i lavori"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <select id="shiftJobs" hidden></select>
+      </div>
+      <input id="job" type="hidden">
+      <select id="shiftJobs" hidden></select>
+      <div class="chips" id="chips" role="group" aria-labelledby="shiftJobLabel">
+        <span id="shiftChipBtns"></span>
       </div>
       <div class="grid time-grid">
         <div class="field"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><label for="startTime" data-i18n="f_start">Inizio</label><span class="shift-picker"><input id="startTime" type="time" aria-haspopup="dialog" aria-controls="timeDialog" value="07:00" required><span class="shift-picker-value" id="startTimeDisplay" aria-hidden="true"></span></span></div>
@@ -1422,8 +1419,12 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   let shiftShortcutMarkup;
   const renderShiftShortcuts = () => {
     const current=$('job').value.trim(), selected=jobs.findIndex(job=>job.n===current);
-    const indices=jobs.slice(0,3).map((_,i)=>i);
-    if(selected>=3)indices[2]=selected;
+    const pinnedName=accountStorage.getItem('ore_quick_job');
+    const pinned=jobs.findIndex(job=>job.n===pinnedName);
+    const last=pinned>=0?pinned:selected>=3?selected:2;
+    const indices=jobs.length>3
+      ? jobs.map((_,i)=>i).filter(i=>i!==last).slice(0,2).concat(last)
+      : jobs.map((_,i)=>i);
     const chips=$('shiftChipBtns');
     const markup=indices.map(i=>{
       const job=jobs[i], name=escapeHTML(job.n);
@@ -1444,7 +1445,6 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   const renderChips = () => {
     $('shiftJobs').replaceChildren(...jobs.map(job=>new Option(job.n,job.n)));
     renderShiftShortcuts();
-    $('job').placeholder=t('eg')+(jobs[0]?.n||'Work 1');
   };
   const renderDraft = (openIndex = -1) => {
     $('jobEditor').innerHTML = draft.map((j,i)=>{
@@ -1928,7 +1928,6 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
     const start = $('startTime').value, end = $('endTime').value, pause = parsePause($('breakMinutes').value);
     $('startTimeDisplay').textContent = start || '—';
     $('endTimeDisplay').textContent = end || '—';
-    $('liveTotal').textContent = start && end && validPause(pause) ? fmt(durationMinutes({start,end,pause})) : '--:--';
     $('shiftTitle').textContent = $('job').value.trim() || t('f_job');
     renderShiftShortcuts();
     document.querySelectorAll('[data-pause]').forEach(b=>b.classList.toggle('on',Number(b.dataset.pause)===pause));
@@ -2008,12 +2007,6 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   });
   $('historyDayClose').addEventListener('click',()=>historyDialog.close());
   historyDialog.addEventListener('click',e=>{ if(e.target===historyDialog) historyDialog.close(); });
-  const resetForm = () => {
-    $('entryForm').reset(); $('editId').value=''; $('workDate').value=todayISO();
-    $('startTime').value='07:00'; $('endTime').value='15:30'; $('breakMinutes').value='00:30';
-    setShortcut(0, false);
-    $('formMessage').textContent=''; resetSaveBtn();
-  };
   const setShortcut = (i, announce = true) => {
     const jb=jobs[i]; if(!jb) return;
     $('job').value=jb.n; if(jb.a!==false){$('startTime').value=jb.s; $('endTime').value=jb.e; $('breakMinutes').value=fmt(jb.p??30);}
@@ -2427,7 +2420,6 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   jwOn('jwPvSave', 'click', jwPdf);
   jwOn('jwPvPrint', 'click', () => window.print());
   jwOn('jwPvClose', 'click', () => { $('jwPvBox').classList.add('hidden'); if(!jwCtx) $('jwSheet').classList.remove('hidden'); });
-  $('job').addEventListener('input', refreshMonth);
   $('themeBtn').addEventListener('click', () => { const next = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', next); try{ accountStorage.setItem('shift_theme', next); }catch(e){} paintTheme(); saveSettings(true);  });
   paintTheme();
   jwOn('histJob', 'change', () => { renderHistChips(); renderList(); renderYear(); });
@@ -2439,7 +2431,12 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   jwOn('histChipBtns', 'click', e => { const b = e.target.closest('[data-hjob]'); if(!b) return; const sel = $('histJob'); sel.value = sel.value === b.dataset.hjob ? '' : b.dataset.hjob; renderHistChips(); renderList(); renderYear(); });
   load(); setShortcut(0, false); applyLang(); refreshAcct(); updateDriveUI();
   setTimeout(()=>$('splash').classList.add('out'),1100); setTimeout(()=>$('splash').remove(),1700);
-  $('shiftJobs').addEventListener('change',e=>setShortcut(e.target.selectedIndex));
+  $('shiftJobs').addEventListener('change',e=>{
+    if(e.target.selectedIndex>=0){
+      try{accountStorage.setItem('ore_quick_job',e.target.value);}catch(err){}
+    }
+    setShortcut(e.target.selectedIndex);
+  });
   $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-shortcut]'); if(b) setShortcut(+b.dataset.shortcut);});
   $('menuBtn').addEventListener('click',openNames);
   $('settingsExport').addEventListener('click',closeNames);
@@ -2507,7 +2504,6 @@ window.addEventListener('unhandledrejection',function(e){try{console.error('prom
   $('jobEditor').addEventListener('click',e=>{ const b=e.target.closest('[data-rm]'); if(b&&confirm("Rimuovere il lavoro? I turni registrati saranno conservati.")){ draft.splice(+b.dataset.rm,1); renderDraft(); } });
   $('addJob').addEventListener('click',()=>{ draft.push({n:'',s:'07:00',e:'15:30',orig:null}); renderDraft(draft.length-1); $('jobEditor').lastElementChild.querySelector('.jn').focus(); }); $('namesCancel').addEventListener('click',closeNames); $('namesSave').addEventListener('click',saveNames);
   $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeNames();}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('workDateDialog').open&&!jobPicker.open&&!historyDialog.open&&!timeDialog.open&&!monthDialog.open){closeNames();closePreview();}});
-  $('resetForm').addEventListener('click',resetForm);
   const showPausePresets = open => {
     $('pausePresets').classList.toggle('hidden',!open);
     $('pauseToggle').setAttribute('aria-expanded',String(open));
